@@ -32,3 +32,8 @@ GEMINI.md
 .aider.conf.yml
 .aider*.history
 .aider.tags.cache*/
+
+docs/
+/LEARNING_LOG.md
+/PROGRESS.md
+/ROADMAP.md

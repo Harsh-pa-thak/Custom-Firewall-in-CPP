@@ -39,4 +39,77 @@ Ipv4HeaderResult parse_ipv4_header_start(std::span<const std::uint8_t> packet) {
     };
 }
 
+Ipv4PacketResult parse_ipv4_packet(std::span<const std::uint8_t> packet) {
+    const auto header_result = parse_ipv4_header_start(packet);
+    if (const auto* error = std::get_if<Ipv4HeaderError>(&header_result)) {
+        return *error;
+    }
+    const auto& header = std::get<Ipv4HeaderStart>(header_result);
+    if (packet.size() < header.total_length_bytes) {
+        return Ipv4HeaderError::truncated;
+    }
+
+    const auto read_u16 = [&packet](std::size_t offset) {
+        return static_cast<std::uint16_t>(
+            (static_cast<std::uint16_t>(packet[offset]) << 8) | packet[offset + 1]);
+    };
+
+    std::uint32_t sum = 0;
+    for (std::size_t offset = 0; offset < header.header_length_bytes; offset += 2) {
+        sum += read_u16(offset);
+    }
+    while (sum >> 16) {
+        sum = (sum & 0xffff) + (sum >> 16);
+    }
+    if (sum != 0xffff) {
+        return Ipv4HeaderError::invalid_checksum;
+    }
+
+    const std::uint16_t fragment = read_u16(6);
+    if ((fragment & 0x8000) != 0 ||
+        ((fragment & 0x4000) != 0 && (fragment & 0x3fff) != 0)) {
+        return Ipv4HeaderError::invalid_fragment_flags;
+    }
+    const auto payload_length = header.total_length_bytes - header.header_length_bytes;
+    if ((fragment & 0x2000) != 0 && (payload_length == 0 || payload_length % 8 != 0)) {
+        return Ipv4HeaderError::invalid_fragment_length;
+    }
+
+    for (std::size_t offset = 20; offset < header.header_length_bytes;) {
+        const auto type = packet[offset];
+        if (type == 0) {
+            for (++offset; offset < header.header_length_bytes; ++offset) {
+                if (packet[offset] != 0) return Ipv4HeaderError::invalid_options;
+            }
+            break;
+        }
+        if (type == 1) {
+            ++offset;
+            continue;
+        }
+        if (offset + 1 >= header.header_length_bytes) return Ipv4HeaderError::invalid_options;
+        const auto length = packet[offset + 1];
+        if (length < 2 || length > header.header_length_bytes - offset) {
+            return Ipv4HeaderError::invalid_options;
+        }
+        offset += length;
+    }
+
+    return Ipv4Packet{
+        header,
+        static_cast<std::uint8_t>(packet[1] >> 2),
+        static_cast<std::uint8_t>(packet[1] & 0x03),
+        read_u16(4),
+        (fragment & 0x4000) != 0,
+        (fragment & 0x2000) != 0,
+        static_cast<std::uint16_t>((fragment & 0x1fff) * 8),
+        packet[8],
+        read_u16(10),
+        std::vector<std::uint8_t>(packet.begin() + 20,
+                                  packet.begin() + header.header_length_bytes),
+        header.header_length_bytes,
+        payload_length,
+    };
+}
+
 } // namespace sentinel

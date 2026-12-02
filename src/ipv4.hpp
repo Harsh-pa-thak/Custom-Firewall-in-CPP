@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <span>
 #include <variant>
+#include <vector>
 
 namespace sentinel {
 
@@ -22,6 +23,10 @@ enum class Ipv4HeaderError {
     unsupported_version,
     invalid_header_length,
     invalid_total_length,
+    invalid_checksum,
+    invalid_options,
+    invalid_fragment_flags,
+    invalid_fragment_length,
 };
 
 using Ipv4HeaderResult = std::variant<Ipv4HeaderStart, Ipv4HeaderError>;
@@ -29,5 +34,23 @@ using Ipv4HeaderResult = std::variant<Ipv4HeaderStart, Ipv4HeaderError>;
 Ipv4HeaderResult parse_ipv4_header_start(
     std::span<const std::uint8_t> packet
 );
+
+struct Ipv4Packet {
+    Ipv4HeaderStart header;
+    std::uint8_t dscp;
+    std::uint8_t ecn;
+    std::uint16_t identification;
+    bool dont_fragment;
+    bool more_fragments;
+    std::uint16_t fragment_offset_bytes;
+    std::uint8_t ttl;
+    std::uint16_t header_checksum;
+    std::vector<std::uint8_t> options;
+    std::size_t payload_offset;
+    std::size_t payload_length;
+};
+
+using Ipv4PacketResult = std::variant<Ipv4Packet, Ipv4HeaderError>;
+Ipv4PacketResult parse_ipv4_packet(std::span<const std::uint8_t> packet);
 
 } // namespace sentinel

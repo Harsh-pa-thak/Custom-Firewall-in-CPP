@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/sentinel.dir/link.d CMakeFiles/sentinel.dir/src/main.cpp.o -o sentinel

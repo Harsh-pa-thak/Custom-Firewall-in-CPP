@@ -1,0 +1,3 @@
+/home/anafterburner/Code/Firewall/build/CMakeFiles/sentinel.dir
+/home/anafterburner/Code/Firewall/build/CMakeFiles/edit_cache.dir
+/home/anafterburner/Code/Firewall/build/CMakeFiles/rebuild_cache.dir

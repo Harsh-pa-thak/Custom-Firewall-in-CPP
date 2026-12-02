@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/anafterburner/Code/Firewall/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -1,0 +1,89 @@
+#include "pcap_reader.hpp"
+
+#include <array>
+#include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <stdexcept>
+#include <string_view>
+#include <variant>
+#include <vector>
+
+namespace {
+int failures = 0;
+void check(bool condition, std::string_view message) {
+    if (!condition) {
+        std::cerr << "FAIL: " << message << '\n';
+        ++failures;
+    }
+}
+
+void write_capture(const std::filesystem::path& path, std::uint8_t link_type,
+                   bool add_packet, bool truncate_record = false) {
+    // Little-endian classic PCAP global header: version 2.4, snaplen 65535.
+    const std::array<std::uint8_t, 24> header{
+        0xd4, 0xc3, 0xb2, 0xa1, 2, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0xff, 0xff, 0, 0, link_type, 0, 0, 0};
+    const std::array<std::uint8_t, 16> record{
+        0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 60, 0, 0, 0};
+    const std::array<std::uint8_t, 14> frame{
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0x08, 0x00};
+    std::ofstream out(path, std::ios::binary | std::ios::trunc);
+    out.write(reinterpret_cast<const char*>(header.data()), header.size());
+    if (add_packet) {
+        out.write(reinterpret_cast<const char*>(record.data()), record.size());
+        out.write(reinterpret_cast<const char*>(frame.data()), truncate_record ? 3 : frame.size());
+    }
+    if (!out) throw std::runtime_error("could not create test capture");
+}
+} // namespace
+
+int main(int argc, char* argv[]) {
+    if (argc != 2) return 2;
+    const std::filesystem::path dir = argv[1];
+    std::filesystem::create_directories(dir);
+    const auto packet_path = dir / "packet.pcap";
+    const auto empty_path = dir / "empty.pcap";
+    const auto unsupported_path = dir / "unsupported.pcap";
+    const auto damaged_path = dir / "damaged.pcap";
+    write_capture(packet_path, 1, true);
+    write_capture(empty_path, 1, false);
+    write_capture(unsupported_path, 101, false);
+    write_capture(damaged_path, 1, true, true);
+
+    std::size_t callbacks = 0;
+    std::vector<std::uint8_t> captured;
+    std::uint32_t wire_length = 0;
+    const auto capture = [&](const sentinel::CapturedPacket& packet) {
+        ++callbacks;
+        captured.assign(packet.bytes.begin(), packet.bytes.end());
+        wire_length = packet.original_length;
+    };
+    const auto packet_result = sentinel::read_pcap_file(packet_path.string(), capture);
+    const auto* summary = std::get_if<sentinel::PcapReadSummary>(&packet_result);
+    check(summary && summary->packet_count == 1 && callbacks == 1 && captured.size() == 14 &&
+              captured[0] == 1 && captured[13] == 0 && wire_length == 60,
+          "one packet uses captured length and preserves original wire length");
+
+    callbacks = 0;
+    const auto empty = sentinel::read_pcap_file(empty_path.string(), capture);
+    const auto* empty_summary = std::get_if<sentinel::PcapReadSummary>(&empty);
+    check(empty_summary && empty_summary->packet_count == 0 && callbacks == 0, "empty capture");
+
+    const auto unsupported = sentinel::read_pcap_file(unsupported_path.string(), capture);
+    const auto* unsupported_error = std::get_if<sentinel::PcapReadError>(&unsupported);
+    check(unsupported_error && unsupported_error->code == sentinel::PcapReadErrorCode::unsupported_link_type,
+          "unsupported link type");
+
+    const auto damaged = sentinel::read_pcap_file(damaged_path.string(), capture);
+    const auto* damaged_error = std::get_if<sentinel::PcapReadError>(&damaged);
+    check(damaged_error && damaged_error->code == sentinel::PcapReadErrorCode::read_failed,
+          "truncated record reports read error");
+
+    const auto missing = sentinel::read_pcap_file((dir / "missing.pcap").string(), capture);
+    const auto* missing_error = std::get_if<sentinel::PcapReadError>(&missing);
+    check(missing_error && missing_error->code == sentinel::PcapReadErrorCode::open_failed,
+          "missing file reports open error");
+    return failures == 0 ? 0 : 1;
+}

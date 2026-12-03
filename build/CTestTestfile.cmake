@@ -10,3 +10,5 @@ add_test([=[ethernet_frame]=] "/home/anafterburner/Code/Firewall/build/ethernet_
 set_tests_properties([=[ethernet_frame]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/anafterburner/Code/Firewall/CMakeLists.txt;18;add_test;/home/anafterburner/Code/Firewall/CMakeLists.txt;0;")
 add_test([=[ethernet_ipv4_dispatch]=] "/home/anafterburner/Code/Firewall/build/frame_parser_tests")
 set_tests_properties([=[ethernet_ipv4_dispatch]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/anafterburner/Code/Firewall/CMakeLists.txt;22;add_test;/home/anafterburner/Code/Firewall/CMakeLists.txt;0;")
+add_test([=[offline_cli]=] "/usr/bin/cmake" "-DSENTINEL=/home/anafterburner/Code/Firewall/build/sentinel" "-P" "/home/anafterburner/Code/Firewall/tests/cli_tests.cmake")
+set_tests_properties([=[offline_cli]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/anafterburner/Code/Firewall/CMakeLists.txt;23;add_test;/home/anafterburner/Code/Firewall/CMakeLists.txt;0;")

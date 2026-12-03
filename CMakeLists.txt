@@ -22,4 +22,8 @@ if(BUILD_TESTING)
     add_test(NAME ethernet_ipv4_dispatch COMMAND frame_parser_tests)
     add_test(NAME offline_cli COMMAND ${CMAKE_COMMAND}
         -DSENTINEL=$<TARGET_FILE:sentinel> -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/cli_tests.cmake)
+    add_executable(pcap_reader_tests tests/pcap_reader_tests.cpp)
+    target_compile_features(pcap_reader_tests PRIVATE cxx_std_20)
+    target_include_directories(pcap_reader_tests PRIVATE src)
+    add_test(NAME pcap_reader COMMAND pcap_reader_tests ${CMAKE_CURRENT_BINARY_DIR}/pcap-test-fixtures)
 endif()

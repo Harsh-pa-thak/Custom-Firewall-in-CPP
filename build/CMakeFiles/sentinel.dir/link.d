@@ -3,6 +3,9 @@ sentinel: \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o \
   /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o \
   CMakeFiles/sentinel.dir/src/main.cpp.o \
+  CMakeFiles/sentinel.dir/src/ipv4.cpp.o \
+  CMakeFiles/sentinel.dir/src/ethernet.cpp.o \
+  CMakeFiles/sentinel.dir/src/frame_parser.cpp.o \
   /usr/lib/gcc/x86_64-redhat-linux/16/libstdc++.so \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/libm.so \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/libm.so \
@@ -45,6 +48,12 @@ sentinel: \
 /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o:
 
 CMakeFiles/sentinel.dir/src/main.cpp.o:
+
+CMakeFiles/sentinel.dir/src/ipv4.cpp.o:
+
+CMakeFiles/sentinel.dir/src/ethernet.cpp.o:
+
+CMakeFiles/sentinel.dir/src/frame_parser.cpp.o:
 
 /usr/lib/gcc/x86_64-redhat-linux/16/libstdc++.so:
 

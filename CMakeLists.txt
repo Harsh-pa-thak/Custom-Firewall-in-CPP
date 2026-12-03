@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(Sentinel LANGUAGES CXX)
 
-add_executable(sentinel src/main.cpp src/ipv4.cpp)
+add_executable(sentinel src/main.cpp src/ipv4.cpp src/ethernet.cpp src/frame_parser.cpp)
 
 target_compile_features(sentinel PRIVATE cxx_std_20)
 
@@ -12,4 +12,14 @@ if(BUILD_TESTING)
     target_compile_features(ipv4_tests PRIVATE cxx_std_20)
     target_include_directories(ipv4_tests PRIVATE src)
     add_test(NAME ipv4_header_start COMMAND ipv4_tests)
+    add_executable(ethernet_tests tests/ethernet_tests.cpp src/ethernet.cpp)
+    target_compile_features(ethernet_tests PRIVATE cxx_std_20)
+    target_include_directories(ethernet_tests PRIVATE src)
+    add_test(NAME ethernet_frame COMMAND ethernet_tests)
+    add_executable(frame_parser_tests tests/frame_parser_tests.cpp src/frame_parser.cpp src/ethernet.cpp src/ipv4.cpp)
+    target_compile_features(frame_parser_tests PRIVATE cxx_std_20)
+    target_include_directories(frame_parser_tests PRIVATE src)
+    add_test(NAME ethernet_ipv4_dispatch COMMAND frame_parser_tests)
+    add_test(NAME offline_cli COMMAND ${CMAKE_COMMAND}
+        -DSENTINEL=$<TARGET_FILE:sentinel> -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/cli_tests.cmake)
 endif()

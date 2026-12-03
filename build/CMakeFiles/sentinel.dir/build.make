@@ -86,18 +86,66 @@ CMakeFiles/sentinel.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sentinel.dir/src/main.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anafterburner/Code/Firewall/src/main.cpp -o CMakeFiles/sentinel.dir/src/main.cpp.s
 
+CMakeFiles/sentinel.dir/src/ipv4.cpp.o: CMakeFiles/sentinel.dir/flags.make
+CMakeFiles/sentinel.dir/src/ipv4.cpp.o: /home/anafterburner/Code/Firewall/src/ipv4.cpp
+CMakeFiles/sentinel.dir/src/ipv4.cpp.o: CMakeFiles/sentinel.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/sentinel.dir/src/ipv4.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sentinel.dir/src/ipv4.cpp.o -MF CMakeFiles/sentinel.dir/src/ipv4.cpp.o.d -o CMakeFiles/sentinel.dir/src/ipv4.cpp.o -c /home/anafterburner/Code/Firewall/src/ipv4.cpp
+
+CMakeFiles/sentinel.dir/src/ipv4.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sentinel.dir/src/ipv4.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anafterburner/Code/Firewall/src/ipv4.cpp > CMakeFiles/sentinel.dir/src/ipv4.cpp.i
+
+CMakeFiles/sentinel.dir/src/ipv4.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sentinel.dir/src/ipv4.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anafterburner/Code/Firewall/src/ipv4.cpp -o CMakeFiles/sentinel.dir/src/ipv4.cpp.s
+
+CMakeFiles/sentinel.dir/src/ethernet.cpp.o: CMakeFiles/sentinel.dir/flags.make
+CMakeFiles/sentinel.dir/src/ethernet.cpp.o: /home/anafterburner/Code/Firewall/src/ethernet.cpp
+CMakeFiles/sentinel.dir/src/ethernet.cpp.o: CMakeFiles/sentinel.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/sentinel.dir/src/ethernet.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sentinel.dir/src/ethernet.cpp.o -MF CMakeFiles/sentinel.dir/src/ethernet.cpp.o.d -o CMakeFiles/sentinel.dir/src/ethernet.cpp.o -c /home/anafterburner/Code/Firewall/src/ethernet.cpp
+
+CMakeFiles/sentinel.dir/src/ethernet.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sentinel.dir/src/ethernet.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anafterburner/Code/Firewall/src/ethernet.cpp > CMakeFiles/sentinel.dir/src/ethernet.cpp.i
+
+CMakeFiles/sentinel.dir/src/ethernet.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sentinel.dir/src/ethernet.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anafterburner/Code/Firewall/src/ethernet.cpp -o CMakeFiles/sentinel.dir/src/ethernet.cpp.s
+
+CMakeFiles/sentinel.dir/src/frame_parser.cpp.o: CMakeFiles/sentinel.dir/flags.make
+CMakeFiles/sentinel.dir/src/frame_parser.cpp.o: /home/anafterburner/Code/Firewall/src/frame_parser.cpp
+CMakeFiles/sentinel.dir/src/frame_parser.cpp.o: CMakeFiles/sentinel.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/sentinel.dir/src/frame_parser.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sentinel.dir/src/frame_parser.cpp.o -MF CMakeFiles/sentinel.dir/src/frame_parser.cpp.o.d -o CMakeFiles/sentinel.dir/src/frame_parser.cpp.o -c /home/anafterburner/Code/Firewall/src/frame_parser.cpp
+
+CMakeFiles/sentinel.dir/src/frame_parser.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sentinel.dir/src/frame_parser.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anafterburner/Code/Firewall/src/frame_parser.cpp > CMakeFiles/sentinel.dir/src/frame_parser.cpp.i
+
+CMakeFiles/sentinel.dir/src/frame_parser.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sentinel.dir/src/frame_parser.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anafterburner/Code/Firewall/src/frame_parser.cpp -o CMakeFiles/sentinel.dir/src/frame_parser.cpp.s
+
 # Object files for target sentinel
 sentinel_OBJECTS = \
-"CMakeFiles/sentinel.dir/src/main.cpp.o"
+"CMakeFiles/sentinel.dir/src/main.cpp.o" \
+"CMakeFiles/sentinel.dir/src/ipv4.cpp.o" \
+"CMakeFiles/sentinel.dir/src/ethernet.cpp.o" \
+"CMakeFiles/sentinel.dir/src/frame_parser.cpp.o"
 
 # External object files for target sentinel
 sentinel_EXTERNAL_OBJECTS =
 
 sentinel: CMakeFiles/sentinel.dir/src/main.cpp.o
+sentinel: CMakeFiles/sentinel.dir/src/ipv4.cpp.o
+sentinel: CMakeFiles/sentinel.dir/src/ethernet.cpp.o
+sentinel: CMakeFiles/sentinel.dir/src/frame_parser.cpp.o
 sentinel: CMakeFiles/sentinel.dir/build.make
 sentinel: CMakeFiles/sentinel.dir/compiler_depend.ts
 sentinel: CMakeFiles/sentinel.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable sentinel"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable sentinel"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/sentinel.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

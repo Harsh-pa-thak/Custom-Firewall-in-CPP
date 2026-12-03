@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/ipv4_tests.dir/link.d CMakeFiles/ipv4_tests.dir/tests/ipv4_tests.cpp.o CMakeFiles/ipv4_tests.dir/src/ipv4.cpp.o -o ipv4_tests

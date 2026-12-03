@@ -1,0 +1,27 @@
+#include "frame_parser.hpp"
+
+#include <utility>
+
+namespace sentinel {
+
+FrameParseResult parse_ethernet_ipv4(std::span<const std::uint8_t> frame) {
+    const auto ethernet_result = parse_ethernet_frame(frame);
+    if (const auto* error = std::get_if<EthernetError>(&ethernet_result)) {
+        return *error;
+    }
+
+    const auto& ethernet = std::get<EthernetFrame>(ethernet_result);
+    if (ethernet.ether_type != 0x0800) {
+        return UnsupportedEtherType{ethernet.ether_type};
+    }
+
+    auto ipv4_result = parse_ipv4_packet(
+        frame.subspan(ethernet.payload_offset, ethernet.payload_length));
+    if (const auto* error = std::get_if<Ipv4HeaderError>(&ipv4_result)) {
+        return *error;
+    }
+
+    return EthernetIpv4Packet{ethernet, std::get<Ipv4Packet>(std::move(ipv4_result))};
+}
+
+} // namespace sentinel

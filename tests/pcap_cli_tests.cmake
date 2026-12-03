@@ -1,0 +1,23 @@
+execute_process(COMMAND "${READER_TESTS}" "${FIXTURE_DIR}" RESULT_VARIABLE fixture_status)
+if(NOT "${fixture_status}" STREQUAL "0")
+    message(FATAL_ERROR "Could not create PCAP fixtures: ${fixture_status}")
+endif()
+
+function(run_case name expected_status expected_text)
+    execute_process(COMMAND "${SENTINEL}" inspect-pcap "${FIXTURE_DIR}/${name}.pcap"
+        RESULT_VARIABLE status OUTPUT_VARIABLE stdout ERROR_VARIABLE stderr)
+    if(NOT "${status}" STREQUAL "${expected_status}")
+        message(FATAL_ERROR "${name}: expected ${expected_status}, got ${status}; stdout=${stdout}; stderr=${stderr}")
+    endif()
+    string(FIND "${stdout}${stderr}" "${expected_text}" position)
+    if(position EQUAL -1)
+        message(FATAL_ERROR "${name}: missing '${expected_text}'; stdout=${stdout}; stderr=${stderr}")
+    endif()
+endfunction()
+
+run_case(ipv4 0 "Source IPv4: 192.168.0.1")
+run_case(empty 0 "Packets read: 0")
+run_case(packet 1 "truncated IPv4 packet")
+run_case(unsupported 1 "Unsupported capture link type")
+run_case(damaged 1 "Error reading capture")
+run_case(missing 1 "Error opening capture")

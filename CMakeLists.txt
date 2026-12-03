@@ -2,7 +2,18 @@ cmake_minimum_required(VERSION 3.20)
 
 project(Sentinel LANGUAGES CXX)
 
+find_package(PkgConfig QUIET)
+if(PkgConfig_FOUND)
+    pkg_check_modules(PCAP QUIET IMPORTED_TARGET libpcap)
+endif()
+
 add_executable(sentinel src/main.cpp src/ipv4.cpp src/ethernet.cpp src/frame_parser.cpp)
+if(TARGET PkgConfig::PCAP)
+    target_sources(sentinel PRIVATE src/pcap_reader.cpp)
+    target_link_libraries(sentinel PRIVATE PkgConfig::PCAP)
+else()
+    message(WARNING "libpcap development files not found: PCAP reader and tests are unavailable")
+endif()
 
 target_compile_features(sentinel PRIVATE cxx_std_20)
 
@@ -22,8 +33,16 @@ if(BUILD_TESTING)
     add_test(NAME ethernet_ipv4_dispatch COMMAND frame_parser_tests)
     add_test(NAME offline_cli COMMAND ${CMAKE_COMMAND}
         -DSENTINEL=$<TARGET_FILE:sentinel> -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/cli_tests.cmake)
-    add_executable(pcap_reader_tests tests/pcap_reader_tests.cpp)
-    target_compile_features(pcap_reader_tests PRIVATE cxx_std_20)
-    target_include_directories(pcap_reader_tests PRIVATE src)
-    add_test(NAME pcap_reader COMMAND pcap_reader_tests ${CMAKE_CURRENT_BINARY_DIR}/pcap-test-fixtures)
+    if(TARGET PkgConfig::PCAP)
+        add_executable(pcap_reader_tests tests/pcap_reader_tests.cpp src/pcap_reader.cpp)
+        target_link_libraries(pcap_reader_tests PRIVATE PkgConfig::PCAP)
+        target_compile_features(pcap_reader_tests PRIVATE cxx_std_20)
+        target_include_directories(pcap_reader_tests PRIVATE src)
+        add_test(NAME pcap_reader COMMAND pcap_reader_tests ${CMAKE_CURRENT_BINARY_DIR}/pcap-test-fixtures)
+        add_test(NAME pcap_cli COMMAND ${CMAKE_COMMAND}
+            -DSENTINEL=$<TARGET_FILE:sentinel>
+            -DREADER_TESTS=$<TARGET_FILE:pcap_reader_tests>
+            -DFIXTURE_DIR=${CMAKE_CURRENT_BINARY_DIR}/pcap-cli-fixtures
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/pcap_cli_tests.cmake)
+    endif()
 endif()

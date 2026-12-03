@@ -1,4 +1,7 @@
 #include "frame_parser.hpp"
+#ifdef SENTINEL_HAS_PCAP
+#include "pcap_reader.hpp"
+#endif
 
 #include <array>
 #include <cstdint>
@@ -13,7 +16,8 @@ namespace {
 void usage(std::ostream& out) {
     out << "Sentinel - educational Linux firewall and IDS\n"
            "Usage: sentinel [--help]\n"
-           "       sentinel inspect-hex <ethernet-frame-hex>\n";
+           "       sentinel inspect-hex <ethernet-frame-hex>\n"
+           "       sentinel inspect-pcap <capture-file>\n";
 }
 
 int hex_value(char ch) {
@@ -63,33 +67,7 @@ void print_ipv4(const std::array<std::uint8_t, 4>& address) {
     }
 }
 
-int inspect_hex(std::string_view hex) {
-    constexpr std::size_t max_hex_chars = 131072;
-    if (hex.empty()) {
-        std::cerr << "Error: hexadecimal input must be non-empty.\n";
-        return 1;
-    }
-    if (hex.size() > max_hex_chars) {
-        std::cerr << "Error: hexadecimal input exceeds 65536 bytes.\n";
-        return 1;
-    }
-    if (hex.size() % 2 != 0) {
-        std::cerr << "Error: hexadecimal input must have an even number of characters.\n";
-        return 1;
-    }
-
-    std::vector<std::uint8_t> bytes;
-    bytes.reserve(hex.size() / 2);
-    for (std::size_t i = 0; i < hex.size(); i += 2) {
-        const int high = hex_value(hex[i]);
-        const int low = hex_value(hex[i + 1]);
-        if (high < 0 || low < 0) {
-            std::cerr << "Error: input must contain only hexadecimal characters.\n";
-            return 1;
-        }
-        bytes.push_back(static_cast<std::uint8_t>((high << 4) | low));
-    }
-
+int inspect_frame(std::span<const std::uint8_t> bytes) {
     const auto result = sentinel::parse_ethernet_ipv4(bytes);
     if (const auto* error = std::get_if<sentinel::EthernetError>(&result)) {
         std::cerr << "Error: " << error_message(*error) << '\n';
@@ -99,9 +77,18 @@ int inspect_hex(std::string_view hex) {
         std::cerr << "Error: " << error_message(*error) << '\n';
         return 1;
     }
+    if (const auto* error = std::get_if<sentinel::TcpError>(&result)) {
+        switch (*error) {
+        case sentinel::TcpError::truncated_header:
+            std::cerr << "Error: truncated TCP header\n"; break;
+        case sentinel::TcpError::invalid_header_length:
+            std::cerr << "Error: invalid TCP header length\n"; break;
+        }
+        return 1;
+    }
     if (const auto* unsupported = std::get_if<sentinel::UnsupportedEtherType>(&result)) {
         std::cerr << "Error: unsupported EtherType: 0x" << std::hex << std::setfill('0')
-                  << std::setw(4) << unsupported->value << '\n';
+                  << std::setw(4) << unsupported->value << std::dec << std::setfill(' ') << '\n';
         return 1;
     }
 
@@ -116,7 +103,83 @@ int inspect_hex(std::string_view hex) {
     if (packet.ipv4.more_fragments || packet.ipv4.fragment_offset_bytes != 0) {
         std::cout << "IPv4 fragment: reassembly is not supported\n";
     }
+    if (packet.tcp) {
+        const auto& tcp = *packet.tcp;
+        std::cout << "TCP source port: " << tcp.source_port
+                  << "\nTCP destination port: " << tcp.destination_port
+                  << "\nTCP flags:";
+        if (tcp.flags == 0) std::cout << " (none)";
+        if (tcp.flags & 0x01) std::cout << " FIN";
+        if (tcp.flags & 0x02) std::cout << " SYN";
+        if (tcp.flags & 0x04) std::cout << " RST";
+        if (tcp.flags & 0x08) std::cout << " PSH";
+        if (tcp.flags & 0x10) std::cout << " ACK";
+        if (tcp.flags & 0x20) std::cout << " URG";
+        if (tcp.flags & 0x40) std::cout << " ECE";
+        if (tcp.flags & 0x80) std::cout << " CWR";
+        std::cout << '\n';
+    }
     return 0;
+}
+
+int inspect_hex(std::string_view hex) {
+    constexpr std::size_t max_hex_chars = 131072;
+    if (hex.empty()) {
+        std::cerr << "Error: hexadecimal input must be non-empty.\n";
+        return 1;
+    }
+    if (hex.size() > max_hex_chars) {
+        std::cerr << "Error: hexadecimal input exceeds 65536 bytes.\n";
+        return 1;
+    }
+    if (hex.size() % 2 != 0) {
+        std::cerr << "Error: hexadecimal input must have an even number of characters.\n";
+        return 1;
+    }
+    std::vector<std::uint8_t> bytes;
+    bytes.reserve(hex.size() / 2);
+    for (std::size_t i = 0; i < hex.size(); i += 2) {
+        const int high = hex_value(hex[i]);
+        const int low = hex_value(hex[i + 1]);
+        if (high < 0 || low < 0) {
+            std::cerr << "Error: input must contain only hexadecimal characters.\n";
+            return 1;
+        }
+        bytes.push_back(static_cast<std::uint8_t>((high << 4) | low));
+    }
+    return inspect_frame(bytes);
+}
+
+int inspect_pcap(const char* path) {
+#ifdef SENTINEL_HAS_PCAP
+    std::size_t packet_number = 0;
+    std::size_t rejected = 0;
+    const auto result = sentinel::read_pcap_file(path, [&](const sentinel::CapturedPacket& packet) {
+        ++packet_number;
+        std::cout << "Packet " << packet_number << ": captured " << packet.bytes.size()
+                  << " bytes, original " << packet.original_length << " bytes\n";
+        if (inspect_frame(packet.bytes) != 0) ++rejected;
+    });
+    if (const auto* error = std::get_if<sentinel::PcapReadError>(&result)) {
+        switch (error->code) {
+        case sentinel::PcapReadErrorCode::open_failed:
+            std::cerr << "Error opening capture: "; break;
+        case sentinel::PcapReadErrorCode::read_failed:
+            std::cerr << "Error reading capture: "; break;
+        case sentinel::PcapReadErrorCode::unsupported_link_type:
+            std::cerr << "Error: "; break;
+        }
+        std::cerr << error->message << '\n';
+        return 1;
+    }
+    std::cout << "Packets read: " << std::get<sentinel::PcapReadSummary>(result).packet_count
+              << "; packets not analyzed: " << rejected << '\n';
+    return rejected == 0 ? 0 : 1;
+#else
+    (void)path;
+    std::cerr << "Error: PCAP support unavailable; install libpcap development files and rebuild.\n";
+    return 1;
+#endif
 }
 
 } // namespace
@@ -128,6 +191,9 @@ int main(int argc, char* argv[]) {
     }
     if (argc == 3 && std::string_view{argv[1]} == "inspect-hex") {
         return inspect_hex(argv[2]);
+    }
+    if (argc == 3 && std::string_view{argv[1]} == "inspect-pcap") {
+        return inspect_pcap(argv[2]);
     }
     usage(std::cerr);
     return 1;

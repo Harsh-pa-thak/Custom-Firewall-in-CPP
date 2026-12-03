@@ -21,7 +21,17 @@ FrameParseResult parse_ethernet_ipv4(std::span<const std::uint8_t> frame) {
         return *error;
     }
 
-    return EthernetIpv4Packet{ethernet, std::get<Ipv4Packet>(std::move(ipv4_result))};
+    auto ipv4 = std::get<Ipv4Packet>(std::move(ipv4_result));
+    std::optional<TcpHeader> tcp;
+    if (ipv4.header.protocol == 6 && !ipv4.more_fragments && ipv4.fragment_offset_bytes == 0) {
+        const auto ipv4_bytes = frame.subspan(ethernet.payload_offset, ethernet.payload_length);
+        auto tcp_result = parse_tcp_segment(ipv4_bytes.subspan(ipv4.payload_offset, ipv4.payload_length));
+        if (const auto* error = std::get_if<TcpError>(&tcp_result)) {
+            return *error;
+        }
+        tcp = std::get<TcpHeader>(std::move(tcp_result));
+    }
+    return EthernetIpv4Packet{ethernet, std::move(ipv4), std::move(tcp)};
 }
 
 } // namespace sentinel

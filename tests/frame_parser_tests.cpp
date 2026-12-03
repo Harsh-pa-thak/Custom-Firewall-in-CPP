@@ -16,6 +16,19 @@ void check(bool condition, std::string_view message) {
         ++failures;
     }
 }
+
+template<std::size_t N>
+void set_ipv4_checksum(std::array<std::uint8_t, N>& frame) {
+    frame[24] = frame[25] = 0;
+    std::uint32_t sum = 0;
+    for (std::size_t i = 14; i < 34; i += 2) {
+        sum += (static_cast<std::uint32_t>(frame[i]) << 8) | frame[i + 1];
+    }
+    while (sum >> 16) sum = (sum & 0xffff) + (sum >> 16);
+    const auto checksum = static_cast<std::uint16_t>(~sum);
+    frame[24] = static_cast<std::uint8_t>(checksum >> 8);
+    frame[25] = static_cast<std::uint8_t>(checksum);
+}
 } // namespace
 
 int main() {
@@ -71,5 +84,43 @@ int main() {
     const auto* vlan_error = std::get_if<sentinel::EthernetError>(&tagged);
     check(vlan_error && *vlan_error == sentinel::EthernetError::unsupported_vlan,
           "VLAN error is not interpreted as IPv4");
+
+    // Eight bytes after the IPv4 total length represent Ethernet padding.
+    std::array<std::uint8_t, 62> tcp_frame{};
+    tcp_frame[12] = 0x08;
+    tcp_frame[14] = 0x45; tcp_frame[17] = 40; tcp_frame[22] = 64; tcp_frame[23] = 6;
+    tcp_frame[34] = 0xc3; tcp_frame[35] = 0x50; tcp_frame[36] = 0x01; tcp_frame[37] = 0xbb;
+    tcp_frame[46] = 0x50; tcp_frame[47] = 0x02;
+    set_ipv4_checksum(tcp_frame);
+    const auto tcp_result = sentinel::parse_ethernet_ipv4(tcp_frame);
+    const auto* tcp_packet = std::get_if<sentinel::EthernetIpv4Packet>(&tcp_result);
+    check(tcp_packet && tcp_packet->tcp && tcp_packet->tcp->source_port == 50000 &&
+              tcp_packet->tcp->destination_port == 443 && tcp_packet->tcp->flags == 2 &&
+              tcp_packet->tcp->payload_length == 0,
+          "TCP dispatched within IPv4 length; Ethernet padding excluded");
+
+    auto short_tcp = tcp_frame;
+    short_tcp[17] = 39;
+    set_ipv4_checksum(short_tcp);
+    const auto short_tcp_result = sentinel::parse_ethernet_ipv4(short_tcp);
+    const auto* tcp_error = std::get_if<sentinel::TcpError>(&short_tcp_result);
+    check(tcp_error && *tcp_error == sentinel::TcpError::truncated_header,
+          "TCP cannot consume Ethernet padding as header");
+
+    auto first_fragment = tcp_frame;
+    first_fragment[17] = 36; first_fragment[20] = 0x20; first_fragment[21] = 0;
+    set_ipv4_checksum(first_fragment);
+    const auto fragment_result = sentinel::parse_ethernet_ipv4(first_fragment);
+    const auto* fragmented = std::get_if<sentinel::EthernetIpv4Packet>(&fragment_result);
+    check(fragmented && fragmented->ipv4.more_fragments && !fragmented->tcp,
+          "first IPv4 fragment skips TCP parsing");
+
+    auto later_fragment = first_fragment;
+    later_fragment[20] = 0; later_fragment[21] = 1;
+    set_ipv4_checksum(later_fragment);
+    const auto later_result = sentinel::parse_ethernet_ipv4(later_fragment);
+    const auto* later = std::get_if<sentinel::EthernetIpv4Packet>(&later_result);
+    check(later && later->ipv4.fragment_offset_bytes == 8 && !later->tcp,
+          "later IPv4 fragment skips TCP parsing");
     return failures == 0 ? 0 : 1;
 }

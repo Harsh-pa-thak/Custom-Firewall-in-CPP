@@ -39,3 +39,18 @@ run_case(checksum 1 "invalid IPv4 header checksum" inspect-hex "${invalid_checks
 run_case(missing_argument 1 "Usage:" inspect-hex)
 run_case(extra_argument 1 "Usage:" inspect-hex "${ipv4_frame}" extra)
 run_case(help 0 "inspect-hex" --help)
+
+set(tcp_frame "0123456789ab102030405060080045000028000000004006f8b7c0a80001c0a800c7c35001bb00000001000000005002100000000000")
+run_case(tcp_source 0 "TCP source port: 50000" inspect-hex "${tcp_frame}")
+run_case(tcp_destination 0 "TCP destination port: 443" inspect-hex "${tcp_frame}")
+run_case(tcp_flags 0 "TCP flags: SYN" inspect-hex "${tcp_frame}")
+set(short_tcp "0123456789ab102030405060080045000027000000004006f8b8c0a80001c0a800c7c35001bb00000001000000005002100000000000")
+run_case(truncated_tcp 1 "truncated TCP header" inspect-hex "${short_tcp}")
+set(fragment "0123456789ab102030405060080045000024000020004006d8bbc0a80001c0a800c7c35001bb00000001000000005002100000000000")
+run_case(fragment 0 "IPv4 fragment: reassembly is not supported" inspect-hex "${fragment}")
+execute_process(COMMAND "${SENTINEL}" inspect-hex "${fragment}"
+    RESULT_VARIABLE fragment_status OUTPUT_VARIABLE fragment_output ERROR_VARIABLE fragment_error)
+string(FIND "${fragment_output}" "TCP source port:" port_position)
+if(NOT "${fragment_status}" STREQUAL "0" OR NOT port_position EQUAL -1)
+    message(FATAL_ERROR "Fragment must not expose TCP fields: ${fragment_output} ${fragment_error}")
+endif()

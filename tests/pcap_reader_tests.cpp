@@ -47,10 +47,16 @@ int main(int argc, char* argv[]) {
     const auto empty_path = dir / "empty.pcap";
     const auto unsupported_path = dir / "unsupported.pcap";
     const auto damaged_path = dir / "damaged.pcap";
+    const auto corrupt_path = dir / "corrupt.pcap";
     write_capture(packet_path, 1, true);
     write_capture(empty_path, 1, false);
     write_capture(unsupported_path, 101, false);
     write_capture(damaged_path, 1, true, true);
+    {
+        std::ofstream corrupt(corrupt_path, std::ios::binary | std::ios::trunc);
+        corrupt << "not a pcap";
+        if (!corrupt) throw std::runtime_error("could not create corrupt test capture");
+    }
 
     // A 34-byte Ethernet + IPv4 packet with a known valid IPv4 header checksum.
     const std::array<std::uint8_t, 24> pcap_header{
@@ -68,6 +74,21 @@ int main(int argc, char* argv[]) {
     ipv4_capture.write(reinterpret_cast<const char*>(frame.data()), frame.size());
     if (!ipv4_capture) throw std::runtime_error("could not create IPv4 capture");
     ipv4_capture.close();
+
+    const std::array<std::uint8_t, 16> tcp_record{
+        0, 0, 0, 0, 0, 0, 0, 0, 54, 0, 0, 0, 54, 0, 0, 0};
+    const std::array<std::uint8_t, 54> tcp_frame{
+        0x01, 0x23, 0x45, 0x67, 0x89, 0xab, 0x10, 0x20, 0x30, 0x40, 0x50, 0x60,
+        0x08, 0x00, 0x45, 0x00, 0x00, 0x28, 0x00, 0x00, 0x00, 0x00, 0x40, 0x06,
+        0xf8, 0xb7, 0xc0, 0xa8, 0x00, 0x01, 0xc0, 0xa8, 0x00, 0xc7,
+        0xc3, 0x50, 0x01, 0xbb, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00,
+        0x50, 0x02, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00};
+    std::ofstream tcp_capture(dir / "tcp.pcap", std::ios::binary | std::ios::trunc);
+    tcp_capture.write(reinterpret_cast<const char*>(pcap_header.data()), pcap_header.size());
+    tcp_capture.write(reinterpret_cast<const char*>(tcp_record.data()), tcp_record.size());
+    tcp_capture.write(reinterpret_cast<const char*>(tcp_frame.data()), tcp_frame.size());
+    if (!tcp_capture) throw std::runtime_error("could not create TCP capture");
+    tcp_capture.close();
 
     std::size_t callbacks = 0;
     std::vector<std::uint8_t> captured;
@@ -102,5 +123,9 @@ int main(int argc, char* argv[]) {
     const auto* missing_error = std::get_if<sentinel::PcapReadError>(&missing);
     check(missing_error && missing_error->code == sentinel::PcapReadErrorCode::open_failed,
           "missing file reports open error");
+    const auto corrupt = sentinel::read_pcap_file(corrupt_path.string(), capture);
+    const auto* corrupt_error = std::get_if<sentinel::PcapReadError>(&corrupt);
+    check(corrupt_error && corrupt_error->code == sentinel::PcapReadErrorCode::open_failed,
+          "corrupt capture header reports open error");
     return failures == 0 ? 0 : 1;
 }

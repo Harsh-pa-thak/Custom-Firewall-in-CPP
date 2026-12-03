@@ -44,6 +44,8 @@ int main() {
     for (std::size_t i = 0; i < ipv4_header.size(); ++i) {
         frame[14 + i] = ipv4_header[i];
     }
+    frame[34] = 0xc3; frame[35] = 0x50; frame[37] = 53;
+    frame[39] = 95;
 
     const auto valid = sentinel::parse_ethernet_ipv4(frame);
     const auto* packet = std::get_if<sentinel::EthernetIpv4Packet>(&valid);
@@ -52,7 +54,8 @@ int main() {
               packet->ethernet.ether_type == 0x0800 &&
               packet->ipv4.header.source_address == std::array<std::uint8_t, 4>{192, 168, 0, 1} &&
               packet->ipv4.header.protocol == 17 && packet->ipv4.header.total_length_bytes == 115 &&
-              packet->ipv4.payload_offset == 20 && packet->ipv4.payload_length == 95,
+              packet->ipv4.payload_offset == 20 && packet->ipv4.payload_length == 95 &&
+              packet->udp && packet->udp->source_port == 50000 && packet->udp->destination_port == 53,
           "Ethernet and IPv4 fields and padding bounds");
 
     auto arp = frame;
@@ -122,5 +125,62 @@ int main() {
     const auto* later = std::get_if<sentinel::EthernetIpv4Packet>(&later_result);
     check(later && later->ipv4.fragment_offset_bytes == 8 && !later->tcp,
           "later IPv4 fragment skips TCP parsing");
+
+    auto udp_frame = tcp_frame;
+    udp_frame[17] = 28; udp_frame[23] = 17;
+    udp_frame[38] = 0; udp_frame[39] = 8;
+    set_ipv4_checksum(udp_frame);
+    const auto udp_result = sentinel::parse_ethernet_ipv4(udp_frame);
+    const auto* udp_packet = std::get_if<sentinel::EthernetIpv4Packet>(&udp_result);
+    check(udp_packet && udp_packet->udp && udp_packet->udp->source_port == 50000 &&
+              udp_packet->udp->destination_port == 443 && udp_packet->udp->payload_length == 0,
+          "UDP dispatched inside IPv4 length and excludes Ethernet padding");
+    udp_frame[39] = 9;
+    const auto udp_short_result = sentinel::parse_ethernet_ipv4(udp_frame);
+    const auto* udp_error = std::get_if<sentinel::UdpError>(&udp_short_result);
+    check(udp_error && *udp_error == sentinel::UdpError::truncated_datagram,
+          "UDP cannot consume Ethernet padding");
+    udp_frame[17] = 36; udp_frame[20] = 0x20; udp_frame[21] = 0;
+    set_ipv4_checksum(udp_frame);
+    const auto udp_fragment = sentinel::parse_ethernet_ipv4(udp_frame);
+    const auto* udp_fragment_packet = std::get_if<sentinel::EthernetIpv4Packet>(&udp_fragment);
+    check(udp_fragment_packet && udp_fragment_packet->ipv4.more_fragments && !udp_fragment_packet->udp,
+          "IPv4 fragment skips UDP parsing");
+    udp_frame[20] = 0; udp_frame[21] = 1;
+    set_ipv4_checksum(udp_frame);
+    const auto udp_later_result = sentinel::parse_ethernet_ipv4(udp_frame);
+    const auto* udp_later = std::get_if<sentinel::EthernetIpv4Packet>(&udp_later_result);
+    check(udp_later && udp_later->ipv4.fragment_offset_bytes == 8 && !udp_later->udp,
+          "later IPv4 fragment skips UDP parsing");
+
+    auto icmp_frame = tcp_frame;
+    icmp_frame[17] = 28; icmp_frame[23] = 1;
+    icmp_frame[34] = 8; icmp_frame[35] = 0; icmp_frame[36] = 0x12; icmp_frame[37] = 0x34;
+    icmp_frame[38] = 0xab; icmp_frame[39] = 0xcd; icmp_frame[40] = 0; icmp_frame[41] = 7;
+    set_ipv4_checksum(icmp_frame);
+    const auto icmp_result = sentinel::parse_ethernet_ipv4(icmp_frame);
+    const auto* icmp_packet = std::get_if<sentinel::EthernetIpv4Packet>(&icmp_result);
+    check(icmp_packet && icmp_packet->icmp && icmp_packet->icmp->type == 8 &&
+              icmp_packet->icmp->echo && icmp_packet->icmp->echo->identifier == 0xabcd &&
+              icmp_packet->icmp->echo->sequence == 7 && icmp_packet->icmp->remaining_length == 0,
+          "ICMP echo fields exclude Ethernet padding");
+    icmp_frame[17] = 27;
+    set_ipv4_checksum(icmp_frame);
+    const auto icmp_short = sentinel::parse_ethernet_ipv4(icmp_frame);
+    const auto* icmp_error = std::get_if<sentinel::IcmpError>(&icmp_short);
+    check(icmp_error && *icmp_error == sentinel::IcmpError::truncated_echo_header,
+          "ICMP cannot consume Ethernet padding");
+    icmp_frame[17] = 36; icmp_frame[20] = 0x20; icmp_frame[21] = 0;
+    set_ipv4_checksum(icmp_frame);
+    const auto icmp_fragment = sentinel::parse_ethernet_ipv4(icmp_frame);
+    const auto* icmp_fragment_packet = std::get_if<sentinel::EthernetIpv4Packet>(&icmp_fragment);
+    check(icmp_fragment_packet && icmp_fragment_packet->ipv4.more_fragments && !icmp_fragment_packet->icmp,
+          "IPv4 fragment skips ICMP parsing");
+    icmp_frame[20] = 0; icmp_frame[21] = 1;
+    set_ipv4_checksum(icmp_frame);
+    const auto icmp_later_result = sentinel::parse_ethernet_ipv4(icmp_frame);
+    const auto* icmp_later = std::get_if<sentinel::EthernetIpv4Packet>(&icmp_later_result);
+    check(icmp_later && icmp_later->ipv4.fragment_offset_bytes == 8 && !icmp_later->icmp,
+          "later IPv4 fragment skips ICMP parsing");
     return failures == 0 ? 0 : 1;
 }

@@ -86,6 +86,26 @@ int inspect_frame(std::span<const std::uint8_t> bytes) {
         }
         return 1;
     }
+    if (const auto* error = std::get_if<sentinel::UdpError>(&result)) {
+        switch (*error) {
+        case sentinel::UdpError::truncated_header:
+            std::cerr << "Error: truncated UDP header\n"; break;
+        case sentinel::UdpError::invalid_length:
+            std::cerr << "Error: invalid UDP length\n"; break;
+        case sentinel::UdpError::truncated_datagram:
+            std::cerr << "Error: truncated UDP datagram\n"; break;
+        }
+        return 1;
+    }
+    if (const auto* error = std::get_if<sentinel::IcmpError>(&result)) {
+        switch (*error) {
+        case sentinel::IcmpError::truncated_header:
+            std::cerr << "Error: truncated ICMP header\n"; break;
+        case sentinel::IcmpError::truncated_echo_header:
+            std::cerr << "Error: truncated ICMP echo header\n"; break;
+        }
+        return 1;
+    }
     if (const auto* unsupported = std::get_if<sentinel::UnsupportedEtherType>(&result)) {
         std::cerr << "Error: unsupported EtherType: 0x" << std::hex << std::setfill('0')
                   << std::setw(4) << unsupported->value << std::dec << std::setfill(' ') << '\n';
@@ -118,6 +138,22 @@ int inspect_frame(std::span<const std::uint8_t> bytes) {
         if (tcp.flags & 0x40) std::cout << " ECE";
         if (tcp.flags & 0x80) std::cout << " CWR";
         std::cout << '\n';
+    }
+    if (packet.udp) {
+        const auto& udp = *packet.udp;
+        std::cout << "UDP source port: " << udp.source_port
+                  << "\nUDP destination port: " << udp.destination_port
+                  << "\nUDP length: " << udp.length
+                  << "\nUDP payload length: " << udp.payload_length << '\n';
+    }
+    if (packet.icmp) {
+        const auto& icmp = *packet.icmp;
+        std::cout << "ICMP type: " << static_cast<unsigned>(icmp.type)
+                  << "\nICMP code: " << static_cast<unsigned>(icmp.code) << '\n';
+        if (icmp.echo) {
+            std::cout << "ICMP echo identifier: " << icmp.echo->identifier
+                      << "\nICMP echo sequence: " << icmp.echo->sequence << '\n';
+        }
     }
     return 0;
 }

@@ -1,9 +1,12 @@
 #include "frame_parser.hpp"
 #ifdef SENTINEL_HAS_PCAP
+#include "live_capture.hpp"
 #include "pcap_reader.hpp"
 #endif
 
 #include <array>
+#include <charconv>
+#include <csignal>
 #include <cstdint>
 #include <iomanip>
 #include <iostream>
@@ -17,8 +20,29 @@ void usage(std::ostream& out) {
     out << "Sentinel - educational Linux firewall and IDS\n"
            "Usage: sentinel [--help]\n"
            "       sentinel inspect-hex <ethernet-frame-hex>\n"
-           "       sentinel inspect-pcap <capture-file>\n";
+           "       sentinel inspect-pcap <capture-file>\n"
+           "       sentinel capture <interface> <seconds> <max-packets>\n";
 }
+
+bool parse_unsigned(std::string_view text, unsigned& value) {
+    const auto result = std::from_chars(text.data(), text.data() + text.size(), value);
+    return !text.empty() && result.ec == std::errc{} && result.ptr == text.data() + text.size();
+}
+
+#ifdef SENTINEL_HAS_PCAP
+volatile std::sig_atomic_t capture_interrupted = 0;
+void handle_capture_interrupt(int) { capture_interrupted = 1; }
+
+class InterruptHandler {
+public:
+    InterruptHandler() : previous_(std::signal(SIGINT, handle_capture_interrupt)) {}
+    ~InterruptHandler() { if (previous_ != SIG_ERR) std::signal(SIGINT, previous_); }
+    bool installed() const { return previous_ != SIG_ERR; }
+private:
+    using Handler = void (*)(int);
+    Handler previous_;
+};
+#endif
 
 int hex_value(char ch) {
     if (ch >= '0' && ch <= '9') return ch - '0';
@@ -218,6 +242,58 @@ int inspect_pcap(const char* path) {
 #endif
 }
 
+int capture_interface(std::string_view interface, std::string_view duration_text,
+                      std::string_view count_text) {
+    if (interface.empty() || interface == "any") {
+        std::cerr << "Error: specify one interface; 'any' is not supported.\n";
+        return 1;
+    }
+    unsigned seconds = 0;
+    if (!parse_unsigned(duration_text, seconds) || seconds < 1 || seconds > 60) {
+        std::cerr << "Error: capture duration must be 1-60 seconds.\n";
+        return 1;
+    }
+    unsigned max_packets = 0;
+    if (!parse_unsigned(count_text, max_packets) || max_packets < 1 || max_packets > 1000) {
+        std::cerr << "Error: capture limit must be 1-1000 packets.\n";
+        return 1;
+    }
+#ifdef SENTINEL_HAS_PCAP
+    capture_interrupted = 0;
+    const InterruptHandler handler;
+    if (!handler.installed()) {
+        std::cerr << "Error: could not install Ctrl+C handler.\n";
+        return 1;
+    }
+    std::size_t packet_number = 0;
+    std::size_t rejected = 0;
+    std::cout << "Capturing on " << interface << " for up to " << seconds << " seconds or "
+              << max_packets << " packets; press Ctrl+C to stop.\n" << std::flush;
+    const auto result = sentinel::capture_live(
+        {std::string(interface), seconds, max_packets},
+        [&](const sentinel::CapturedPacket& packet) {
+            ++packet_number;
+            std::cout << "Packet " << packet_number << ": captured " << packet.bytes.size()
+                      << " bytes, original " << packet.original_length << " bytes\n" << std::flush;
+            if (inspect_frame(packet.bytes) != 0) ++rejected;
+        },
+        [] { return capture_interrupted != 0; });
+    if (const auto* error = std::get_if<sentinel::LiveCaptureError>(&result)) {
+        std::cerr << "Error during capture: " << error->message << '\n';
+        return 1;
+    }
+    const auto& summary = std::get<sentinel::LiveCaptureSummary>(result);
+    std::cout << "Packets captured: " << summary.packet_count
+              << "; packets not analyzed: " << rejected << '\n';
+    if (capture_interrupted) return 130;
+    return 0;
+#else
+    (void)interface;
+    std::cerr << "Error: live capture unavailable; install libpcap development files and rebuild.\n";
+    return 1;
+#endif
+}
+
 } // namespace
 
 int main(int argc, char* argv[]) {
@@ -230,6 +306,9 @@ int main(int argc, char* argv[]) {
     }
     if (argc == 3 && std::string_view{argv[1]} == "inspect-pcap") {
         return inspect_pcap(argv[2]);
+    }
+    if (argc == 5 && std::string_view{argv[1]} == "capture") {
+        return capture_interface(argv[2], argv[3], argv[4]);
     }
     usage(std::cerr);
     return 1;

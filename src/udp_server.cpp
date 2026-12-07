@@ -27,11 +27,16 @@ int main(int argc , char * argv[]){
         cerr << "Error: Failed to create socket" << endl;
         exit(1);
     }
+
+
+    //send message
     int k = sendto(udpSocket,msg,strlen(msg)+1,0,(struct sockaddr*)&peerAddr,sizeof(peerAddr));
     if(k < 0){
         cerr << "Error: Failed to send message" << endl;
         exit(1);
     }
+
+    //close connection
     close(udpSocket);
     printf("Message sent to %s:%d\n", peer_ip, peerPort);
     printf("Message: %s\n", msg);

@@ -2,7 +2,7 @@
 
 ## Sentinel
 
-Sentinel is an educational C++20 Linux firewall and intrusion detection project. Its CLI can inspect an offline Ethernet II frame containing IPv4 or read Ethernet packets from a saved capture; it does not yet capture live traffic or filter packets and is not production-grade security software. See [PROGRESS.md](PROGRESS.md), [ROADMAP.md](ROADMAP.md), and [docs/security.md](docs/security.md) for status and limitations.
+Sentinel is a C++20 Linux firewall and intrusion detection project. Its CLI can inspect an offline Ethernet II frame containing IPv4 or read Ethernet packets from a saved capture; it does not yet capture live traffic or filter packets and is not production-grade security software.
 
 Build and test with CMake:
 

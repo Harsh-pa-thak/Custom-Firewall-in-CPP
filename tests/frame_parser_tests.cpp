@@ -39,6 +39,7 @@ void check_capture_prefixes(std::span<const std::uint8_t> frame,
         }
         check(correct, "capture prefix returns the expected error or complete packet");
     }
+    
 }
 
 template<std::size_t N>

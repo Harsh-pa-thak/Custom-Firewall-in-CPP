@@ -91,6 +91,38 @@ int main(int argc, char* argv[]) {
     tcp_capture.write(reinterpret_cast<const char*>(tcp_frame.data()), tcp_frame.size());
     if (!tcp_capture) throw std::runtime_error("could not create TCP capture");
     tcp_capture.close();
+    
+    auto short_record = packet_header;
+    short_record[8] = 34;
+
+    std::ofstream mixed(
+        dir / "mixed.pcap",
+        std::ios::binary | std::ios::trunc);
+
+    
+    mixed.write(reinterpret_cast<const char*>(pcap_header.data()),
+                pcap_header.size());
+
+    
+    mixed.write(reinterpret_cast<const char*>(packet_header.data()),
+                packet_header.size());
+    mixed.write(reinterpret_cast<const char*>(frame.data()),
+                frame.size());
+
+    
+    mixed.write(reinterpret_cast<const char*>(short_record.data()),
+                short_record.size());
+    mixed.write(reinterpret_cast<const char*>(frame.data()), 34);
+
+    mixed.write(reinterpret_cast<const char*>(tcp_record.data()),
+                tcp_record.size());
+    mixed.write(reinterpret_cast<const char*>(tcp_frame.data()),
+                tcp_frame.size());
+
+    mixed.close();
+    if (!mixed) {
+        throw std::runtime_error("could not create mixed capture");
+    }
 
     auto icmp_frame = frame;
     icmp_frame[20] = 0; icmp_frame[23] = 1;

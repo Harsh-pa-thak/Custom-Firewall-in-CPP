@@ -50,6 +50,10 @@ if(BUILD_TESTING)
     add_test(NAME live_capture_loop COMMAND live_capture_tests)
     add_test(NAME offline_cli COMMAND ${CMAKE_COMMAND}
         -DSENTINEL=$<TARGET_FILE:sentinel> -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/cli_tests.cmake)
+    set_tests_properties(ipv4_header_start ethernet_frame ethernet_ipv4_dispatch
+        tcp_header udp_header icmp_header PROPERTIES LABELS "parser")
+    set_tests_properties(offline_cli PROPERTIES LABELS "cli")
+    set_tests_properties(live_capture_loop PROPERTIES LABELS "capture")
     if(TARGET PkgConfig::PCAP)
         add_executable(live_capture_config_tests tests/live_capture_config_tests.cpp src/live_capture.cpp src/live_capture_loop.cpp)
         target_compile_features(live_capture_config_tests PRIVATE cxx_std_20)
@@ -66,5 +70,8 @@ if(BUILD_TESTING)
             -DREADER_TESTS=$<TARGET_FILE:pcap_reader_tests>
             -DFIXTURE_DIR=${CMAKE_CURRENT_BINARY_DIR}/pcap-cli-fixtures
             -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/pcap_cli_tests.cmake)
+        set_tests_properties(pcap_reader PROPERTIES LABELS "pcap")
+        set_tests_properties(pcap_cli PROPERTIES LABELS "pcap;cli")
+        set_tests_properties(live_capture_config PROPERTIES LABELS "capture")
     endif()
 endif()

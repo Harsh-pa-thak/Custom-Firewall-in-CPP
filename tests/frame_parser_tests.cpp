@@ -6,6 +6,7 @@
 #include <span>
 #include <string_view>
 #include <variant>
+#include <vector>
 
 namespace {
 int failures = 0;
@@ -14,6 +15,29 @@ void check(bool condition, std::string_view message) {
     if (!condition) {
         std::cerr << "FAIL: " << message << '\n';
         ++failures;
+    }
+}
+
+void check_capture_prefixes(std::span<const std::uint8_t> frame,
+                            std::size_t complete_length, std::string_view name) {
+    for (std::size_t size = 0; size <= frame.size(); ++size) {
+        // Own only the captured prefix; do not leave the full frame behind the view.
+        const std::vector<std::uint8_t> captured(frame.begin(), frame.begin() + size);
+        const auto result = sentinel::parse_ethernet_ipv4(captured);
+        bool correct = false;
+        if (size < 14) {
+            const auto* error = std::get_if<sentinel::EthernetError>(&result);
+            correct = error && *error == sentinel::EthernetError::truncated_header;
+        } else if (size < complete_length) {
+            const auto* error = std::get_if<sentinel::Ipv4HeaderError>(&result);
+            correct = error && *error == sentinel::Ipv4HeaderError::truncated;
+        } else {
+            correct = std::holds_alternative<sentinel::EthernetIpv4Packet>(result);
+        }
+        if (!correct) {
+            std::cerr << "Prefix case: " << name << ", captured bytes: " << size << '\n';
+        }
+        check(correct, "capture prefix returns the expected error or complete packet");
     }
 }
 
@@ -57,6 +81,7 @@ int main() {
               packet->ipv4.payload_offset == 20 && packet->ipv4.payload_length == 95 &&
               packet->udp && packet->udp->source_port == 50000 && packet->udp->destination_port == 53,
           "Ethernet and IPv4 fields and padding bounds");
+    check_capture_prefixes(frame, 14 + 115, "UDP with payload");
 
     auto arp = frame;
     arp[13] = 0x06;
@@ -101,6 +126,7 @@ int main() {
               tcp_packet->tcp->destination_port == 443 && tcp_packet->tcp->flags == 2 &&
               tcp_packet->tcp->payload_length == 0,
           "TCP dispatched within IPv4 length; Ethernet padding excluded");
+    check_capture_prefixes(tcp_frame, 14 + 40, "TCP");
 
     auto short_tcp = tcp_frame;
     short_tcp[17] = 39;
@@ -164,6 +190,7 @@ int main() {
               icmp_packet->icmp->echo && icmp_packet->icmp->echo->identifier == 0xabcd &&
               icmp_packet->icmp->echo->sequence == 7 && icmp_packet->icmp->remaining_length == 0,
           "ICMP echo fields exclude Ethernet padding");
+    check_capture_prefixes(icmp_frame, 14 + 28, "ICMP echo");
     icmp_frame[17] = 27;
     set_ipv4_checksum(icmp_frame);
     const auto icmp_short = sentinel::parse_ethernet_ipv4(icmp_frame);

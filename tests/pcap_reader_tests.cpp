@@ -20,13 +20,14 @@ void check(bool condition, std::string_view message) {
 }
 
 void write_capture(const std::filesystem::path& path, std::uint8_t link_type,
-                   bool add_packet, bool truncate_record = false) {
+                   bool add_packet, bool truncate_record = false,
+                   std::uint8_t original_length = 60) {
     // Little-endian classic PCAP global header: version 2.4, snaplen 65535.
     const std::array<std::uint8_t, 24> header{
         0xd4, 0xc3, 0xb2, 0xa1, 2, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0xff, 0xff, 0, 0, link_type, 0, 0, 0};
     const std::array<std::uint8_t, 16> record{
-        0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 60, 0, 0, 0};
+        0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, original_length, 0, 0, 0};
     const std::array<std::uint8_t, 14> frame{
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0x08, 0x00};
     std::ofstream out(path, std::ios::binary | std::ios::trunc);
@@ -116,6 +117,27 @@ int main(int argc, char* argv[]) {
     check(summary && summary->packet_count == 1 && callbacks == 1 && captured.size() == 14 &&
               captured[0] == 1 && captured[13] == 0 && wire_length == 60,
           "one packet uses captured length and preserves original wire length");
+
+    callbacks = 0;
+    const auto inconsistent_path = dir / "inconsistent.pcap";
+    for (const std::uint8_t original_length : {0, 13}) {
+        write_capture(inconsistent_path, 1, true, false, original_length);
+        const auto inconsistent = sentinel::read_pcap_file(inconsistent_path.string(), capture);
+        const auto* error = std::get_if<sentinel::PcapReadError>(&inconsistent);
+        check(error && error->code == sentinel::PcapReadErrorCode::read_failed &&
+                  error->message.find("captured length exceeds original length") != std::string::npos,
+              "inconsistent capture lengths report a useful read error");
+        check(callbacks == 0, "inconsistent record never reaches the packet callback");
+        callbacks = 0;
+    }
+
+    const auto exact_path = dir / "exact.pcap";
+    write_capture(exact_path, 1, true, false, 14);
+    const auto exact = sentinel::read_pcap_file(exact_path.string(), capture);
+    const auto* exact_summary = std::get_if<sentinel::PcapReadSummary>(&exact);
+    check(exact_summary && exact_summary->packet_count == 1 && callbacks == 1 &&
+              captured.size() == 14 && wire_length == 14,
+          "equal captured and original lengths are valid");
 
     callbacks = 0;
     const auto empty = sentinel::read_pcap_file(empty_path.string(), capture);

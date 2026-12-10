@@ -34,6 +34,10 @@ PcapReadResult read_pcap_file(const std::string& path, const PacketCallback& on_
         if (status == 0) {
             continue;
         }
+        if (header->caplen > header->len) {
+            return PcapReadError{PcapReadErrorCode::read_failed,
+                                 "Invalid packet record: captured length exceeds original length"};
+        }
         on_packet(CapturedPacket{std::span<const std::uint8_t>{data, header->caplen}, header->len});
         ++packet_count;
     }

@@ -85,4 +85,28 @@ bool matches_rule(const Rule& rule, const EthernetIpv4Packet& packet) {
            (!rule.destination_port || *rule.destination_port == destination_port);
 }
 
+std::optional<RuleMatch> evaluate_rules(std::span<const Rule> rules,
+                                       const EthernetIpv4Packet& packet) {
+    // Reject an invalid configuration even when an earlier rule would match.
+    for (const auto& rule : rules) {
+        validate_rule(rule);
+    }
+    for (std::size_t index = 0; index < rules.size(); ++index) {
+        if (matches_rule(rules[index], packet)) {
+            return RuleMatch{rules[index].action, index};
+        }
+    }
+    return std::nullopt;
+}
+
+PolicyDecision evaluate_policy(std::span<const Rule> rules,
+                               const EthernetIpv4Packet& packet,
+                               RuleAction default_action) {
+    const auto match = evaluate_rules(rules, packet);
+    if (match) {
+        return PolicyDecision{match->action, match->rule_index};
+    }
+    return PolicyDecision{default_action, std::nullopt};
+}
+
 } // namespace sentinel

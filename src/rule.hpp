@@ -1,8 +1,10 @@
 #pragma once
 
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <optional>
+#include <span>
 
 namespace sentinel {
 
@@ -52,5 +54,26 @@ void validate_rule(const Rule& rule);
 // Requires successfully parsed packet data. Checks conditions, not action.
 // Invalid rule configuration throws; a packet mismatch returns false.
 bool matches_rule(const Rule& rule, const EthernetIpv4Packet& packet);
+
+struct RuleMatch {
+    RuleAction action;
+    std::size_t rule_index; // Zero-based position in the supplied list.
+};
+
+// Earlier list entries have higher priority; specificity does not reorder rules.
+// Validates every rule before evaluation. No match is not an allow/drop verdict.
+std::optional<RuleMatch> evaluate_rules(std::span<const Rule> rules,
+                                       const EthernetIpv4Packet& packet);
+
+struct PolicyDecision {
+    RuleAction action;
+    // Present for a rule match; absent when the default policy was used.
+    std::optional<std::size_t> matched_rule_index;
+};
+
+// Invalid rules still throw; default_action applies only to a valid no-match.
+PolicyDecision evaluate_policy(std::span<const Rule> rules,
+                               const EthernetIpv4Packet& packet,
+                               RuleAction default_action = RuleAction::drop);
 
 } // namespace sentinel

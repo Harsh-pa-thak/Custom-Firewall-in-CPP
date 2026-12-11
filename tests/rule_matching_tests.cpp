@@ -122,5 +122,97 @@ int main() {
     rule.destination_port.reset();
     check(sentinel::matches_rule(rule, *tcp) && sentinel::matches_rule(rule, udp),
           "omitted protocol and ports leave only address conditions");
+
+    sentinel::Rule broad_allow{};
+    broad_allow.source_address = sentinel::Ipv4Cidr{{192, 168, 0, 0}, 24};
+    broad_allow.protocol = 6;
+    broad_allow.destination_port = 22;
+    broad_allow.action = sentinel::RuleAction::allow;
+    auto specific_drop = broad_allow;
+    specific_drop.source_address = sentinel::Ipv4Cidr{{192, 168, 0, 1}, 32};
+    specific_drop.action = sentinel::RuleAction::drop;
+
+    const std::array drop_first{specific_drop, broad_allow};
+    const auto dropped = sentinel::evaluate_rules(drop_first, *tcp);
+    check(dropped && dropped->action == sentinel::RuleAction::drop && dropped->rule_index == 0,
+          "first matching drop wins over later allow");
+
+    const std::array allow_first{broad_allow, specific_drop};
+    const auto allowed = sentinel::evaluate_rules(allow_first, *tcp);
+    check(allowed && allowed->action == sentinel::RuleAction::allow && allowed->rule_index == 0,
+          "reversing order changes verdict; specificity does not override position");
+
+    packet = *tcp;
+    packet.ipv4.header.source_address = {192, 168, 0, 10};
+    const auto second = sentinel::evaluate_rules(drop_first, packet);
+    check(second && second->action == sentinel::RuleAction::allow && second->rule_index == 1,
+          "skip nonmatching rule and report second rule's original position");
+    packet.tcp->destination_port = 80;
+    check(!sentinel::evaluate_rules(drop_first, packet), "no matching rule returns no result");
+    check(!sentinel::evaluate_rules(std::span<const sentinel::Rule>{}, *tcp),
+          "empty list returns no result, not implicit allow or drop");
+
+    const std::array duplicates{broad_allow, broad_allow};
+    const auto duplicate_match = sentinel::evaluate_rules(duplicates, *tcp);
+    check(duplicate_match && duplicate_match->rule_index == 0 &&
+              duplicate_match->action == sentinel::RuleAction::allow,
+          "identical matching rules select the earliest index");
+
+    auto invalid_rule = broad_allow;
+    invalid_rule.protocol = 1; // ICMP cannot have a destination port condition.
+    const std::array invalid_after_match{broad_allow, invalid_rule};
+    bool invalid_list_rejected = false;
+    try { (void)sentinel::evaluate_rules(invalid_after_match, *tcp); }
+    catch (const std::invalid_argument&) { invalid_list_rejected = true; }
+    check(invalid_list_rejected, "earlier allow cannot hide a later invalid rule");
+    const std::array invalid_before_match{invalid_rule, broad_allow};
+    invalid_list_rejected = false;
+    try { (void)sentinel::evaluate_rules(invalid_before_match, *tcp); }
+    catch (const std::invalid_argument&) { invalid_list_rejected = true; }
+    check(invalid_list_rejected, "invalid rule before a match is rejected");
+
+    const auto again = sentinel::evaluate_rules(drop_first, *tcp);
+    check(again && dropped && again->action == dropped->action &&
+              again->rule_index == dropped->rule_index,
+          "repeated evaluation of unchanged inputs is deterministic");
+
+    const auto initial_policy = sentinel::evaluate_policy({}, *tcp);
+    check(initial_policy.action == sentinel::RuleAction::drop &&
+              !initial_policy.matched_rule_index.has_value(),
+          "omitted default is DROP with default-policy provenance");
+
+    auto unmatched_packet = *tcp;
+    unmatched_packet.tcp->destination_port = 80;
+    auto second_rule_packet = *tcp;
+    second_rule_packet.ipv4.header.source_address = {192, 168, 0, 10};
+    for (const auto default_action : {sentinel::RuleAction::drop, sentinel::RuleAction::allow}) {
+        const auto empty_policy = sentinel::evaluate_policy({}, *tcp, default_action);
+        check(empty_policy.action == default_action && !empty_policy.matched_rule_index,
+              "empty list uses the configured default");
+        const auto no_match = sentinel::evaluate_policy(drop_first, unmatched_packet, default_action);
+        check(no_match.action == default_action && !no_match.matched_rule_index,
+              "nonempty list without a match uses the configured default");
+        const auto matched_drop = sentinel::evaluate_policy(drop_first, *tcp, default_action);
+        check(matched_drop.action == sentinel::RuleAction::drop &&
+                  matched_drop.matched_rule_index == 0,
+              "matching DROP overrides either default and preserves index zero");
+        const auto matched_allow = sentinel::evaluate_policy(allow_first, *tcp, default_action);
+        check(matched_allow.action == sentinel::RuleAction::allow &&
+                  matched_allow.matched_rule_index == 0,
+              "matching ALLOW overrides either default without changing rule order");
+        const auto later_match = sentinel::evaluate_policy(drop_first, second_rule_packet, default_action);
+        check(later_match.action == sentinel::RuleAction::allow &&
+                  later_match.matched_rule_index == 1,
+              "policy decision preserves the original index after skipping a nonmatch");
+
+        bool invalid_policy_rejected = false;
+        try { (void)sentinel::evaluate_policy(invalid_after_match, *tcp, default_action); }
+        catch (const std::invalid_argument&) { invalid_policy_rejected = true; }
+        check(invalid_policy_rejected, "invalid configuration cannot be hidden by a match or default");
+        invalid_policy_rejected = false;
+        try { (void)sentinel::evaluate_policy(invalid_before_match, unmatched_packet, default_action); }
+        catch (const std::invalid_argument&) { invalid_policy_rejected = true; }
+        check(invalid_policy_rejected, "invalid configuration is not a no-match fallback");
+    }
     return failures == 0 ? 0 : 1;
 }

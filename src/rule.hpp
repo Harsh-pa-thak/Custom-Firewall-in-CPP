@@ -29,7 +29,7 @@ enum class RuleAction {
     drop,
 };
 
-// Stored conditions; configuration validation comes later.
+// Stored conditions; validate_rule checks protocol/port consistency.
 // An absent condition means no restriction on that field.
 struct Rule {
     std::optional<Ipv4Cidr> source_address;
@@ -43,5 +43,14 @@ struct Rule {
 // Checks only address conditions, not protocol, ports or action.
 bool matches_addresses(const Rule& rule, const Ipv4Address& source,
                        const Ipv4Address& destination);
+
+struct EthernetIpv4Packet;
+
+// Throws std::invalid_argument if an explicit non-TCP/UDP protocol has ports.
+void validate_rule(const Rule& rule);
+
+// Requires successfully parsed packet data. Checks conditions, not action.
+// Invalid rule configuration throws; a packet mismatch returns false.
+bool matches_rule(const Rule& rule, const EthernetIpv4Packet& packet);
 
 } // namespace sentinel

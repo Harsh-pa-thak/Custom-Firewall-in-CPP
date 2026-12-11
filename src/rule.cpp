@@ -1,4 +1,5 @@
 #include "rule.hpp"
+#include "frame_parser.hpp"
 
 #include <stdexcept>
 
@@ -42,6 +43,46 @@ bool matches_addresses(const Rule& rule, const Ipv4Address& source,
         return false;
     }
     return true;
+}
+
+void validate_rule(const Rule& rule) {
+    if ((rule.source_port || rule.destination_port) && rule.protocol &&
+        *rule.protocol != 6 && *rule.protocol != 17) {
+        throw std::invalid_argument("Port conditions require TCP, UDP, or an unspecified protocol");
+    }
+}
+
+bool matches_rule(const Rule& rule, const EthernetIpv4Packet& packet) {
+    validate_rule(rule);
+    const auto& ip = packet.ipv4;
+    if (!matches_addresses(rule, ip.header.source_address, ip.header.destination_address)) {
+        return false;
+    }
+    if (rule.protocol && *rule.protocol != ip.header.protocol) {
+        return false;
+    }
+    if (!rule.source_port && !rule.destination_port) {
+        return true;
+    }
+
+    // No reassembly: even a first fragment cannot satisfy a port condition.
+    if (ip.more_fragments || ip.fragment_offset_bytes != 0) {
+        return false;
+    }
+
+    std::uint16_t source_port;
+    std::uint16_t destination_port;
+    if (ip.header.protocol == 6 && packet.tcp) {
+        source_port = packet.tcp->source_port;
+        destination_port = packet.tcp->destination_port;
+    } else if (ip.header.protocol == 17 && packet.udp) {
+        source_port = packet.udp->source_port;
+        destination_port = packet.udp->destination_port;
+    } else {
+        return false;
+    }
+    return (!rule.source_port || *rule.source_port == source_port) &&
+           (!rule.destination_port || *rule.destination_port == destination_port);
 }
 
 } // namespace sentinel

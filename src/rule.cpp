@@ -91,12 +91,18 @@ std::optional<RuleMatch> evaluate_rules(std::span<const Rule> rules,
     for (const auto& rule : rules) {
         validate_rule(rule);
     }
+    std::optional<RuleMatch> first_allow;
     for (std::size_t index = 0; index < rules.size(); ++index) {
         if (matches_rule(rules[index], packet)) {
-            return RuleMatch{rules[index].action, index};
+            if (rules[index].action == RuleAction::drop) {
+                return RuleMatch{RuleAction::drop, index};
+            }
+            if (!first_allow) {
+                first_allow = RuleMatch{RuleAction::allow, index};
+            }
         }
     }
-    return std::nullopt;
+    return first_allow;
 }
 
 PolicyDecision evaluate_policy(std::span<const Rule> rules,

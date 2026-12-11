@@ -2,6 +2,7 @@
 #include "frame_parser.hpp"
 
 #include <array>
+#include <algorithm>
 #include <iostream>
 #include <stdexcept>
 #include <string_view>
@@ -135,18 +136,51 @@ int main() {
     const std::array drop_first{specific_drop, broad_allow};
     const auto dropped = sentinel::evaluate_rules(drop_first, *tcp);
     check(dropped && dropped->action == sentinel::RuleAction::drop && dropped->rule_index == 0,
-          "first matching drop wins over later allow");
+          "matching drop wins over later allow");
 
     const std::array allow_first{broad_allow, specific_drop};
-    const auto allowed = sentinel::evaluate_rules(allow_first, *tcp);
-    check(allowed && allowed->action == sentinel::RuleAction::allow && allowed->rule_index == 0,
-          "reversing order changes verdict; specificity does not override position");
+    const auto denied_after_allow = sentinel::evaluate_rules(allow_first, *tcp);
+    check(denied_after_allow && denied_after_allow->action == sentinel::RuleAction::drop &&
+              denied_after_allow->rule_index == 1,
+          "later matching DROP overrides earlier ALLOW and supplies its own index");
+
+    auto broad_drop = broad_allow;
+    broad_drop.action = sentinel::RuleAction::drop;
+    auto specific_allow = specific_drop;
+    specific_allow.action = sentinel::RuleAction::allow;
+    for (const auto rules : {std::array{specific_allow, broad_drop},
+                             std::array{broad_drop, specific_allow}}) {
+        const auto result = sentinel::evaluate_rules(rules, *tcp);
+        check(result && result->action == sentinel::RuleAction::drop,
+              "specific ALLOW cannot override a matching broad DROP in either order");
+    }
+
+    const std::array overlapping{broad_allow, specific_drop, broad_allow};
+    std::array<std::size_t, 3> order{0, 1, 2};
+    do {
+        const std::array rules{overlapping[order[0]], overlapping[order[1]], overlapping[order[2]]};
+        const auto result = sentinel::evaluate_rules(rules, *tcp);
+        const auto drop_position = static_cast<std::size_t>(
+            std::find(order.begin(), order.end(), 1) - order.begin());
+        check(result && result->action == sentinel::RuleAction::drop &&
+                  result->rule_index == drop_position,
+              "all permutations deny and identify the matching DROP");
+    } while (std::next_permutation(order.begin(), order.end()));
+
+    const std::array duplicate_drops{broad_allow, specific_drop, broad_drop};
+    const auto first_drop = sentinel::evaluate_rules(duplicate_drops, *tcp);
+    check(first_drop && first_drop->action == sentinel::RuleAction::drop && first_drop->rule_index == 1,
+          "multiple matching DROP rules report the earliest matching DROP");
 
     packet = *tcp;
     packet.ipv4.header.source_address = {192, 168, 0, 10};
     const auto second = sentinel::evaluate_rules(drop_first, packet);
     check(second && second->action == sentinel::RuleAction::allow && second->rule_index == 1,
           "skip nonmatching rule and report second rule's original position");
+    const auto allow_without_conflict = sentinel::evaluate_rules(allow_first, packet);
+    check(allow_without_conflict && allow_without_conflict->action == sentinel::RuleAction::allow &&
+              allow_without_conflict->rule_index == 0,
+          "nonmatching later DROP does not override a matching ALLOW");
     packet.tcp->destination_port = 80;
     check(!sentinel::evaluate_rules(drop_first, packet), "no matching rule returns no result");
     check(!sentinel::evaluate_rules(std::span<const sentinel::Rule>{}, *tcp),
@@ -170,6 +204,11 @@ int main() {
     try { (void)sentinel::evaluate_rules(invalid_before_match, *tcp); }
     catch (const std::invalid_argument&) { invalid_list_rejected = true; }
     check(invalid_list_rejected, "invalid rule before a match is rejected");
+    const std::array invalid_after_drop{specific_drop, invalid_rule};
+    invalid_list_rejected = false;
+    try { (void)sentinel::evaluate_rules(invalid_after_drop, *tcp); }
+    catch (const std::invalid_argument&) { invalid_list_rejected = true; }
+    check(invalid_list_rejected, "matching DROP cannot hide an invalid configuration");
 
     const auto again = sentinel::evaluate_rules(drop_first, *tcp);
     check(again && dropped && again->action == dropped->action &&
@@ -196,10 +235,13 @@ int main() {
         check(matched_drop.action == sentinel::RuleAction::drop &&
                   matched_drop.matched_rule_index == 0,
               "matching DROP overrides either default and preserves index zero");
-        const auto matched_allow = sentinel::evaluate_policy(allow_first, *tcp, default_action);
+        const auto matched_allow = sentinel::evaluate_policy(duplicates, *tcp, default_action);
         check(matched_allow.action == sentinel::RuleAction::allow &&
                   matched_allow.matched_rule_index == 0,
-              "matching ALLOW overrides either default without changing rule order");
+              "matching ALLOW without a matching DROP overrides either default");
+        const auto conflict = sentinel::evaluate_policy(allow_first, *tcp, default_action);
+        check(conflict.action == sentinel::RuleAction::drop && conflict.matched_rule_index == 1,
+              "matching DROP beats ALLOW under either default policy");
         const auto later_match = sentinel::evaluate_policy(drop_first, second_rule_packet, default_action);
         check(later_match.action == sentinel::RuleAction::allow &&
                   later_match.matched_rule_index == 1,

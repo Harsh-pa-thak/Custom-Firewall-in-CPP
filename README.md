@@ -2,7 +2,9 @@
 
 ## Sentinel
 
-Sentinel is a C++20 Linux firewall and intrusion detection project. Its CLI can inspect an offline Ethernet II frame containing IPv4 or read Ethernet packets from a saved capture; it does not yet capture live traffic or filter packets and is not production-grade security software.
+Sentinel is a C++20 Linux firewall and intrusion detection project. Its CLI can inspect offline Ethernet II/IPv4 frames, read saved Ethernet captures, and perform bounded live capture in the isolated VM lab. It does not yet enforce filtering and is not production-grade security software.
+
+The rule evaluator uses **deny-overrides**: any matching DROP wins over matching ALLOW rules, regardless of order. If no DROP matches, a matching ALLOW wins. If nothing matches, the configured default applies (DROP unless explicitly changed). The returned rule index explains the decision. Rule evaluation is currently tested through its C++ API; CLI rule configuration and live enforcement are not implemented yet.
 
 Build and test with CMake:
 
@@ -18,7 +20,7 @@ Inspect a synthetic Ethernet frame supplied as continuous hexadecimal bytes:
 ./build/sentinel inspect-hex 0123456789ab10203040506008004500001c000000004011f8b8c0a80001c0a800c7c350003500080000
 ```
 
-This example has a UDP header with an empty payload; Sentinel reports its ports and length but does not validate the UDP checksum. Input must be Ethernet II with an IPv4 packet and valid IPv4 header checksum. VLAN parsing, live packet capture and fragment reassembly are not supported.
+This example has a UDP header with an empty payload; Sentinel reports its ports and length but does not validate the UDP checksum. Input must be Ethernet II with an IPv4 packet and valid IPv4 header checksum. VLAN parsing and fragment reassembly are not supported.
 
 Unfragmented IPv4 packets carrying TCP also show TCP ports and flags. TCP checksum and option validation are not implemented; fragmented IPv4 packets are reported without TCP parsing.
 

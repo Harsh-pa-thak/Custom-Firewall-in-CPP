@@ -60,7 +60,8 @@ struct RuleMatch {
     std::size_t rule_index; // Zero-based position in the supplied list.
 };
 
-// Earlier list entries have higher priority; specificity does not reorder rules.
+// Any matching DROP overrides all matching ALLOW rules, regardless of order.
+// Report the earliest matching DROP, otherwise the earliest matching ALLOW.
 // Validates every rule before evaluation. No match is not an allow/drop verdict.
 std::optional<RuleMatch> evaluate_rules(std::span<const Rule> rules,
                                        const EthernetIpv4Packet& packet);

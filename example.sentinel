@@ -1,0 +1,13 @@
+# Sentinel firewall rules
+
+# What to do when no rule matches:
+default block
+
+# Allow the lab network to reach SSH on the firewall VM:
+allow tcp from 192.168.100.0/24 to 192.168.100.20 destination-port 22
+
+# Block this particular client from reaching SSH:
+block tcp from 192.168.100.50 to 192.168.100.20 destination-port 22
+
+# Allow ICMP traffic, including ping, between the two VMs:
+allow icmp from 192.168.100.10 to 192.168.100.20

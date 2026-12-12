@@ -1,4 +1,5 @@
 #include "frame_parser.hpp"
+#include "rule_parser.hpp"
 #ifdef SENTINEL_HAS_PCAP
 #include "live_capture.hpp"
 #include "pcap_reader.hpp"
@@ -20,7 +21,7 @@ void usage(std::ostream& out) {
     out << "Sentinel - educational Linux firewall and IDS\n"
            "Usage: sentinel [--help]\n"
            "       sentinel inspect-hex <ethernet-frame-hex>\n"
-           "       sentinel inspect-pcap <capture-file>\n"
+           "       sentinel inspect-pcap <capture-file> [--rules <rule-file>]\n"
            "       sentinel capture <interface> <seconds> <max-packets>\n";
 }
 
@@ -91,7 +92,14 @@ void print_ipv4(const std::array<std::uint8_t, 4>& address) {
     }
 }
 
-int inspect_frame(std::span<const std::uint8_t> bytes) {
+struct VerdictCounts {
+    std::size_t allowed{};
+    std::size_t dropped{};
+};
+
+int inspect_frame(std::span<const std::uint8_t> bytes,
+                  const sentinel::RuleConfiguration* config = nullptr,
+                  VerdictCounts* counts = nullptr) {
     const auto result = sentinel::parse_ethernet_ipv4(bytes);
     if (const auto* error = std::get_if<sentinel::EthernetError>(&result)) {
         std::cerr << "Error: " << error_message(*error) << '\n';
@@ -179,6 +187,19 @@ int inspect_frame(std::span<const std::uint8_t> bytes) {
                       << "\nICMP echo sequence: " << icmp.echo->sequence << '\n';
         }
     }
+    if (config) {
+        const auto decision = sentinel::evaluate_policy(config->rules, packet, config->default_action);
+        const bool allowed = decision.action == sentinel::RuleAction::allow;
+        std::cout << "Offline verdict: " << (allowed ? "ALLOW" : "DROP");
+        if (decision.matched_rule_index) {
+            std::cout << " (rule line " << config->rule_lines.at(*decision.matched_rule_index)
+                      << (allowed ? ", matching allow and no matching block" : ", matching block overrides allows")
+                      << ")\n";
+        } else {
+            std::cout << " (default at line " << config->default_line << ", no rule matched)\n";
+        }
+        if (counts) ++(allowed ? counts->allowed : counts->dropped);
+    }
     return 0;
 }
 
@@ -210,15 +231,31 @@ int inspect_hex(std::string_view hex) {
     return inspect_frame(bytes);
 }
 
-int inspect_pcap(const char* path) {
+int inspect_pcap(const char* path, const char* rule_path = nullptr) {
 #ifdef SENTINEL_HAS_PCAP
+    std::optional<sentinel::RuleConfiguration> config;
+    if (rule_path) {
+        auto loaded = sentinel::load_rule_configuration(rule_path);
+        if (const auto* error = std::get_if<sentinel::RuleConfigurationError>(&loaded)) {
+            std::cerr << rule_path;
+            if (error->line != 0) std::cerr << ':' << error->line;
+            std::cerr << ": " << error->message << '\n';
+            return 1;
+        }
+        config = std::get<sentinel::RuleConfiguration>(std::move(loaded));
+        std::cout << "Offline policy: " << rule_path << " (deny-overrides; no traffic enforcement)\n";
+    }
+    VerdictCounts counts;
     std::size_t packet_number = 0;
     std::size_t rejected = 0;
     const auto result = sentinel::read_pcap_file(path, [&](const sentinel::CapturedPacket& packet) {
         ++packet_number;
         std::cout << "Packet " << packet_number << ": captured " << packet.bytes.size()
                   << " bytes, original " << packet.original_length << " bytes\n";
-        if (inspect_frame(packet.bytes) != 0) ++rejected;
+        if (inspect_frame(packet.bytes, config ? &*config : nullptr, &counts) != 0) {
+            ++rejected;
+            if (config) std::cout << "Offline verdict: NOT EVALUATED (packet parsing failed or unsupported)\n";
+        }
     });
     if (const auto* error = std::get_if<sentinel::PcapReadError>(&result)) {
         switch (error->code) {
@@ -234,9 +271,12 @@ int inspect_pcap(const char* path) {
     }
     std::cout << "Packets read: " << std::get<sentinel::PcapReadSummary>(result).packet_count
               << "; packets not analyzed: " << rejected << '\n';
+    if (config) std::cout << "Policy totals: ALLOW " << counts.allowed << "; DROP " << counts.dropped
+                          << "; NOT EVALUATED " << rejected << '\n';
     return rejected == 0 ? 0 : 1;
 #else
     (void)path;
+    (void)rule_path;
     std::cerr << "Error: PCAP support unavailable; install libpcap development files and rebuild.\n";
     return 1;
 #endif
@@ -296,7 +336,7 @@ int capture_interface(std::string_view interface, std::string_view duration_text
 
 } // namespace
 
-int main(int argc, char* argv[]) {
+int main(int argc, char* argv[]) try {
     if (argc == 1 || (argc == 2 && std::string_view{argv[1]} == "--help")) {
         usage(std::cout);
         return 0;
@@ -307,9 +347,16 @@ int main(int argc, char* argv[]) {
     if (argc == 3 && std::string_view{argv[1]} == "inspect-pcap") {
         return inspect_pcap(argv[2]);
     }
+    if (argc == 5 && std::string_view{argv[1]} == "inspect-pcap" &&
+        std::string_view{argv[3]} == "--rules") {
+        return inspect_pcap(argv[2], argv[4]);
+    }
     if (argc == 5 && std::string_view{argv[1]} == "capture") {
         return capture_interface(argv[2], argv[3], argv[4]);
     }
     usage(std::cerr);
+    return 1;
+} catch (const std::exception& error) {
+    std::cerr << "Error: " << error.what() << '\n';
     return 1;
 }

@@ -4,7 +4,32 @@
 
 Sentinel is a C++20 Linux firewall and intrusion detection project. Its CLI can inspect offline Ethernet II/IPv4 frames, read saved Ethernet captures, and perform bounded live capture in the isolated VM lab. It does not yet enforce filtering and is not production-grade security software.
 
-The rule evaluator uses **deny-overrides**: any matching DROP wins over matching ALLOW rules, regardless of order. If no DROP matches, a matching ALLOW wins. If nothing matches, the configured default applies (DROP unless explicitly changed). The returned rule index explains the decision. Rule evaluation is currently tested through its C++ API; CLI rule configuration and live enforcement are not implemented yet.
+The rule evaluator uses **deny-overrides**: any matching DROP wins over matching ALLOW rules, regardless of order or specificity. If no DROP matches, a matching ALLOW wins. If nothing matches, the configured default applies. Offline verdicts identify the winning rule's file line or the default. Live enforcement is not implemented yet.
+
+M3 is implemented and tested. Rules can be loaded from a plain `.sentinel` file.
+Use one statement per line, with exactly one default before the rules.
+
+```text
+default block
+allow tcp from 192.168.100.0/24 to 192.168.100.20 destination-port 22
+block tcp from 192.168.100.50 to any destination-port 22
+allow icmp from 192.168.100.10 to 192.168.100.20
+allow icmp from 192.168.100.20 to 192.168.100.10
+```
+
+After building, inspect a capture with `./build/sentinel inspect-pcap traffic.pcap --rules config.sentinel`.
+Paths may be relative or absolute. `#` begins a comment. Supported protocols are
+`tcp`, `udp`, `icmp`, and `any`. Addresses accept IPv4, CIDR, or `any`.
+Optional `source-port` and `destination-port` clauses use decimal 0–65535.
+When both are supplied, source-port comes first. Keywords are lowercase and
+numeric fields reject leading zeros. ICMP rules cannot contain ports.
+
+Invalid files fail before any packet is processed and report the file and line.
+Limits are 1 MiB per file, 4096 bytes per line (excluding LF, including CR), and
+4096 rules. Offline output distinguishes ALLOW, DROP and NOT EVALUATED, and prints
+totals. A policy DROP is a successful evaluation. Exit status 1 indicates invalid
+arguments/configuration, capture errors or packets that could not be analyzed.
+Rules are stateless and directional, so replies need matching rules too.
 
 Build and test with CMake:
 

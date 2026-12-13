@@ -74,7 +74,7 @@ void validate_rule(const Rule& rule) {
 
 bool matches_rule(
     const Rule& rule,
-    const EthernetIpv4Packet& packet) {
+    const ParsedIpv4Packet& packet) {
 
     validate_rule(rule);
 
@@ -122,7 +122,7 @@ bool matches_rule(
 
 std::optional<RuleMatch> evaluate_rules(
     std::span<const Rule> rules,
-    const EthernetIpv4Packet& packet) {
+    const ParsedIpv4Packet& packet) {
 
     // Validate every rule before returning any decision.
     for (const auto& rule : rules) {
@@ -153,7 +153,7 @@ std::optional<RuleMatch> evaluate_rules(
 
 PolicyDecision evaluate_policy(
     std::span<const Rule> rules,
-    const EthernetIpv4Packet& packet,
+    const ParsedIpv4Packet& packet,
     RuleAction default_action) {
 
     const auto match = evaluate_rules(rules, packet);

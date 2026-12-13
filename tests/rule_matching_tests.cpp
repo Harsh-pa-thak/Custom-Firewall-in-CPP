@@ -38,6 +38,27 @@ int main() {
     rule.protocol = 6;
     rule.destination_port = 22;
     check(sentinel::matches_rule(rule, *tcp), "parsed TCP/22 matches drop rule");
+    const auto raw_bytes = std::span{frame}.subspan(14);
+    const auto raw_result = sentinel::parse_ipv4_with_transport(raw_bytes);
+    const auto* raw = std::get_if<sentinel::ParsedIpv4Packet>(&raw_result);
+    if (!raw) {
+        std::cerr << "FAIL: raw IPv4 TCP fixture did not parse\n";
+        return 1;
+    }
+    auto allow_rule = rule;
+    allow_rule.action = sentinel::RuleAction::allow;
+    const std::array conflict_rules{allow_rule, rule, rule};
+    const auto raw_decision = sentinel::evaluate_policy(conflict_rules, *raw);
+    const auto frame_decision = sentinel::evaluate_policy(conflict_rules, *tcp);
+    check(raw_decision.action == sentinel::RuleAction::drop &&
+          raw_decision.matched_rule_index == 1 &&
+          raw_decision.action == frame_decision.action &&
+          raw_decision.matched_rule_index == frame_decision.matched_rule_index,
+          "raw IPv4 and Ethernet produce the same earliest deny-overrides decision");
+    const auto truncated = sentinel::parse_ipv4_with_transport(raw_bytes.first(raw_bytes.size() - 1));
+    const auto* error = std::get_if<sentinel::Ipv4HeaderError>(&truncated);
+    check(error && *error == sentinel::Ipv4HeaderError::truncated,
+          "raw path rejects truncated packets before rule evaluation");
     rule.action = sentinel::RuleAction::allow;
     check(sentinel::matches_rule(rule, *tcp), "action does not affect matching");
 

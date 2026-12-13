@@ -112,4 +112,18 @@ Ipv4PacketResult parse_ipv4_packet(std::span<const std::uint8_t> packet) {
     };
 }
 
+const char* ipv4_error_message(Ipv4HeaderError error) noexcept {
+    switch (error) {
+    case Ipv4HeaderError::truncated: return "truncated IPv4 packet";
+    case Ipv4HeaderError::unsupported_version: return "unsupported IP version";
+    case Ipv4HeaderError::invalid_header_length: return "invalid IPv4 header length";
+    case Ipv4HeaderError::invalid_total_length: return "invalid IPv4 total length";
+    case Ipv4HeaderError::invalid_checksum: return "invalid IPv4 header checksum";
+    case Ipv4HeaderError::invalid_options: return "invalid IPv4 options";
+    case Ipv4HeaderError::invalid_fragment_flags: return "invalid IPv4 fragment flags";
+    case Ipv4HeaderError::invalid_fragment_length: return "invalid IPv4 fragment length";
+    }
+    return "unknown IPv4 error";
+}
+
 } // namespace sentinel

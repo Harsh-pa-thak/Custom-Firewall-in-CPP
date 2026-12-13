@@ -46,14 +46,14 @@ struct Rule {
 bool matches_addresses(const Rule& rule, const Ipv4Address& source,
                        const Ipv4Address& destination);
 
-struct EthernetIpv4Packet;
+struct ParsedIpv4Packet;
 
 // Throws std::invalid_argument if an explicit non-TCP/UDP protocol has ports.
 void validate_rule(const Rule& rule);
 
 // Requires successfully parsed packet data. Checks conditions, not action.
 // Invalid rule configuration throws; a packet mismatch returns false.
-bool matches_rule(const Rule& rule, const EthernetIpv4Packet& packet);
+bool matches_rule(const Rule& rule, const ParsedIpv4Packet& packet);
 
 struct RuleMatch {
     RuleAction action;
@@ -64,7 +64,7 @@ struct RuleMatch {
 // Report the earliest matching DROP, otherwise the earliest matching ALLOW.
 // Validates every rule before evaluation. No match is not an allow/drop verdict.
 std::optional<RuleMatch> evaluate_rules(std::span<const Rule> rules,
-                                       const EthernetIpv4Packet& packet);
+                                       const ParsedIpv4Packet& packet);
 
 struct PolicyDecision {
     RuleAction action;
@@ -74,7 +74,7 @@ struct PolicyDecision {
 
 // Invalid rules still throw; default_action applies only to a valid no-match.
 PolicyDecision evaluate_policy(std::span<const Rule> rules,
-                               const EthernetIpv4Packet& packet,
+                               const ParsedIpv4Packet& packet,
                                RuleAction default_action = RuleAction::drop);
 
 } // namespace sentinel

@@ -62,20 +62,6 @@ const char* error_message(sentinel::EthernetError error) {
     return "unknown Ethernet error";
 }
 
-const char* error_message(sentinel::Ipv4HeaderError error) {
-    switch (error) {
-    case sentinel::Ipv4HeaderError::truncated: return "truncated IPv4 packet";
-    case sentinel::Ipv4HeaderError::unsupported_version: return "unsupported IP version";
-    case sentinel::Ipv4HeaderError::invalid_header_length: return "invalid IPv4 header length";
-    case sentinel::Ipv4HeaderError::invalid_total_length: return "invalid IPv4 total length";
-    case sentinel::Ipv4HeaderError::invalid_checksum: return "invalid IPv4 header checksum";
-    case sentinel::Ipv4HeaderError::invalid_options: return "invalid IPv4 options";
-    case sentinel::Ipv4HeaderError::invalid_fragment_flags: return "invalid IPv4 fragment flags";
-    case sentinel::Ipv4HeaderError::invalid_fragment_length: return "invalid IPv4 fragment length";
-    }
-    return "unknown IPv4 error";
-}
-
 void print_mac(const std::array<std::uint8_t, 6>& address) {
     for (std::size_t i = 0; i < address.size(); ++i) {
         if (i != 0) std::cout << ':';
@@ -106,7 +92,7 @@ int inspect_frame(std::span<const std::uint8_t> bytes,
         return 1;
     }
     if (const auto* error = std::get_if<sentinel::Ipv4HeaderError>(&result)) {
-        std::cerr << "Error: " << error_message(*error) << '\n';
+        std::cerr << "Error: " << sentinel::ipv4_error_message(*error) << '\n';
         return 1;
     }
     if (const auto* error = std::get_if<sentinel::TcpError>(&result)) {

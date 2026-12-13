@@ -52,5 +52,6 @@ struct Ipv4Packet {
 
 using Ipv4PacketResult = std::variant<Ipv4Packet, Ipv4HeaderError>;
 Ipv4PacketResult parse_ipv4_packet(std::span<const std::uint8_t> packet);
+const char* ipv4_error_message(Ipv4HeaderError error) noexcept;
 
 } // namespace sentinel

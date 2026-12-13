@@ -9,7 +9,7 @@ if(PkgConfig_FOUND)
 endif()
 
 if(TARGET PkgConfig::NFQUEUE)
-    add_library(sentinel_nfqueue src/nfqueue_connection.cpp)
+    add_library(sentinel_nfqueue STATIC src/nfqueue_connection.cpp src/nfqueue_binding.cpp)
     target_compile_features(sentinel_nfqueue PUBLIC cxx_std_20)
     target_include_directories(sentinel_nfqueue PUBLIC src)
     target_link_libraries(sentinel_nfqueue PRIVATE PkgConfig::NFQUEUE)
@@ -39,6 +39,19 @@ if(BUILD_TESTING)
         set_tests_properties(nfqueue_connection PROPERTIES LABELS "nfqueue")
         add_executable(nfqueue_connection_probe tests/nfqueue_connection_probe.cpp)
         target_link_libraries(nfqueue_connection_probe PRIVATE sentinel_nfqueue)
+        add_executable(nfqueue_binding_tests tests/nfqueue_binding_tests.cpp)
+        target_link_libraries(nfqueue_binding_tests PRIVATE sentinel_nfqueue PkgConfig::NFQUEUE)
+        target_link_options(nfqueue_binding_tests PRIVATE
+            "-Wl,--wrap=nfq_open" "-Wl,--wrap=nfq_close"
+            "-Wl,--wrap=nfq_create_queue" "-Wl,--wrap=nfq_destroy_queue")
+        add_test(NAME nfqueue_binding COMMAND nfqueue_binding_tests)
+        set_tests_properties(nfqueue_binding PROPERTIES LABELS "nfqueue")
+        add_executable(nfqueue_binding_probe tests/nfqueue_binding_probe.cpp)
+        target_link_libraries(nfqueue_binding_probe PRIVATE sentinel_nfqueue)
+        add_executable(nfqueue_receive_probe tests/nfqueue_receive_probe.cpp
+            src/ipv4.cpp src/ethernet.cpp src/frame_parser.cpp src/tcp.cpp src/udp.cpp src/icmp.cpp
+            src/rule.cpp src/rule_parser.cpp)
+        target_link_libraries(nfqueue_receive_probe PRIVATE sentinel_nfqueue PkgConfig::NFQUEUE)
     endif()
     add_executable(rule_configuration_tests tests/rule_configuration_tests.cpp src/rule_parser.cpp src/rule.cpp)
     target_compile_features(rule_configuration_tests PRIVATE cxx_std_20)

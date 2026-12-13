@@ -13,12 +13,19 @@
 
 namespace sentinel {
 
-struct EthernetIpv4Packet {
-    EthernetFrame ethernet;
+struct ParsedIpv4Packet {
     Ipv4Packet ipv4;
     std::optional<TcpHeader> tcp;
     std::optional<UdpHeader> udp;
     std::optional<IcmpHeader> icmp;
+};
+
+using ParsedIpv4Result = std::variant<ParsedIpv4Packet, Ipv4HeaderError, TcpError, UdpError, IcmpError>;
+
+ParsedIpv4Result parse_ipv4_with_transport(std::span<const std::uint8_t> bytes);
+
+struct EthernetIpv4Packet : ParsedIpv4Packet {
+    EthernetFrame ethernet;
 };
 
 struct UnsupportedEtherType {

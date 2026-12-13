@@ -1,6 +1,7 @@
 #include "nfqueue_connection.hpp"
 
 #include <cerrno>
+#include <stdint.h>
 #include <libnetfilter_queue/libnetfilter_queue.h>
 
 namespace sentinel {

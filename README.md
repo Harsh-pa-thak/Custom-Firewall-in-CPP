@@ -2,14 +2,14 @@
 
 ## Sentinel
 
-Sentinel is a C++20 Linux firewall and intrusion detection project. Its CLI can inspect offline Ethernet II/IPv4 frames, read saved Ethernet captures, and perform bounded live capture in the isolated VM lab. It does not yet enforce filtering and is not production-grade security software.
+Sentinel is an educational C++20 Linux firewall and intrusion detection project. Its CLI can inspect offline Ethernet II/IPv4 frames, read saved Ethernet captures, and perform bounded live capture. The separate NFQUEUE lab probe can enforce a verdict for one queued IPv4 packet.
 
-The rule evaluator uses **deny-overrides**: any matching DROP wins over matching ALLOW rules, regardless of order or specificity. If no DROP matches, a matching ALLOW wins. If nothing matches, the configured default applies. Offline verdicts identify the winning rule's file line or the default. Live enforcement is not implemented yet.
+The rule evaluator uses **deny-overrides**: any matching DROP wins over matching ALLOW rules, regardless of order or specificity. If no DROP matches, a matching ALLOW wins. If nothing matches, the configured default applies. Offline verdicts identify the winning rule's file line or the default.
 
 M4 is in progress. The optional `sentinel_nfqueue` C++ library owns a connection
 and can bind and release a numbered queue. In the isolated VM, the receive
-probe can preview the rule decision and its source line with `--rules FILE`.
-The probe sends a fixed ACCEPT on successful parsing so a lab ping completes.
+probe evaluates one queued packet with `--rules FILE`, sends the resulting
+kernel verdict, and reports the rule or default that produced it.
 CMake builds the library when `pkg-config` finds
 `libnetfilter_queue`. The `nfqueue` CTest group uses simulated library calls.
 The connection, binding and receive probes are intended for explicit use in the isolated VM lab.

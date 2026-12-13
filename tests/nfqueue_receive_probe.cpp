@@ -31,6 +31,7 @@ struct Receipt {
     sentinel::Ipv4HeaderStart ipv4;
     const sentinel::RuleConfiguration* rules = nullptr;
     std::optional<sentinel::PolicyDecision> decision;
+    std::uint32_t sent_verdict = NF_ACCEPT;
 };
 
 std::error_code system_error() noexcept {
@@ -80,12 +81,16 @@ int on_packet(nfq_q_handle* queue, nfgenmsg* message, nfq_data* data, void* cont
         receipt.packet_exception = std::current_exception();
         return -1;
     }
-    // Report the policy decision in the lab. This fixed verdict releases the test packet.
+    // Without a rule file, the receive-only lab probe releases a valid packet.
+    const std::uint32_t verdict =
+        receipt.decision && receipt.decision->action == sentinel::RuleAction::drop
+            ? NF_DROP : NF_ACCEPT;
     errno = 0;
-    if (nfq_set_verdict(queue, receipt.id, NF_ACCEPT, 0, nullptr) < 0) {
+    if (nfq_set_verdict(queue, receipt.id, verdict, 0, nullptr) < 0) {
         receipt.verdict_error = system_error();
         return -1;
     }
+    receipt.sent_verdict = verdict;
     return 0;
 }
 
@@ -176,11 +181,12 @@ int main(int argc, char** argv) {
             throw std::system_error(error, "release NFQUEUE binding");
         }
         std::cout << "Received IPv4 packet ID " << receipt.id << " with "
-                  << receipt.copied_bytes << " copied bytes and sent NF_ACCEPT\n";
+                  << receipt.copied_bytes << " copied bytes and sent "
+                  << (receipt.sent_verdict == NF_DROP ? "NF_DROP" : "NF_ACCEPT") << '\n';
         std::cout << "Parsed IPv4 protocol " << static_cast<unsigned>(receipt.ipv4.protocol)
                   << ", total length " << receipt.ipv4.total_length_bytes << " bytes\n";
         if (const auto& decision = receipt.decision) {
-            std::cout << "Policy preview: "
+            std::cout << "Policy decision: "
                       << (decision->action == sentinel::RuleAction::allow ? "ALLOW" : "DROP");
             if (const auto index = decision->matched_rule_index) {
                 std::cout << " (rule line " << rules->rule_lines[*index] << ")\n";

@@ -1,0 +1,3 @@
+default block
+allow tcp from 192.168.100.10 to 192.168.100.20 destination-port 54001
+allow udp from 192.168.100.10 to 192.168.100.20 destination-port 54002

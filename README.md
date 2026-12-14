@@ -6,11 +6,20 @@ Sentinel is an educational C++20 Linux firewall and intrusion detection project.
 
 The rule evaluator uses **deny-overrides**: any matching DROP wins over matching ALLOW rules, regardless of order or specificity. If no DROP matches, a matching ALLOW wins. If nothing matches, the configured default applies. Offline verdicts identify the winning rule's file line or the default.
 
-M4's bounded isolated-VM lab deliverable is complete. M5 has begun with a tested
-directional IPv4 flow identifier and extraction from parsed TCP/UDP packets;
-a bounded table associates both directions with one entry and reports the matched
-direction. TCP state, expiry and stateful
-verdict handling are not implemented yet.
+M4's bounded isolated-VM lab deliverable is complete. M5 implements bounded
+bidirectional TCP/UDP tracking, supported TCP handshake/sequence/FIN/RST handling,
+retransmissions, deterministic expiry and explainable stateful verdicts.
+Explicit DROP rules still override tracked flows. Fragments, unsupported TCP
+transitions and new flows at capacity are refused. This educational tracker does
+not implement full TCP window/option/checksum validation or out-of-order buffering.
+Live M5 VM verification and the deferred theory review remain pending.
+
+`sentinel replay-state RULES TRACE [MAX-ENTRIES]` evaluates timestamped raw-IPv4
+hex lines without privileges. Each trace line is `milliseconds IPv4-hex`.
+With NFQUEUE development files, CMake also builds
+`sentinel-stateful RULES QUEUE SECONDS MAX-PACKETS`. Use it only in the isolated
+lab; `tests/lab/m5_run.py` supervises temporary queueing of both directions and
+prints its recovery command. The receiver itself does not install firewall rules.
 The optional `sentinel_nfqueue` C++ library owns a connection
 and can bind and release a numbered queue. In the isolated VM, the receive
 probe evaluates one queued packet with `--rules FILE`, sends the resulting

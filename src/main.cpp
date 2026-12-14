@@ -1,5 +1,6 @@
 #include "frame_parser.hpp"
 #include "rule_parser.hpp"
+#include "stateful_replay.hpp"
 #ifdef SENTINEL_HAS_PCAP
 #include "live_capture.hpp"
 #include "pcap_reader.hpp"
@@ -22,6 +23,7 @@ void usage(std::ostream& out) {
            "Usage: sentinel [--help]\n"
            "       sentinel inspect-hex <ethernet-frame-hex>\n"
            "       sentinel inspect-pcap <capture-file> [--rules <rule-file>]\n"
+           "       sentinel replay-state <rule-file> <trace-file> [max-entries]\n"
            "       sentinel capture <interface> <seconds> <max-packets>\n";
 }
 
@@ -329,6 +331,14 @@ int main(int argc, char* argv[]) try {
     }
     if (argc == 3 && std::string_view{argv[1]} == "inspect-hex") {
         return inspect_hex(argv[2]);
+    }
+    if ((argc == 4 || argc == 5) && std::string_view{argv[1]} == "replay-state") {
+        unsigned limit = 4096;
+        if (argc == 5 && (!parse_unsigned(argv[4], limit) || limit > 65536)) {
+            std::cerr << "Error: connection limit must be 0-65536.\n";
+            return 1;
+        }
+        return sentinel::replay_state(argv[2], argv[3], limit);
     }
     if (argc == 3 && std::string_view{argv[1]} == "inspect-pcap") {
         return inspect_pcap(argv[2]);

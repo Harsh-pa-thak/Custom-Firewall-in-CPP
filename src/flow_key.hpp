@@ -6,6 +6,8 @@
 
 namespace sentinel {
 
+enum class FlowDirection { original, reverse };
+
 // Directional IPv4 transport identity, not proof of a valid connection.
 // Addresses use wire-order octets; ports are decoded numeric values.
 // This value type does not validate protocols or extract keys from packets.

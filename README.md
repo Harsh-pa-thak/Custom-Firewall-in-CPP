@@ -6,7 +6,9 @@ Sentinel is an educational C++20 Linux firewall and intrusion detection project.
 
 The rule evaluator uses **deny-overrides**: any matching DROP wins over matching ALLOW rules, regardless of order or specificity. If no DROP matches, a matching ALLOW wins. If nothing matches, the configured default applies. Offline verdicts identify the winning rule's file line or the default.
 
-M4 is in progress. The optional `sentinel_nfqueue` C++ library owns a connection
+M4's bounded isolated-VM lab deliverable is complete. M5 has begun with a tested
+directional IPv4 flow identifier; connection tracking is not implemented yet.
+The optional `sentinel_nfqueue` C++ library owns a connection
 and can bind and release a numbered queue. In the isolated VM, the receive
 probe evaluates one queued packet with `--rules FILE`, sends the resulting
 kernel verdict, and reports the rule or default that produced it.

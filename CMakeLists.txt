@@ -30,6 +30,18 @@ target_compile_features(sentinel PRIVATE cxx_std_20)
 
 include(CTest)
 if(BUILD_TESTING)
+    add_executable(flow_key_tests tests/flow_key_tests.cpp)
+    target_compile_features(flow_key_tests PRIVATE cxx_std_20)
+    target_include_directories(flow_key_tests PRIVATE src)
+    add_test(NAME flow_key COMMAND flow_key_tests)
+    set_tests_properties(flow_key PROPERTIES LABELS "state")
+    add_executable(flow_key_extraction_tests tests/flow_key_extraction_tests.cpp
+        src/flow_key.cpp src/frame_parser.cpp src/ipv4.cpp src/ethernet.cpp
+        src/tcp.cpp src/udp.cpp src/icmp.cpp)
+    target_compile_features(flow_key_extraction_tests PRIVATE cxx_std_20)
+    target_include_directories(flow_key_extraction_tests PRIVATE src)
+    add_test(NAME flow_key_extraction COMMAND flow_key_extraction_tests)
+    set_tests_properties(flow_key_extraction PROPERTIES LABELS "state")
     if(TARGET sentinel_nfqueue)
         add_executable(nfqueue_connection_tests tests/nfqueue_connection_tests.cpp)
         target_link_libraries(nfqueue_connection_tests PRIVATE sentinel_nfqueue)

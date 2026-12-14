@@ -8,7 +8,8 @@ The rule evaluator uses **deny-overrides**: any matching DROP wins over matching
 
 M4's bounded isolated-VM lab deliverable is complete. M5 has begun with a tested
 directional IPv4 flow identifier and extraction from parsed TCP/UDP packets;
-a bounded table now stores directional keys. TCP state, expiry and stateful
+a bounded table associates both directions with one entry and reports the matched
+direction. TCP state, expiry and stateful
 verdict handling are not implemented yet.
 The optional `sentinel_nfqueue` C++ library owns a connection
 and can bind and release a numbered queue. In the isolated VM, the receive

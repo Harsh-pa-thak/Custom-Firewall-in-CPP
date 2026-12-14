@@ -17,6 +17,7 @@ void check(bool condition, std::string_view message) {
 
 int main() {
     using sentinel::FlowInsertResult;
+    using sentinel::FlowDirection;
     const sentinel::FlowKey tcp{
         {192, 168, 100, 10}, {192, 168, 100, 20}, 50000, 443, 6};
     auto udp = tcp;
@@ -53,7 +54,63 @@ int main() {
 
     const sentinel::FlowKey reverse{tcp.destination_address, tcp.source_address,
                                    tcp.destination_port, tcp.source_port, tcp.protocol};
-    check(!single.contains(reverse), "reverse association is not yet implemented");
+    check(single.contains(reverse), "reverse endpoints find the same entry");
+    check(single.lookup(tcp) == FlowDirection::original &&
+              single.lookup(reverse) == FlowDirection::reverse,
+          "lookup reports direction relative to insertion");
+    check(single.insert(reverse) == FlowInsertResult::already_present && single.size() == 1,
+          "reverse duplicate consumes no slot even when full");
+    check(single.lookup(tcp) == FlowDirection::original,
+          "reverse insertion preserves the original orientation");
+    check(!single.lookup(other), "unrelated flow has no direction match");
+    auto wrong_protocol = reverse;
+    wrong_protocol.protocol = 17;
+    check(!single.contains(wrong_protocol), "reverse lookup still requires matching protocol");
+    const sentinel::FlowKey only_addresses{tcp.destination_address, tcp.source_address,
+                                          tcp.source_port, tcp.destination_port, tcp.protocol};
+    const sentinel::FlowKey only_ports{tcp.source_address, tcp.destination_address,
+                                      tcp.destination_port, tcp.source_port, tcp.protocol};
+    check(!single.contains(only_addresses) && !single.contains(only_ports),
+          "swapping only addresses or only ports cannot identify the reverse flow");
+    check(single.erase(reverse) && single.size() == 0 &&
+              !single.contains(tcp) && !single.contains(reverse),
+          "reverse removal removes the shared entry in both directions");
+    check(!single.erase(reverse), "repeated reverse removal reports absent");
+    check(single.insert(reverse) == FlowInsertResult::inserted &&
+              single.lookup(reverse) == FlowDirection::original &&
+              single.lookup(tcp) == FlowDirection::reverse,
+          "either endpoint may be the first observed direction");
+
+    sentinel::ConnectionTable pairs{3};
+    check(pairs.insert(tcp) == FlowInsertResult::inserted &&
+              pairs.insert(udp) == FlowInsertResult::inserted &&
+              pairs.insert(other) == FlowInsertResult::inserted,
+          "distinct flows coexist");
+    check(pairs.lookup(sentinel::reverse_flow_key(udp)) == FlowDirection::reverse &&
+              pairs.lookup(sentinel::reverse_flow_key(other)) == FlowDirection::reverse,
+          "reverse lookup works beyond the first entry");
+    check(pairs.erase(reverse) && pairs.contains(udp) && pairs.contains(other) && pairs.size() == 2,
+          "reverse removal preserves unrelated entries");
+
+    sentinel::ConnectionTable identical{1};
+    const sentinel::FlowKey self{{127, 0, 0, 1}, {127, 0, 0, 1}, 1234, 1234, 17};
+    check(identical.insert(self) == FlowInsertResult::inserted &&
+              identical.lookup(self) == FlowDirection::original &&
+              identical.insert(sentinel::reverse_flow_key(self)) == FlowInsertResult::already_present,
+          "identical endpoints deterministically use original direction");
+
+    sentinel::ConnectionTable same_address{1};
+    auto local = self;
+    local.destination_port = 4321;
+    check(same_address.insert(local) == FlowInsertResult::inserted &&
+              same_address.lookup(sentinel::reverse_flow_key(local)) == FlowDirection::reverse,
+          "same address with different ports retains direction");
+    sentinel::ConnectionTable same_port{1};
+    auto equal_ports = tcp;
+    equal_ports.destination_port = equal_ports.source_port;
+    check(same_port.insert(equal_ports) == FlowInsertResult::inserted &&
+              same_port.lookup(sentinel::reverse_flow_key(equal_ports)) == FlowDirection::reverse,
+          "same port with different addresses retains direction");
 
     bool rejected = false;
     try {

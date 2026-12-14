@@ -20,6 +20,11 @@ struct FlowKey {
     bool operator==(const FlowKey&) const = default;
 };
 
+constexpr FlowKey reverse_flow_key(const FlowKey& key) noexcept {
+    return {key.destination_address, key.source_address,
+            key.destination_port, key.source_port, key.protocol};
+}
+
 struct ParsedIpv4Packet;
 
 enum class FlowKeyError {

@@ -41,6 +41,9 @@ int main() {
     const sentinel::FlowKey reply{tcp.destination_address, tcp.source_address,
                                  tcp.destination_port, tcp.source_port, tcp.protocol};
     check(reply != tcp, "swapped endpoints identify the reverse direction");
+    check(sentinel::reverse_flow_key(tcp) == reply,
+          "reversal swaps both endpoints and preserves protocol");
+    check(sentinel::reverse_flow_key(reply) == tcp, "reversing twice restores the key");
 
     const sentinel::FlowKey limits{{0, 0, 0, 0}, {255, 255, 255, 255}, 0, 65535, 255};
     check(limits.source_port == 0 && limits.destination_port == 65535 &&
@@ -52,5 +55,11 @@ int main() {
               zero.source_port == 0 && zero.destination_port == 0 && zero.protocol == 0,
           "default fields are initialized; zero is a value, not a wildcard");
     check(zero != limits, "boundary values remain distinct");
+    const auto reversed_limits = sentinel::reverse_flow_key(limits);
+    check(reversed_limits.source_address == limits.destination_address &&
+              reversed_limits.destination_address == limits.source_address &&
+              reversed_limits.source_port == 65535 && reversed_limits.destination_port == 0 &&
+              reversed_limits.protocol == 255,
+          "reversal preserves numeric boundaries");
     return failures == 0 ? 0 : 1;
 }

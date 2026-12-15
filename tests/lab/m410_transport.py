@@ -25,7 +25,7 @@ def serve(protocol):
         if protocol == "tcp":
             listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         listener.bind((HOST, PORTS[protocol]))
-        listener.settimeout(20)
+        listener.settimeout(60)
         if protocol == "tcp":
             listener.listen(1)
         print(f"{protocol} ready", flush=True)

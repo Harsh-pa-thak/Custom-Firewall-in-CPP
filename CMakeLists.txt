@@ -4,6 +4,7 @@ project(Sentinel LANGUAGES CXX)
 
 add_library(sentinel_state STATIC src/connection_table.cpp src/flow_key.cpp src/tcp_state.cpp
     src/stateful_firewall.cpp src/security_event.cpp src/traffic_counter.cpp
+    src/port_scan_detector.cpp
     src/frame_parser.cpp src/ethernet.cpp src/ipv4.cpp
     src/tcp.cpp src/udp.cpp src/icmp.cpp src/rule.cpp)
 target_compile_features(sentinel_state PUBLIC cxx_std_20)
@@ -58,6 +59,10 @@ if(BUILD_TESTING)
     target_link_libraries(traffic_counter_tests PRIVATE sentinel_state)
     add_test(NAME traffic_counter COMMAND traffic_counter_tests)
     set_tests_properties(traffic_counter PROPERTIES LABELS "ids")
+    add_executable(port_scan_detector_tests tests/port_scan_detector_tests.cpp)
+    target_link_libraries(port_scan_detector_tests PRIVATE sentinel_state)
+    add_test(NAME port_scan_detector COMMAND port_scan_detector_tests)
+    set_tests_properties(port_scan_detector PROPERTIES LABELS "ids;state")
     add_executable(tcp_handshake_tests tests/tcp_handshake_tests.cpp src/tcp_handshake.cpp)
     target_compile_features(tcp_handshake_tests PRIVATE cxx_std_20)
     target_include_directories(tcp_handshake_tests PRIVATE src)

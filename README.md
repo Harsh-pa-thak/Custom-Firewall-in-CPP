@@ -17,8 +17,11 @@ Bounded M5 live verification passed in the isolated two-VM lab. M5 was closed on
 begins with alert-only IDS detection: the event layer snapshots finalized
 decisions for an optional listener and stores bounded in-memory alerts. M6.4
 adds a bounded, bucket-quantized sliding-window traffic counter table
-(`traffic_counter.hpp`) for future threshold detectors; it is not yet wired to
-events, alerts or the CLI. No detectors, thresholds or blocking exist yet.
+(`traffic_counter.hpp`). M6.5 adds an advisory `PortScanDetector`
+(`port_scan_detector.hpp`) that counts per-source distinct destination ports in
+a window and writes `port_scan` alerts to a borrowed `AlertLog`; it is not yet
+wired to the CLI, NFQUEUE receiver or blocking path. No other detectors or
+blocking exist yet.
 
 `sentinel replay-state RULES TRACE [MAX-ENTRIES]` evaluates timestamped raw-IPv4
 hex lines without privileges. Each trace line is `milliseconds IPv4-hex`.

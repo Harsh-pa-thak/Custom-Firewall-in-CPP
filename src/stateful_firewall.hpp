@@ -3,11 +3,16 @@
 #include "connection_table.hpp"
 #include "frame_parser.hpp"
 #include "rule.hpp"
+#include "state_decision.hpp"
 
+#include <cstddef>
+#include <cstdint>
 #include <span>
 #include <vector>
 
 namespace sentinel {
+
+class SecurityEventListener;
 
 struct TrackerConfig {
     std::size_t max_entries{4096};
@@ -18,21 +23,6 @@ struct TrackerConfig {
     std::uint64_t reset_ms{5000};
     std::uint64_t udp_ms{30000};
     std::uint64_t udp_replied_ms{120000};
-};
-
-enum class StateReason {
-    rule_allow, rule_drop, default_allow, default_drop, tracked_flow,
-    invalid_tcp, fragmented, malformed_packet, table_full, clock_regression,
-    ambiguous_endpoints, resource_failure
-};
-
-struct StateDecision {
-    RuleAction action{RuleAction::drop};
-    StateReason reason{StateReason::malformed_packet};
-    std::optional<std::size_t> rule_index;
-    std::optional<FlowDirection> direction;
-    std::optional<TcpPhase> tcp_phase;
-    std::optional<TcpStateError> tcp_error{};
 };
 
 class StatefulFirewall {
@@ -46,12 +36,22 @@ public:
     std::size_t size() const noexcept { return table_.size(); }
     std::optional<ConnectionState> state(const FlowKey& key) const { return table_.state(key); }
 
+    // Listener failures are counted and never alter verdicts; re-entrant evaluation is unsupported.
+    void set_security_listener(SecurityEventListener* listener) noexcept { listener_ = listener; }
+    std::size_t security_listener_failures() const noexcept { return listener_failures_; }
+
 private:
+    StateDecision evaluate_parsed(const ParsedIpv4Packet& packet, std::uint64_t now_ms);
+    void publish_security_event(const ParsedIpv4Packet* packet, const StateDecision& decision,
+                                std::uint64_t now_ms) noexcept;
+
     TrackerConfig config_;
     std::vector<Rule> rules_;
     RuleAction default_action_;
     ConnectionTable table_;
     std::optional<std::uint64_t> last_time_;
+    SecurityEventListener* listener_{};
+    std::size_t listener_failures_{};
     std::uint64_t timeout(const ConnectionState& state) const;
 };
 

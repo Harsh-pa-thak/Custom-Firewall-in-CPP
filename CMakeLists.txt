@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.20)
 project(Sentinel LANGUAGES CXX)
 
 add_library(sentinel_state STATIC src/connection_table.cpp src/flow_key.cpp src/tcp_state.cpp
-    src/stateful_firewall.cpp src/frame_parser.cpp src/ethernet.cpp src/ipv4.cpp
+    src/stateful_firewall.cpp src/security_event.cpp src/frame_parser.cpp src/ethernet.cpp src/ipv4.cpp
     src/tcp.cpp src/udp.cpp src/icmp.cpp src/rule.cpp)
 target_compile_features(sentinel_state PUBLIC cxx_std_20)
 target_include_directories(sentinel_state PUBLIC src)
@@ -49,6 +49,10 @@ if(BUILD_TESTING)
     target_link_libraries(stateful_firewall_tests PRIVATE sentinel_state)
     add_test(NAME stateful_firewall COMMAND stateful_firewall_tests)
     set_tests_properties(stateful_firewall PROPERTIES LABELS "state")
+    add_executable(security_event_tests tests/security_event_tests.cpp)
+    target_link_libraries(security_event_tests PRIVATE sentinel_state)
+    add_test(NAME security_event COMMAND security_event_tests)
+    set_tests_properties(security_event PROPERTIES LABELS "ids;state")
     add_executable(tcp_handshake_tests tests/tcp_handshake_tests.cpp src/tcp_handshake.cpp)
     target_compile_features(tcp_handshake_tests PRIVATE cxx_std_20)
     target_include_directories(tcp_handshake_tests PRIVATE src)

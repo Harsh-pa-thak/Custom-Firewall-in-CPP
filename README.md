@@ -12,8 +12,9 @@ retransmissions, deterministic expiry and explainable stateful verdicts.
 Explicit DROP rules still override tracked flows. Fragments, unsupported TCP
 transitions and new flows at capacity are refused. This educational tracker does
 not implement full TCP window/option/checksum validation or out-of-order buffering.
-Bounded M5 live verification passed in the isolated two-VM lab. The deferred
-theory review remains pending.
+Bounded M5 live verification passed in the isolated two-VM lab. M5 was closed on
+2026-12-21 with the deferred theory review waived at the student's request. M6
+begins with alert-only IDS detection.
 
 `sentinel replay-state RULES TRACE [MAX-ENTRIES]` evaluates timestamped raw-IPv4
 hex lines without privileges. Each trace line is `milliseconds IPv4-hex`.

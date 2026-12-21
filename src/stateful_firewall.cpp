@@ -1,4 +1,5 @@
 #include "stateful_firewall.hpp"
+#include "security_event.hpp"
 
 #include <new>
 #include <stdexcept>
@@ -44,16 +45,38 @@ std::size_t StatefulFirewall::expire(std::uint64_t now_ms) {
 }
 
 StateDecision StatefulFirewall::evaluate_ipv4(std::span<const std::uint8_t> bytes, std::uint64_t now_ms) {
+    StateDecision decision = deny(StateReason::malformed_packet);
     try {
         const auto parsed = parse_ipv4_with_transport(bytes);
-        const auto* packet = std::get_if<ParsedIpv4Packet>(&parsed);
-        return packet ? evaluate(*packet, now_ms) : deny(StateReason::malformed_packet);
+        if (const auto* packet = std::get_if<ParsedIpv4Packet>(&parsed))
+            return evaluate(*packet, now_ms);
     } catch (const std::bad_alloc&) {
-        return deny(StateReason::resource_failure);
+        decision = deny(StateReason::resource_failure);
     }
+    publish_security_event(nullptr, decision, now_ms);
+    return decision;
 }
 
 StateDecision StatefulFirewall::evaluate(const ParsedIpv4Packet& packet, std::uint64_t now_ms) {
+    const auto decision = evaluate_parsed(packet, now_ms);
+    publish_security_event(&packet, decision, now_ms);
+    return decision;
+}
+
+void StatefulFirewall::publish_security_event(const ParsedIpv4Packet* packet,
+                                              const StateDecision& decision,
+                                              std::uint64_t now_ms) noexcept {
+    if (!listener_) return;
+    try {
+        const auto event = packet ? make_security_event(*packet, decision, now_ms)
+                                  : make_security_event(decision, now_ms);
+        listener_->on_security_event(event);
+    } catch (...) {
+        ++listener_failures_;
+    }
+}
+
+StateDecision StatefulFirewall::evaluate_parsed(const ParsedIpv4Packet& packet, std::uint64_t now_ms) {
     if (last_time_ && now_ms < *last_time_) return deny(StateReason::clock_regression);
     expire(now_ms);
     if (packet.ipv4.header.version != 4) return deny(StateReason::malformed_packet);

@@ -13,6 +13,7 @@
 namespace sentinel {
 
 class SecurityEventListener;
+class TemporaryBlockTable;
 
 struct TrackerConfig {
     std::size_t max_entries{4096};
@@ -40,6 +41,9 @@ public:
     void set_security_listener(SecurityEventListener* listener) noexcept { listener_ = listener; }
     std::size_t security_listener_failures() const noexcept { return listener_failures_; }
 
+    // Optional explicit opt-in source blocking; nullptr restores policy-only verdicts.
+    void set_temporary_block_table(TemporaryBlockTable* blocks) noexcept { blocks_ = blocks; }
+
 private:
     StateDecision evaluate_parsed(const ParsedIpv4Packet& packet, std::uint64_t now_ms);
     void publish_security_event(const ParsedIpv4Packet* packet, const StateDecision& decision,
@@ -51,6 +55,7 @@ private:
     ConnectionTable table_;
     std::optional<std::uint64_t> last_time_;
     SecurityEventListener* listener_{};
+    TemporaryBlockTable* blocks_{};
     std::size_t listener_failures_{};
     std::uint64_t timeout(const ConnectionState& state) const;
 };

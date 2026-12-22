@@ -100,8 +100,9 @@ void event_fields() {
     if (log.size() == 1) {
         const auto& event = log.events()[0];
         check(event.timestamp_ms == 10 && event.action == RuleAction::allow &&
-              event.reason == StateReason::rule_allow && event.rule_index == 0,
-              "ALLOW event preserves timestamp, action, reason and rule index");
+              event.reason == StateReason::rule_allow && event.rule_index == 0 &&
+              event.new_flow && event.tcp_flags == 0x02,
+              "ALLOW event preserves timestamp, action, reason, rule index, new-flow flag and TCP flags");
         check(event.flow == expected && event.direction == FlowDirection::original &&
               event.tcp_phase == TcpPhase::syn_sent && !event.tcp_error,
               "ALLOW event carries flow, direction and TCP phase");
@@ -114,7 +115,8 @@ void event_fields() {
         const auto& event = log.events()[1];
         const FlowKey reverse{{10, 0, 0, 2}, {10, 0, 0, 1}, 443, 50000, 6};
         check(event.timestamp_ms == 11 && event.reason == StateReason::tracked_flow &&
-              !event.rule_index.has_value(), "tracked event has no rule index");
+              !event.rule_index && !event.new_flow && event.tcp_flags == 0x12,
+              "tracked event has no rule index, is not a new flow and preserves reply flags");
         check(event.flow == reverse && event.direction == FlowDirection::reverse &&
               event.tcp_phase == TcpPhase::syn_received,
               "tracked event preserves directional flow and reverse lookup direction");
@@ -123,8 +125,9 @@ void event_fields() {
     check(final_ack.tcp_phase == TcpPhase::established, "handshake completes with listener attached");
     check(log.size() == 3 && log.dropped() == 0, "three decisions publish three events");
     if (log.size() == 3)
-        check(log.events()[2].tcp_phase == TcpPhase::established && log.events()[2].flow == expected,
-              "final ACK event reports established phase");
+        check(log.events()[2].tcp_phase == TcpPhase::established && log.events()[2].flow == expected &&
+              !log.events()[2].new_flow && log.events()[2].tcp_flags == 0x10,
+              "final ACK event reports established phase and original flags without new-flow flag");
 }
 
 void drop_and_error_events() {
@@ -337,8 +340,9 @@ void raw_evaluation_events() {
         const FlowKey expected{{192, 168, 100, 10}, {192, 168, 100, 20}, 50000, 443, 17};
         check(event.timestamp_ms == 50 && event.flow == expected &&
               event.direction == FlowDirection::original && !event.tcp_phase &&
-              event.action == RuleAction::allow && event.reason == StateReason::default_allow,
-              "raw UDP event carries flow and no TCP phase");
+              event.action == RuleAction::allow && event.reason == StateReason::default_allow &&
+              event.new_flow && !event.tcp_flags,
+              "raw UDP event carries flow, new-flow flag, no TCP phase and no TCP flags");
     }
     engine.evaluate_ipv4({}, 51);
     auto truncated = bytes;

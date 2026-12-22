@@ -5,8 +5,7 @@
 #include <utility>
 
 namespace sentinel {
-namespace {
-PortScanConfig validate_config(PortScanConfig config) {
+PortScanConfig validate_port_scan_config(PortScanConfig config) {
     if (config.max_sources > PortScanDetector::max_sources_limit)
         throw std::invalid_argument("port scan source limit exceeds 65536");
     if (config.window_ms == 0)
@@ -16,10 +15,9 @@ PortScanConfig validate_config(PortScanConfig config) {
         throw std::invalid_argument("port scan threshold must be 2..65536");
     return config;
 }
-} // namespace
 
 PortScanDetector::PortScanDetector(PortScanConfig config, AlertLog& alerts)
-    : max_sources_(validate_config(config).max_sources),
+    : max_sources_(validate_port_scan_config(config).max_sources),
       window_ms_(config.window_ms),
       port_threshold_(config.port_threshold),
       alerts_(alerts) {

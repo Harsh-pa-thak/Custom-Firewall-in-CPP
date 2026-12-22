@@ -14,14 +14,21 @@ transitions and new flows at capacity are refused. This educational tracker does
 not implement full TCP window/option/checksum validation or out-of-order buffering.
 Bounded M5 live verification passed in the isolated two-VM lab. M5 was closed on
 2026-12-21 with the deferred theory review waived at the student's request. M6
-begins with alert-only IDS detection: the event layer snapshots finalized
+starts with alert-only IDS detection: the event layer snapshots finalized
 decisions for an optional listener and stores bounded in-memory alerts. M6.4
 adds a bounded, bucket-quantized sliding-window traffic counter table
 (`traffic_counter.hpp`). M6.5 adds an advisory `PortScanDetector`
-(`port_scan_detector.hpp`) that counts per-source distinct destination ports in
-a window and writes `port_scan` alerts to a borrowed `AlertLog`; it is not yet
-wired to the CLI, NFQUEUE receiver or blocking path. No other detectors or
-blocking exist yet.
+(`port_scan_detector.hpp`); M6.6–M6.8 add `SuspiciousSynDetector`,
+`ConnectionRateDetector` and the validating `DetectionPipeline` that fans
+events into all three detectors with one borrowed `AlertLog`. M6.9 adds an
+explicitly opt-in, disabled-by-default `TemporaryBlockTable` with allowlist,
+bounded entries, monotonic expiry and optional `StatefulFirewall` attachment;
+alerts never block automatically and explicit DROP precedence is preserved.
+M6.10 documents reproducible false-positive/false-negative examples in
+`tests/detection_evaluation_tests.cpp` and `docs/ids.md`. These components are
+not yet wired to the CLI, NFQUEUE receiver or persistent configuration. Host
+automated tests pass 29/29; M6.9 isolated-VM lab testing and the student's
+M6.6–M6.10 learning review were deferred at the student's request.
 
 `sentinel replay-state RULES TRACE [MAX-ENTRIES]` evaluates timestamped raw-IPv4
 hex lines without privileges. Each trace line is `milliseconds IPv4-hex`.

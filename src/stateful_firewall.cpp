@@ -1,5 +1,6 @@
 #include "stateful_firewall.hpp"
 #include "security_event.hpp"
+#include "temporary_block_table.hpp"
 
 #include <new>
 #include <stdexcept>
@@ -87,6 +88,10 @@ StateDecision StatefulFirewall::evaluate_parsed(const ParsedIpv4Packet& packet, 
         if (key) table_.erase(*key);
         return {RuleAction::drop, StateReason::rule_drop, match->rule_index, {}, {}};
     }
+    if (blocks_ && blocks_->is_blocked(packet.ipv4.header.source_address, now_ms)) {
+        if (key) table_.erase(*key);
+        return {RuleAction::drop, StateReason::temporary_block, {}, {}, {}};
+    }
     if (packet.ipv4.more_fragments || packet.ipv4.fragment_offset_bytes)
         return deny(StateReason::fragmented);
     const bool transport = packet.ipv4.header.protocol == 6 || packet.ipv4.header.protocol == 17;
@@ -130,10 +135,11 @@ StateDecision StatefulFirewall::evaluate_parsed(const ParsedIpv4Packet& packet, 
     } else if (table_.insert(*key, next) == FlowInsertResult::full) {
         return deny(StateReason::table_full);
     }
+    const bool new_flow = !current;
     return {RuleAction::allow, match ? StateReason::rule_allow :
                 (current ? StateReason::tracked_flow : policy_reason), policy_index,
             direction.value_or(FlowDirection::original),
-            next.tcp ? std::optional{next.tcp->phase} : std::nullopt};
+            next.tcp ? std::optional{next.tcp->phase} : std::nullopt, std::nullopt, new_flow};
 }
 
 const char* state_reason_message(StateReason reason) noexcept {
@@ -150,6 +156,7 @@ const char* state_reason_message(StateReason reason) noexcept {
     case StateReason::clock_regression: return "monotonic clock moved backwards";
     case StateReason::ambiguous_endpoints: return "identical endpoints cannot identify direction";
     case StateReason::resource_failure: return "packet processing allocation failure";
+    case StateReason::temporary_block: return "source temporarily blocked after advisory alert";
     }
     return "unknown state decision";
 }

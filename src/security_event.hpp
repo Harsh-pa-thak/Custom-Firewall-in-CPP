@@ -22,9 +22,11 @@ struct SecurityEvent {
     RuleAction action{RuleAction::drop};
     StateReason reason{StateReason::malformed_packet};
     std::optional<std::size_t> rule_index;
+    bool new_flow{};
     std::optional<FlowKey> flow;
     std::optional<FlowDirection> direction;
     std::optional<TcpPhase> tcp_phase;
+    std::optional<std::uint8_t> tcp_flags;
     std::optional<TcpStateError> tcp_error;
 
     bool operator==(const SecurityEvent&) const = default;

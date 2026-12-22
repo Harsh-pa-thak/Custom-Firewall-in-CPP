@@ -15,6 +15,8 @@ struct PortScanConfig {
     std::uint32_t port_threshold{15};
 };
 
+PortScanConfig validate_port_scan_config(PortScanConfig config);
+
 // Flags a source contacting port_threshold distinct destination ports within
 // window_ms. Observes events only; bounded by max_sources * port_threshold.
 // The latest event timestamp is a shared monotonic clock; call expire() to

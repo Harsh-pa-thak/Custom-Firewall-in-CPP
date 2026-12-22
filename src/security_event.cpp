@@ -13,8 +13,16 @@ void validate_log_capacity(std::size_t capacity) {
 } // namespace
 
 SecurityEvent make_security_event(const StateDecision& decision, std::uint64_t timestamp_ms) {
-    return {timestamp_ms, decision.action, decision.reason, decision.rule_index,
-            std::nullopt, decision.direction, decision.tcp_phase, decision.tcp_error};
+    SecurityEvent event{};
+    event.timestamp_ms = timestamp_ms;
+    event.action = decision.action;
+    event.reason = decision.reason;
+    event.rule_index = decision.rule_index;
+    event.new_flow = decision.new_flow;
+    event.direction = decision.direction;
+    event.tcp_phase = decision.tcp_phase;
+    event.tcp_error = decision.tcp_error;
+    return event;
 }
 
 SecurityEvent make_security_event(const ParsedIpv4Packet& packet,
@@ -22,6 +30,7 @@ SecurityEvent make_security_event(const ParsedIpv4Packet& packet,
     auto event = make_security_event(decision, timestamp_ms);
     const auto extracted = extract_flow_key(packet);
     if (const auto* key = std::get_if<FlowKey>(&extracted)) event.flow = *key;
+    if (packet.tcp) event.tcp_flags = packet.tcp->flags;
     return event;
 }
 

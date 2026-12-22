@@ -13,7 +13,7 @@ namespace sentinel {
 enum class StateReason {
     rule_allow, rule_drop, default_allow, default_drop, tracked_flow,
     invalid_tcp, fragmented, malformed_packet, table_full, clock_regression,
-    ambiguous_endpoints, resource_failure
+    ambiguous_endpoints, resource_failure, temporary_block
 };
 
 struct StateDecision {
@@ -23,6 +23,7 @@ struct StateDecision {
     std::optional<FlowDirection> direction;
     std::optional<TcpPhase> tcp_phase;
     std::optional<TcpStateError> tcp_error{};
+    bool new_flow{};
 };
 
 } // namespace sentinel

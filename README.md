@@ -30,8 +30,9 @@ bounded live verification; persistent IDS configuration remains future work.
 M6 implementation and bounded live testing passed on 2026-12-22: host CTest
 29/29, firewall VM CTest 32/32, and ten paired live scenarios passed on both
 guests, including temporary-block expiry, allowlists and threshold calibration.
-See [the live procedure](docs/m6-live.md). Only the M6.6–M6.10 MCQ learning
-review remains pending at the student's request.
+See [the live procedure](docs/m6-live.md). M6 was closed on 2026-12-22 at
+the student's request after partial MCQ review; remaining learning verification
+was waived, with corrections and revisit topics recorded in LEARNING_LOG.md.
 
 `sentinel replay-state RULES TRACE [MAX-ENTRIES]` evaluates timestamped raw-IPv4
 hex lines without privileges. Each trace line is `milliseconds IPv4-hex`.

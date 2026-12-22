@@ -25,10 +25,13 @@ explicitly opt-in, disabled-by-default `TemporaryBlockTable` with allowlist,
 bounded entries, monotonic expiry and optional `StatefulFirewall` attachment;
 alerts never block automatically and explicit DROP precedence is preserved.
 M6.10 documents reproducible false-positive/false-negative examples in
-`tests/detection_evaluation_tests.cpp` and `docs/ids.md`. These components are
-not yet wired to the CLI, NFQUEUE receiver or persistent configuration. Host
-automated tests pass 29/29; M6.9 isolated-VM lab testing and the student's
-M6.6–M6.10 learning review were deferred at the student's request.
+`tests/detection_evaluation_tests.cpp` and `docs/ids.md`. The NFQUEUE receiver now offers an explicit `--ids-lab` profile for
+bounded live verification; persistent IDS configuration remains future work.
+M6 implementation and bounded live testing passed on 2026-12-22: host CTest
+29/29, firewall VM CTest 32/32, and ten paired live scenarios passed on both
+guests, including temporary-block expiry, allowlists and threshold calibration.
+See [the live procedure](docs/m6-live.md). Only the M6.6–M6.10 MCQ learning
+review remains pending at the student's request.
 
 `sentinel replay-state RULES TRACE [MAX-ENTRIES]` evaluates timestamped raw-IPv4
 hex lines without privileges. Each trace line is `milliseconds IPv4-hex`.

@@ -16,6 +16,7 @@ def main():
     parser.add_argument("rules", type=Path)
     parser.add_argument("--receiver", type=Path, default=Path("build/sentinel-stateful"))
     parser.add_argument("--seconds", type=int, default=30, choices=range(1, 61), metavar="1-60")
+    parser.add_argument("--ids-lab", choices=("observe", "tuned", "block", "allowlist"))
     args = parser.parse_args()
     if os.geteuid() != 0:
         parser.error("run with sudo inside the isolated firewall VM")
@@ -33,8 +34,11 @@ def main():
             table = "sentinel_m5_" + os.urandom(6).hex()
             cleanup_required = False
             with log.open("wb") as output:
-                receiver = subprocess.Popen([str(args.receiver.resolve()), str(args.rules.resolve()),
-                                             "42046", str(args.seconds), "10000"],
+                command = [str(args.receiver.resolve()), str(args.rules.resolve()),
+                           "42046", str(args.seconds), "10000"]
+                if args.ids_lab:
+                    command.extend(["--ids-lab", args.ids_lab])
+                receiver = subprocess.Popen(command,
                                             stdout=output, stderr=subprocess.STDOUT)
                 try:
                     lab.wait_for_receiver(receiver, log)

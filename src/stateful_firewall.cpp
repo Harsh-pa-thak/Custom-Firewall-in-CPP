@@ -156,7 +156,7 @@ const char* state_reason_message(StateReason reason) noexcept {
     case StateReason::clock_regression: return "monotonic clock moved backwards";
     case StateReason::ambiguous_endpoints: return "identical endpoints cannot identify direction";
     case StateReason::resource_failure: return "packet processing allocation failure";
-    case StateReason::temporary_block: return "source temporarily blocked after advisory alert";
+    case StateReason::temporary_block: return "source temporarily blocked";
     }
     return "unknown state decision";
 }

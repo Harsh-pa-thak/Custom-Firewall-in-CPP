@@ -1,6 +1,8 @@
 #include "nfqueue_binding.hpp"
 #include "rule_parser.hpp"
 #include "stateful_firewall.hpp"
+#include "detection_pipeline.hpp"
+#include "temporary_block_table.hpp"
 
 #include <arpa/inet.h>
 #include <array>
@@ -73,10 +75,14 @@ int packet_callback(nfq_q_handle* queue, nfgenmsg* message, nfq_data* data, void
 } // namespace
 
 int main(int argc, char** argv) try {
-    if (argc != 5) {
-        std::cerr << "Usage (isolated VM only): sentinel-stateful RULES QUEUE SECONDS MAX-PACKETS\n";
+    if (argc != 5 && argc != 7) {
+        std::cerr << "Usage (isolated VM only): sentinel-stateful RULES QUEUE SECONDS MAX-PACKETS [--ids-lab observe|tuned|block|allowlist]\n";
         return 2;
     }
+    const std::string_view profile = argc == 7 ? argv[6] : "";
+    if (argc == 7 && (std::string_view(argv[5]) != "--ids-lab" ||
+        (profile != "observe" && profile != "tuned" && profile != "block" && profile != "allowlist")))
+        throw std::invalid_argument("invalid IDS lab profile");
     const auto queue = number(argv[2], 65535);
     const auto seconds = number(argv[3], 300);
     const auto packets = number(argv[4], 100000);
@@ -86,7 +92,18 @@ int main(int argc, char** argv) try {
         return 1;
     }
     const auto rules = std::get<sentinel::RuleConfiguration>(std::move(loaded));
+    sentinel::AlertLog alerts(1024);
+    sentinel::DetectionConfig detection_config;
+    if (profile == "tuned") detection_config.port_scan.port_threshold = 16;
+    sentinel::DetectionPipeline detection(detection_config, alerts);
+    sentinel::TemporaryBlockConfig block_config;
+    block_config.enabled = profile == "block" || profile == "allowlist";
+    block_config.block_duration_ms = 5000;
+    if (profile == "allowlist") block_config.allowlist.emplace_back(sentinel::Ipv4Address{192, 168, 100, 10}, 32);
+    sentinel::TemporaryBlockTable blocks(block_config);
     sentinel::StatefulFirewall engine(rules.rules, rules.default_action);
+    if (!profile.empty()) engine.set_security_listener(&detection);
+    if (block_config.enabled) engine.set_temporary_block_table(&blocks);
     Context context{engine, rules, packets, now_ms() + seconds * 1000u};
     if (std::signal(SIGINT, stop) == SIG_ERR || std::signal(SIGTERM, stop) == SIG_ERR)
         throw std::runtime_error("cannot install shutdown handlers");
@@ -98,8 +115,28 @@ int main(int argc, char** argv) try {
     const int fd = nfq_fd(binding.native_connection());
     if (fd < 0) throw std::runtime_error("NFQUEUE socket unavailable");
     std::cout << "Ready on queue " << queue << std::endl;
+    std::size_t printed_alerts = 0;
+    bool block_attempted = false;
     while (!interrupted && context.count < packets && now_ms() < context.deadline) {
-        engine.expire(now_ms());
+        const auto timestamp = now_ms();
+        engine.expire(timestamp);
+        if (!profile.empty()) detection.expire(timestamp);
+        if (block_config.enabled) {
+            const auto removed = blocks.expire(timestamp);
+            if (removed) std::cout << "Expired blocks=" << removed << std::endl;
+            if (context.count && !block_attempted) {
+                std::cout << "Lab block source=192.168.100.10 result="
+                          << sentinel::block_result_name(blocks.block({192, 168, 100, 10}, timestamp))
+                          << " duration-ms=5000" << std::endl;
+                block_attempted = true;
+            }
+        }
+        while (printed_alerts < alerts.size()) {
+            const auto& alert = alerts.alerts()[printed_alerts++];
+            std::cout << "Alert " << sentinel::alert_kind_name(alert.kind)
+                      << " observed=" << alert.observed << " threshold=" << alert.threshold
+                      << " window-ms=" << alert.window_ms << std::endl;
+        }
         pollfd socket{fd, POLLIN, 0};
         const int ready = poll(&socket, 1, 100);
         if (ready < 0 && errno == EINTR) continue;
@@ -120,6 +157,14 @@ int main(int argc, char** argv) try {
             throw std::runtime_error("NFQUEUE packet processing or verdict failed");
     }
     if (const auto error = binding.close()) throw std::system_error(error, "release stateful queue");
+    if (!profile.empty()) {
+        for (; printed_alerts < alerts.size(); ++printed_alerts)
+            std::cout << "Alert " << sentinel::alert_kind_name(alerts.alerts()[printed_alerts].kind) << '\n';
+        std::cout << "IDS alerts=" << alerts.size() << " lost=" << alerts.dropped()
+                  << " listener-failures=" << engine.security_listener_failures() << '\n';
+        if (alerts.dropped() || engine.security_listener_failures())
+            throw std::runtime_error("incomplete IDS lab observation");
+    }
     std::cout << "Processed " << context.count << " packets; entries=" << engine.size() << '\n';
     return interrupted ? 128 + interrupted : 0;
 } catch (const std::exception& error) {

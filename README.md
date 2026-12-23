@@ -38,8 +38,12 @@ The CLI is being prepared for M7 management. The approved M7.1 design keeps
 `sentinel` as an unprivileged one-shot CLI: offline commands stay local, while
 planned management commands (`status`, `stats`, `rules list/add/remove/reload`
 and `alerts`) will talk to a separate privileged `sentineld` daemon over a Unix
-domain socket. No parser or daemon for those commands exists yet; see
-[docs/cli.md](docs/cli.md) and
+domain socket. The M7.2 pure command parser is now implemented in
+`src/cli_command.hpp/.cpp` with focused tests in
+`tests/cli_command_tests.cpp`. It validates offline and planned management
+arguments into typed commands or errors without I/O; `main.cpp` still uses its
+existing argument handling, so current CLI behavior is unchanged and no
+daemon or socket exists yet. See [docs/cli.md](docs/cli.md) and
 [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 for the command reference, exit codes, component boundaries and planned
 milestones.

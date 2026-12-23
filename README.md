@@ -34,6 +34,16 @@ See [the live procedure](docs/m6-live.md). M6 was closed on 2026-12-22 at
 the student's request after partial MCQ review; remaining learning verification
 was waived, with corrections and revisit topics recorded in LEARNING_LOG.md.
 
+The CLI is being prepared for M7 management. The approved M7.1 design keeps
+`sentinel` as an unprivileged one-shot CLI: offline commands stay local, while
+planned management commands (`status`, `stats`, `rules list/add/remove/reload`
+and `alerts`) will talk to a separate privileged `sentineld` daemon over a Unix
+domain socket. No parser or daemon for those commands exists yet; see
+[docs/cli.md](docs/cli.md) and
+[the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
+for the command reference, exit codes, component boundaries and planned
+milestones.
+
 `sentinel replay-state RULES TRACE [MAX-ENTRIES]` evaluates timestamped raw-IPv4
 hex lines without privileges. Each trace line is `milliseconds IPv4-hex`.
 With NFQUEUE development files, CMake also builds

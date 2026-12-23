@@ -41,6 +41,11 @@ endif()
 
 target_compile_features(sentinel PRIVATE cxx_std_20)
 
+add_executable(sentineld src/daemon_main.cpp src/daemon_lifecycle.cpp src/rule_parser.cpp)
+target_compile_features(sentineld PRIVATE cxx_std_20)
+target_include_directories(sentineld PRIVATE src)
+target_link_libraries(sentineld PRIVATE sentinel_state)
+
 include(CTest)
 if(BUILD_TESTING)
     find_package(Python3 COMPONENTS Interpreter QUIET)
@@ -48,7 +53,15 @@ if(BUILD_TESTING)
         add_test(NAME stateful_replay_cli COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/tests/stateful_replay_tests.py $<TARGET_FILE:sentinel>)
         set_tests_properties(stateful_replay_cli PROPERTIES LABELS "state;cli")
+        add_test(NAME daemon_lifecycle_cli COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests/daemon_lifecycle_tests.py $<TARGET_FILE:sentineld>)
+        set_tests_properties(daemon_lifecycle_cli PROPERTIES LABELS "daemon;cli")
     endif()
+    add_executable(daemon_lifecycle_tests tests/daemon_lifecycle_tests.cpp src/daemon_lifecycle.cpp)
+    target_compile_features(daemon_lifecycle_tests PRIVATE cxx_std_20)
+    target_include_directories(daemon_lifecycle_tests PRIVATE src)
+    add_test(NAME daemon_lifecycle COMMAND daemon_lifecycle_tests)
+    set_tests_properties(daemon_lifecycle PROPERTIES LABELS "daemon")
     add_executable(cli_command_tests tests/cli_command_tests.cpp src/cli_command.cpp)
     target_compile_features(cli_command_tests PRIVATE cxx_std_20)
     target_include_directories(cli_command_tests PRIVATE src)

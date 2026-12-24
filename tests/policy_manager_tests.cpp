@@ -8,6 +8,7 @@
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -36,6 +37,14 @@ const ManagedRule* rule_of(const RuleMutationResult& result) {
 }
 
 const RuleStoreError* error_of(const RuleMutationResult& result) {
+    return std::get_if<RuleStoreError>(&result);
+}
+
+const RuleReloadSummary* summary_of(const RuleReloadResult& result) {
+    return std::get_if<RuleReloadSummary>(&result);
+}
+
+const RuleStoreError* reload_error_of(const RuleReloadResult& result) {
     return std::get_if<RuleStoreError>(&result);
 }
 
@@ -384,6 +393,138 @@ void policy_synchronization() {
           "formatted policy reflects active ids and canonical rules");
 }
 
+void reload_and_atomicity() {
+    const auto allow_udp = parse_rule_line(
+        "allow udp from 10.0.0.1 to any destination-port 53");
+    const auto block_tcp = parse_rule_line(
+        "block tcp from any to any destination-port 23");
+    const auto allow_icmp = parse_rule_line("allow icmp from any to any");
+
+    RuleStore store({allow_udp}, RuleAction::drop);
+    auto prepared_result = store.prepare_reload({block_tcp, allow_icmp}, RuleAction::allow);
+    const auto* prepared = std::get_if<PreparedRuleReload>(&prepared_result);
+    check(prepared && prepared->entries.size() == 2 &&
+              prepared->entries[0].id == 2 && prepared->entries[1].id == 3 &&
+              prepared->entries[0].rule.action == RuleAction::drop &&
+              prepared->entries[1].rule.action == RuleAction::allow &&
+              prepared->default_action == RuleAction::allow && prepared->next_id == 4,
+          "reload preparation assigns fresh ids and complete replacement");
+    check(store.size() == 1 && store.entries()[0].id == 1 &&
+              store.default_action() == RuleAction::drop,
+          "reload preparation does not mutate active store");
+    if (prepared)
+        store.commit_reload(std::get<PreparedRuleReload>(std::move(prepared_result)));
+    check(store.size() == 2 && store.entries()[0].id == 2 &&
+              store.entries()[1].id == 3 &&
+              store.default_action() == RuleAction::allow &&
+              store.rules_snapshot()[0].action == RuleAction::drop &&
+              store.rules_snapshot()[1].protocol == 1,
+          "committing reload replaces rules, default and id sequence");
+    auto stale_id = store.prepare_remove("1");
+    check(error_of(stale_id) && error_of(stale_id)->code == RuleStoreErrorCode::not_found,
+          "pre-reload ids are not reused or found");
+    check(format_rule_listing(store.entries(), store.default_action(), 65532)
+                  .starts_with("rules=2 default=allow\n2: block tcp"),
+          "reload updates canonical listing");
+    auto added_after_reload = store.prepare_add("allow tcp from any to any");
+    const auto* added = rule_of(added_after_reload);
+    check(added && added->id == 4, "add after reload continues monotonic ids");
+    if (added) store.commit_add(*added);
+    check(store.size() == 3, "add after reload commits without losing capacity");
+
+    Rule unsupported;
+    unsupported.protocol = 99;
+    auto bad_rule = store.prepare_reload({unsupported}, RuleAction::drop);
+    const auto* bad_error = std::get_if<RuleStoreError>(&bad_rule);
+    check(bad_error && bad_error->code == RuleStoreErrorCode::invalid_rule,
+          "reload preparation rejects unsupported protocol");
+    Rule invalid;
+    invalid.protocol = 1;
+    invalid.source_port = 22;
+    auto invalid_rule = store.prepare_reload({invalid}, RuleAction::drop);
+    const auto* invalid_error = std::get_if<RuleStoreError>(&invalid_rule);
+    check(invalid_error && invalid_error->code == RuleStoreErrorCode::invalid_rule,
+          "reload preparation rejects invalid rule fields");
+    auto too_many = store.prepare_reload(
+        std::vector<Rule>(max_rule_count + 1), RuleAction::drop);
+    const auto* limit_error = std::get_if<RuleStoreError>(&too_many);
+    check(limit_error && limit_error->code == RuleStoreErrorCode::rule_limit,
+          "reload preparation rejects count above 4096");
+    check(store.size() == 3 && store.default_action() == RuleAction::allow,
+          "rejected reload preparation leaves store unchanged");
+
+    PolicyManager policy({allow_udp}, RuleAction::drop);
+    const auto udp = udp_packet(1, 53);
+    auto decision = policy.engine().evaluate(udp, 0);
+    check(decision.action == RuleAction::allow && decision.new_flow,
+          "initial managed policy establishes tracked UDP flow");
+    auto first_reload = policy.reload_rules({allow_icmp}, RuleAction::drop);
+    const auto* first_summary = summary_of(first_reload);
+    check(first_summary && first_summary->rule_count == 1 &&
+              first_summary->default_action == RuleAction::drop,
+          "managed reload reports new snapshot summary");
+    check(policy.rule_count() == 1 && policy.default_action() == RuleAction::drop,
+          "managed reload installs count and default atomically");
+    decision = policy.engine().evaluate(udp, 1);
+    check(decision.action == RuleAction::allow &&
+              decision.reason == StateReason::tracked_flow,
+          "reload preserves already tracked flow when ALLOW is removed");
+    decision = policy.engine().evaluate(udp_packet(2, 53), 2);
+    check(decision.action == RuleAction::drop &&
+              decision.reason == StateReason::default_drop,
+          "new flow uses the reloaded snapshot and default");
+
+    const auto block_udp = parse_rule_line(
+        "block udp from 10.0.0.1 to any destination-port 53");
+    auto second_reload = policy.reload_rules({allow_icmp, block_udp}, RuleAction::allow);
+    const auto* second_summary = summary_of(second_reload);
+    check(second_summary && second_summary->rule_count == 2 &&
+              policy.default_action() == RuleAction::allow,
+          "second reload updates rules and default");
+    decision = policy.engine().evaluate(udp, 3);
+    check(decision.action == RuleAction::drop &&
+              decision.reason == StateReason::rule_drop && decision.rule_index == 1,
+          "reloaded matching DROP overrides tracked flow");
+    const auto permitted = udp_packet(3, 53);
+    decision = policy.engine().evaluate(permitted, 4);
+    check(decision.action == RuleAction::allow &&
+              decision.reason == StateReason::default_allow && decision.new_flow,
+          "new flow uses reloaded default ALLOW");
+    const std::string expected =
+        "rules=2 default=allow\n"
+        "3: allow icmp from any to any\n"
+        "4: block udp from 10.0.0.1/32 to any destination-port 53";
+    check(policy.format_rules(65532) == expected,
+          "managed listing reflects fresh ids from reload");
+    auto stale_remove = policy.remove_rule("2");
+    check(error_of(stale_remove) &&
+              error_of(stale_remove)->code == RuleStoreErrorCode::not_found &&
+              policy.rule_count() == 2,
+          "removal cannot target a pre-reload id");
+
+    auto rejected_reload = policy.reload_rules({unsupported}, RuleAction::drop);
+    check(reload_error_of(rejected_reload) &&
+              reload_error_of(rejected_reload)->code == RuleStoreErrorCode::invalid_rule &&
+              policy.rule_count() == 2 &&
+              policy.default_action() == RuleAction::allow &&
+              policy.format_rules(65532) == expected,
+          "invalid managed reload leaves policy and engine unchanged");
+    auto empty_reload = policy.reload_rules({}, RuleAction::drop);
+    const auto* empty_summary = summary_of(empty_reload);
+    check(empty_summary && empty_summary->rule_count == 0 &&
+              policy.rule_count() == 0 && policy.default_action() == RuleAction::drop &&
+              policy.format_rules(65532) == "rules=0 default=drop",
+          "empty reload clears rules and changes default");
+    decision = policy.engine().evaluate(permitted, 5);
+    check(decision.action == RuleAction::allow &&
+              decision.reason == StateReason::tracked_flow,
+          "empty reload still preserves existing tracked flows");
+    decision = policy.engine().evaluate(udp_packet(4, 53), 6);
+    check(decision.action == RuleAction::drop &&
+              decision.reason == StateReason::default_drop,
+          "new flow follows reloaded empty policy default");
+}
+
 } // namespace
 
 int main() {
@@ -391,6 +532,7 @@ int main() {
     validation_and_limits();
     formatting_and_listing();
     policy_synchronization();
+    reload_and_atomicity();
     if (failures != 0) {
         std::cerr << failures << " policy manager checks failed\n";
         return 1;

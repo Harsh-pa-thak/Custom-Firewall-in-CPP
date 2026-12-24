@@ -48,11 +48,14 @@ SIGINT/SIGTERM (exit 0). M7.5 adds validated daemon-owned rule management:
 `sentinel [--socket <path>] rules list`, `rules add <rule>` and
 `rules remove <id>`. Rules receive stable monotonic IDs, listings are canonical
 and bounded/truncated, and failed mutations leave the active policy unchanged.
-Remaining commands (`stats`, `alerts`, `rules reload`) still report not
-implemented yet. Rule changes are in-memory only (lost on restart), do not
-filter live traffic while no NFQUEUE is attached, and socket authorization
-remains future M7.10 work. `sentinel-stateful` remains the isolated-VM NFQUEUE
-runner. See [docs/cli.md](docs/cli.md) and
+M7.6 adds `rules reload <file>`: the CLI resolves the path to an absolute
+value, the daemon validates the complete regular file atomically, and
+successful reloads allocate fresh IDs while keeping the old policy active on
+failure. Remaining commands (`stats`, `alerts`) still report not implemented
+yet. Rule changes are in-memory only (lost on restart), do not filter live
+traffic while no NFQUEUE is attached, and socket authorization remains future
+M7.10 work. `sentinel-stateful` remains the isolated-VM NFQUEUE runner. See
+[docs/cli.md](docs/cli.md) and
 [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 for the command reference, exit codes, component boundaries and planned
 milestones.

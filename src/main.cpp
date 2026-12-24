@@ -13,6 +13,7 @@
 #include <charconv>
 #include <csignal>
 #include <cstdint>
+#include <filesystem>
 #include <iomanip>
 #include <iostream>
 #include <optional>
@@ -412,7 +413,26 @@ int dispatch(const sentinel::ParsedCommand& parsed) {
                         sentinel::ControlRequest{
                             sentinel::ControlRulesRemoveRequest{command.rule_id}}));
             } else if constexpr (std::is_same_v<Command, sentinel::RulesReloadCommand>) {
-                return unavailable_management("rules reload");
+                std::error_code error;
+                auto resolved =
+                    std::filesystem::absolute(std::filesystem::path{command.rule_path}, error);
+                if (error) {
+                    std::cerr << "Error: cannot resolve rule file path: "
+                              << error.message() << '\n';
+                    return 1;
+                }
+                auto rule_path = resolved.string();
+                if (rule_path.empty() ||
+                    rule_path.size() > sentinel::max_cli_argument_bytes ||
+                    rule_path.find('\0') != std::string::npos) {
+                    std::cerr << "Error: resolved rule file path exceeds 4096 bytes\n";
+                    return 1;
+                }
+                return execute_management(
+                    parsed.socket_path,
+                    sentinel::serialize_control_request(
+                        sentinel::ControlRequest{
+                            sentinel::ControlRulesReloadRequest{std::move(rule_path)}}));
             }
         },
         parsed.action);

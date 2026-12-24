@@ -151,6 +151,23 @@ void request_tests() {
     check(remove && remove->rule_id == "18446744073709551616",
           "protocol forwards rule id range checks to the daemon store");
 
+    const std::string reload_payload = "RULES RELOAD /tmp/rules file.sentinel";
+    parsed = parse_control_request(reload_payload);
+    request = std::get_if<ControlRequest>(&parsed);
+    const auto* reload = request ? std::get_if<ControlRulesReloadRequest>(request) : nullptr;
+    check(reload && reload->rule_path == "/tmp/rules file.sentinel",
+          "RULES RELOAD preserves the complete rule file path");
+    if (request) {
+        check(serialize_control_request(*request) == reload_payload,
+              "RULES RELOAD request round trips");
+    }
+    const std::string longest_path(max_control_rule_path_bytes, 'p');
+    parsed = parse_control_request("RULES RELOAD " + longest_path);
+    request = std::get_if<ControlRequest>(&parsed);
+    reload = request ? std::get_if<ControlRulesReloadRequest>(request) : nullptr;
+    check(reload && reload->rule_path.size() == max_control_rule_path_bytes,
+          "RULES RELOAD accepts exactly 4096 path bytes");
+
     const auto expect_code = [](std::string_view payload, ControlRequestErrorCode code,
                                 std::string_view label) {
         auto result = parse_control_request(payload);
@@ -189,6 +206,16 @@ void request_tests() {
                 "rules remove negative id rejected");
     expect_code("RULES REMOVE 1x", ControlRequestErrorCode::invalid_arguments,
                 "rules remove non-decimal id rejected");
+    expect_code("RULES RELOAD", ControlRequestErrorCode::invalid_arguments,
+                "rules reload without file rejected");
+    expect_code("RULES RELOAD ", ControlRequestErrorCode::invalid_arguments,
+                "rules reload with empty path rejected");
+    expect_code("RULES RELOAD " + std::string(max_control_rule_path_bytes + 1, 'p'),
+                ControlRequestErrorCode::invalid_arguments,
+                "rules reload path above 4096 bytes rejected");
+    expect_code("RULES RELOAD red\nblock any from any to any",
+                ControlRequestErrorCode::invalid_character,
+                "multiline rules reload rejected");
     expect_code("RULES BOGUS", ControlRequestErrorCode::unknown_command,
                 "unknown rules request rejected");
     expect_code("BOGUS", ControlRequestErrorCode::unknown_command,

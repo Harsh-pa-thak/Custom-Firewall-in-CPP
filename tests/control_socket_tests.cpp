@@ -217,6 +217,7 @@ void server_tests(const TempDirectory& temporary) {
     expect_server_error(server, encoded("RULES ADD"), "rules add requires a rule");
     expect_server_error(server, encoded("RULES REMOVE abc"),
                         "decimal rule id");
+    expect_server_error(server, encoded("RULES RELOAD"), "rules reload requires a rule file");
     expect_server_error(server, encoded("BOGUS"), "unsupported control request");
     expect_server_error(server, raw_header("NOPE", 6), "magic");
     expect_server_error(server, raw_header("SNT1", 0), "non-empty");

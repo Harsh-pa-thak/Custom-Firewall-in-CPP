@@ -89,6 +89,10 @@ const char* state_name(sentinel::DaemonState state) {
     return "unknown";
 }
 
+const char* action_name(sentinel::RuleAction action) noexcept {
+    return action == sentinel::RuleAction::allow ? "allow" : "drop";
+}
+
 struct DaemonOptions {
     std::string rule_file;
     std::string socket_path;
@@ -147,8 +151,6 @@ int main(int argc, char* argv[]) try {
         return 1;
     }
     sentinel::ControlServer control(options->socket_path, sentinel::default_control_io_timeout_ms);
-    const char* default_action =
-        policy.default_action() == sentinel::RuleAction::allow ? "allow" : "drop";
     const auto request_handler =
         [&](const sentinel::ControlRequest& request) -> sentinel::ControlResponse {
         return std::visit(
@@ -157,7 +159,7 @@ int main(int argc, char* argv[]) try {
                 if constexpr (std::is_same_v<Command, sentinel::ControlStatusRequest>) {
                     return {true, "state=" + std::string(state_name(lifecycle.state())) +
                                       " rules=" + std::to_string(policy.rule_count()) +
-                                      " default=" + default_action};
+                                      " default=" + action_name(policy.default_action())};
                 } else if constexpr (std::is_same_v<Command, sentinel::ControlRulesListRequest>) {
                     return {true, policy.format_rules(sentinel::max_control_response_message_bytes)};
                 } else if constexpr (std::is_same_v<Command, sentinel::ControlRulesAddRequest>) {
@@ -166,17 +168,43 @@ int main(int argc, char* argv[]) try {
                         return {false, error->message};
                     return {true, "added rule id=" +
                                       std::to_string(std::get<sentinel::ManagedRule>(result).id)};
-                } else {
+                } else if constexpr (std::is_same_v<Command, sentinel::ControlRulesRemoveRequest>) {
                     auto result = policy.remove_rule(command.rule_id);
                     if (const auto* error = std::get_if<sentinel::RuleStoreError>(&result))
                         return {false, error->message};
                     return {true, "removed rule id=" +
                                       std::to_string(std::get<sentinel::ManagedRule>(result).id)};
+                } else {
+                    auto loaded = sentinel::load_rule_configuration(command.rule_path);
+                    if (const auto* error =
+                            std::get_if<sentinel::RuleConfigurationError>(&loaded)) {
+                        std::string detail = command.rule_path;
+                        if (error->line != 0) {
+                            detail += ':';
+                            detail += std::to_string(error->line);
+                        }
+                        detail += ": ";
+                        detail += error->message;
+                        return {false, std::move(detail)};
+                    }
+                    auto config =
+                        std::get<sentinel::RuleConfiguration>(std::move(loaded));
+                    auto result = policy.reload_rules(std::move(config.rules),
+                                                      config.default_action);
+                    if (const auto* error =
+                            std::get_if<sentinel::RuleStoreError>(&result)) {
+                        return {false, error->message};
+                    }
+                    const auto& summary = std::get<sentinel::RuleReloadSummary>(result);
+                    return {true, "reloaded rules=" +
+                                      std::to_string(summary.rule_count) +
+                                      " default=" + action_name(summary.default_action)};
                 }
             },
             request);
     };
-    std::cout << "Ready: rules=" << policy.rule_count() << " default=" << default_action
+    std::cout << "Ready: rules=" << policy.rule_count() << " default="
+              << action_name(policy.default_action())
               << " control-socket=" << control.path()
               << " (no packet queue attached)\n" << std::flush;
 

@@ -1,5 +1,10 @@
 #include "rule_parser.hpp"
-#include <fstream>
+
+#include <array>
+#include <cerrno>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
 #include <utility>
 
 namespace sentinel {
@@ -94,6 +99,20 @@ std::optional<RuleAction> parse_action(std::string_view token) {
     if (token == "block") return RuleAction::drop;
     return std::nullopt;
 }
+
+class ScopedDescriptor {
+public:
+    explicit ScopedDescriptor(int descriptor) noexcept : descriptor_(descriptor) {}
+    ~ScopedDescriptor() {
+        if (descriptor_ >= 0) ::close(descriptor_);
+    }
+    ScopedDescriptor(const ScopedDescriptor&) = delete;
+    ScopedDescriptor& operator=(const ScopedDescriptor&) = delete;
+    int get() const noexcept { return descriptor_; }
+
+private:
+    int descriptor_;
+};
 } // namespace
 
 RuleConfigurationResult parse_rule_configuration(std::string_view text) {
@@ -170,17 +189,30 @@ RuleConfigurationResult parse_rule_configuration(std::string_view text) {
 }
 
 RuleConfigurationResult load_rule_configuration(const std::string& path) {
-    std::ifstream input(path, std::ios::binary);
-    if (!input) return RuleConfigurationError{0, "cannot open rule file"};
+    const int descriptor =
+        ::open(path.c_str(), O_RDONLY | O_CLOEXEC | O_NONBLOCK | O_NOCTTY);
+    if (descriptor < 0) return RuleConfigurationError{0, "cannot open rule file"};
+    const ScopedDescriptor input(descriptor);
+    struct stat metadata {};
+    if (::fstat(input.get(), &metadata) != 0)
+        return RuleConfigurationError{0, "cannot read rule file"};
+    if (!S_ISREG(metadata.st_mode))
+        return RuleConfigurationError{0, "rule file must be a regular file"};
+
     std::string text;
-    char character;
-    while (input.get(character)) {
-        if (text.size() == max_rule_file_bytes) {
-            return RuleConfigurationError{0, "configuration exceeds 1 MiB"};
+    std::array<char, 4096> buffer{};
+    while (true) {
+        const ssize_t count = ::read(input.get(), buffer.data(), buffer.size());
+        if (count < 0) {
+            if (errno == EINTR) continue;
+            return RuleConfigurationError{0, "cannot read rule file"};
         }
-        text.push_back(character);
+        if (count == 0) break;
+        const auto chunk = static_cast<std::size_t>(count);
+        if (text.size() + chunk > max_rule_file_bytes)
+            return RuleConfigurationError{0, "configuration exceeds 1 MiB"};
+        text.append(buffer.data(), chunk);
     }
-    if (input.bad() || !input.eof()) return RuleConfigurationError{0, "cannot read rule file"};
     return parse_rule_configuration(text);
 }
 } // namespace sentinel

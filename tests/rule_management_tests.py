@@ -1,6 +1,7 @@
 """End-to-end rule management checks using real sentineld and sentinel processes."""
 
 from pathlib import Path
+import os
 import select
 import signal
 import socket
@@ -60,12 +61,13 @@ def raw_exchange(socket_path, data):
         return read_frame(client)
 
 
-def run_cli(sentinel, socket_path, *arguments):
+def run_cli(sentinel, socket_path, *arguments, cwd=None):
     return subprocess.run(
         [str(sentinel), "--socket", str(socket_path), *arguments],
         text=True,
         capture_output=True,
         timeout=5,
+        cwd=cwd,
     )
 
 
@@ -208,6 +210,113 @@ def main():
             listing = run_cli(sentinel, socket_path, "rules", "list")
             expect_success(listing, final_listing, "final rules list")
 
+            client = root / "client"
+            client.mkdir()
+            reload_file = client / "relative rules.sentinel"
+            reload_file.write_text(
+                "default allow\n"
+                "block tcp from 10.9.0.1 to any destination-port 443\n"
+                "allow icmp from any to any\n"
+            )
+            reloaded = run_cli(
+                sentinel,
+                socket_path,
+                "rules",
+                "reload",
+                reload_file.name,
+                cwd=client,
+            )
+            expect_success(
+                reloaded,
+                "reloaded rules=2 default=allow\n",
+                "reload relative rule file",
+            )
+            status = run_cli(sentinel, socket_path, "status")
+            expect_success(
+                status,
+                "state=running rules=2 default=allow\n",
+                "status reflects reloaded default",
+            )
+            reloaded_listing = (
+                "rules=2 default=allow\n"
+                "5: block tcp from 10.9.0.1/32 to any destination-port 443\n"
+                "6: allow icmp from any to any\n"
+            )
+            listing = run_cli(sentinel, socket_path, "rules", "list")
+            expect_success(listing, reloaded_listing, "reload installs fresh ids")
+            old_id = run_cli(sentinel, socket_path, "rules", "remove", "3")
+            expect_failure(old_id, "Error: rule not found: 3", 1, "old id gone after reload")
+
+            invalid_rules = root / "invalid-rules.sentinel"
+            invalid_rules.write_text(
+                "default allow\n"
+                "allow tcp from any to any destination-port 70000\n"
+            )
+            missing_default = root / "missing-default.sentinel"
+            missing_default.write_text("# no default declared\n")
+            too_many = root / "too-many.sentinel"
+            too_many.write_text(
+                "default allow\n" + "allow icmp from any to any\n" * 4097
+            )
+            missing_file = root / "missing.sentinel"
+            directory_target = root / "rules-directory"
+            directory_target.mkdir()
+            fifo_target = root / "rules.pipe"
+            os.mkfifo(fifo_target)
+            oversized = root / "oversized.sentinel"
+            oversized.write_bytes(b" " * (1024 * 1024 + 1))
+            invalid_reloads = (
+                (invalid_rules, "invalid-rules.sentinel:2: destination-port must be decimal 0..65535", "invalid rule reload"),
+                (missing_default, "missing-default.sentinel:1: missing default allow or default block", "missing default reload"),
+                (too_many, "too-many.sentinel:4098: configuration exceeds 4096 rules", "too many rules reload"),
+                (missing_file, "missing.sentinel: cannot open rule file", "missing file reload"),
+                (directory_target, "rules-directory: rule file must be a regular file", "directory reload"),
+                (fifo_target, "rules.pipe: rule file must be a regular file", "special file reload"),
+                (oversized, "oversized.sentinel: configuration exceeds 1 MiB", "oversized reload"),
+            )
+            for path, expected, label in invalid_reloads:
+                failed = run_cli(sentinel, socket_path, "rules", "reload", str(path))
+                expect_failure(failed, expected, 1, label)
+            status = run_cli(sentinel, socket_path, "status")
+            expect_success(
+                status,
+                "state=running rules=2 default=allow\n",
+                "invalid reloads leave policy unchanged",
+            )
+            listing = run_cli(sentinel, socket_path, "rules", "list")
+            expect_success(listing, reloaded_listing, "invalid reloads preserve listing")
+
+            empty_file = root / "empty.sentinel"
+            empty_file.write_text("default block\n")
+            empty_reload = run_cli(
+                sentinel, socket_path, "rules", "reload", str(empty_file)
+            )
+            expect_success(
+                empty_reload,
+                "reloaded rules=0 default=drop\n",
+                "empty reload changes only default",
+            )
+            status = run_cli(sentinel, socket_path, "status")
+            expect_success(
+                status,
+                "state=running rules=0 default=drop\n",
+                "status after empty reload",
+            )
+            listing = run_cli(sentinel, socket_path, "rules", "list")
+            expect_success(listing, "rules=0 default=drop\n", "empty rules listing")
+            added_after_reload = run_cli(
+                sentinel, socket_path, "rules", "add", "allow icmp from any to any"
+            )
+            expect_success(
+                added_after_reload,
+                "added rule id=7\n",
+                "id allocation continues after reload",
+            )
+            final_reloaded_listing = (
+                "rules=1 default=drop\n"
+                "7: allow icmp from any to any\n"
+            )
+
             for malformed, expected in (
                 (frame("RULES ADD"), "ERR invalid request: rules add requires a rule"),
                 (
@@ -223,14 +332,38 @@ def main():
                     "ERR invalid request: control request must be one line without NUL",
                 ),
                 (frame("RULES ADD bogus"), "ERR invalid rule: "),
+                (
+                    frame("RULES RELOAD"),
+                    "ERR invalid request: rules reload requires a rule file",
+                ),
+                (
+                    frame("RULES RELOAD "),
+                    "ERR invalid request: rules reload requires a rule file",
+                ),
+                (
+                    frame("RULES RELOAD " + "p" * 4097),
+                    "ERR invalid request: rules reload path exceeds 4096 bytes",
+                ),
+                (
+                    frame("RULES RELOAD " + str(missing_file)),
+                    f"ERR {missing_file}: cannot open rule file",
+                ),
             ):
                 reply = raw_exchange(socket_path, malformed)
                 assert reply.startswith(expected), (reply, expected)
 
             status = run_cli(sentinel, socket_path, "status")
-            expect_success(status, "state=running rules=2 default=drop\n", "status after raw requests")
+            expect_success(
+                status,
+                "state=running rules=1 default=drop\n",
+                "status after raw requests",
+            )
             listing = run_cli(sentinel, socket_path, "rules", "list")
-            expect_success(listing, final_listing, "listing unchanged by rejected raw requests")
+            expect_success(
+                listing,
+                final_reloaded_listing,
+                "listing unchanged by rejected raw requests",
+            )
 
             process.send_signal(signal.SIGTERM)
             stdout, stderr = process.communicate(timeout=5)

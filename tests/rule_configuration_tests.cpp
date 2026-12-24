@@ -6,6 +6,7 @@
 #include <string>
 #include <algorithm>
 #include <array>
+#include <sys/stat.h>
 
 namespace {
 int failures = 0;
@@ -105,6 +106,18 @@ int main(int argc, char** argv) {
     { std::ofstream file(path); file << std::string(max_rule_file_bytes + 1, '9'); }
     check(std::holds_alternative<RuleConfigurationError>(load_rule_configuration(path.string())), "loader bounds bytes read");
     check(std::holds_alternative<RuleConfigurationError>(load_rule_configuration((dir / "missing" / "rules").string())), "missing file error");
-    check(std::holds_alternative<RuleConfigurationError>(load_rule_configuration(dir.string())), "directory read error");
+    const auto directory_result = load_rule_configuration(dir.string());
+    const auto* directory_error = std::get_if<RuleConfigurationError>(&directory_result);
+    check(directory_error && directory_error->message.find("regular") != std::string::npos,
+          "directory read error reports non-regular file");
+    const auto fifo_path = dir / "rules.pipe";
+    const bool fifo_created = ::mkfifo(fifo_path.c_str(), 0600) == 0;
+    check(fifo_created, "fixture creates named pipe");
+    if (fifo_created) {
+        const auto fifo_result = load_rule_configuration(fifo_path.string());
+        const auto* fifo_error = std::get_if<RuleConfigurationError>(&fifo_result);
+        check(fifo_error && fifo_error->message.find("regular") != std::string::npos,
+              "loader rejects special files without blocking");
+    }
     return failures ? 1 : 0;
 }

@@ -169,8 +169,8 @@ int main() {
     broad_drop.action = sentinel::RuleAction::drop;
     auto specific_allow = specific_drop;
     specific_allow.action = sentinel::RuleAction::allow;
-    for (const auto rules : {std::array{specific_allow, broad_drop},
-                             std::array{broad_drop, specific_allow}}) {
+    for (const auto& rules : {std::array{specific_allow, broad_drop},
+                              std::array{broad_drop, specific_allow}}) {
         const auto result = sentinel::evaluate_rules(rules, *tcp);
         check(result && result->action == sentinel::RuleAction::drop,
               "specific ALLOW cannot override a matching broad DROP in either order");

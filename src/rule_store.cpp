@@ -55,6 +55,27 @@ RuleStore::RuleStore(std::vector<Rule> rules, RuleAction default_action)
     }
 }
 
+RuleStore::RuleStore(RuleStoreSnapshot snapshot)
+    : default_action_(snapshot.default_action) {
+    if (snapshot.entries.size() > max_rule_count)
+        throw std::invalid_argument("rule limit exceeds 4096");
+    entries_.reserve(max_rule_count);
+    for (auto& entry : snapshot.entries) {
+        if (entry.id == 0)
+            throw std::invalid_argument("rule id must be positive");
+        if (!entries_.empty() && entry.id <= entries_.back().id)
+            throw std::invalid_argument("rule ids must be strictly increasing");
+        std::string problem;
+        if (!validate_store_rule(entry.rule, problem)) throw std::invalid_argument(problem);
+        entries_.push_back(std::move(entry));
+    }
+    if (snapshot.next_id != 0 && !entries_.empty() &&
+        entries_.back().id >= snapshot.next_id) {
+        throw std::invalid_argument("next rule id must exceed all active rule ids");
+    }
+    next_id_ = snapshot.next_id;
+}
+
 RuleMutationResult RuleStore::prepare_add(std::string_view rule_text) const {
     if (rule_text.empty())
         return store_error(RuleStoreErrorCode::invalid_rule, "invalid rule: rule text is empty");
@@ -163,6 +184,32 @@ std::vector<Rule> RuleStore::rules_snapshot() const {
     std::vector<Rule> snapshot;
     snapshot.reserve(entries_.size());
     for (const auto& entry : entries_) snapshot.push_back(entry.rule);
+    return snapshot;
+}
+
+RuleStoreSnapshot RuleStore::snapshot() const {
+    return RuleStoreSnapshot{entries_, default_action_, next_id_};
+}
+
+RuleStoreSnapshot RuleStore::snapshot_after_add(const ManagedRule& prepared) const {
+    assert(prepared.id == next_id_);
+    assert(next_id_ != 0 && entries_.size() < max_rule_count);
+    RuleStoreSnapshot snapshot{entries_, default_action_, next_id_};
+    snapshot.entries.push_back(prepared);
+    snapshot.next_id =
+        next_id_ == std::numeric_limits<std::uint64_t>::max() ? 0 : next_id_ + 1;
+    return snapshot;
+}
+
+RuleStoreSnapshot RuleStore::snapshot_after_remove(std::uint64_t id) const {
+    RuleStoreSnapshot snapshot;
+    snapshot.default_action = default_action_;
+    snapshot.next_id = next_id_;
+    snapshot.entries.reserve(entries_.size());
+    for (const auto& entry : entries_) {
+        if (entry.id != id) snapshot.entries.push_back(entry);
+    }
+    assert(snapshot.entries.size() < entries_.size());
     return snapshot;
 }
 

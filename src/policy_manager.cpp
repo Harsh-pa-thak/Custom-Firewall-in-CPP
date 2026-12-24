@@ -14,9 +14,16 @@ RuleStoreError engine_failure(const std::exception& error) {
 
 } // namespace
 
-PolicyManager::PolicyManager(std::vector<Rule> rules, RuleAction default_action)
+PolicyManager::PolicyManager(std::vector<Rule> rules, RuleAction default_action,
+                             PolicyPersistence* persistence)
     : rules_(std::move(rules), default_action),
-      engine_(rules_.rules_snapshot(), default_action) {}
+      engine_(rules_.rules_snapshot(), default_action),
+      persistence_(persistence) {}
+
+PolicyManager::PolicyManager(RuleStoreSnapshot snapshot, PolicyPersistence* persistence)
+    : rules_(std::move(snapshot)),
+      engine_(rules_.rules_snapshot(), rules_.default_action()),
+      persistence_(persistence) {}
 
 RuleMutationResult PolicyManager::add_rule(std::string_view rule_text) {
     auto prepared_result = rules_.prepare_add(rule_text);
@@ -24,6 +31,10 @@ RuleMutationResult PolicyManager::add_rule(std::string_view rule_text) {
     auto prepared = std::get<ManagedRule>(std::move(prepared_result));
 
     auto candidate = rules_.rules_snapshot_with(prepared.rule);
+    if (persistence_) {
+        auto saved = persistence_->save(rules_.snapshot_after_add(prepared));
+        if (saved) return *saved;
+    }
     try {
         engine_.replace_rules(std::move(candidate), rules_.default_action());
     } catch (const std::exception& error) {
@@ -40,6 +51,10 @@ RuleMutationResult PolicyManager::remove_rule(std::string_view rule_id) {
     auto removed = std::get<ManagedRule>(prepared_result);
 
     auto candidate = rules_.rules_snapshot_without(removed.id);
+    if (persistence_) {
+        auto saved = persistence_->save(rules_.snapshot_after_remove(removed.id));
+        if (saved) return *saved;
+    }
     try {
         engine_.replace_rules(std::move(candidate), rules_.default_action());
     } catch (const std::exception& error) {
@@ -59,6 +74,12 @@ RuleReloadResult PolicyManager::reload_rules(std::vector<Rule> rules, RuleAction
     std::vector<Rule> candidate;
     candidate.reserve(prepared.entries.size());
     for (const auto& entry : prepared.entries) candidate.push_back(entry.rule);
+    if (persistence_) {
+        const RuleStoreSnapshot snapshot{prepared.entries, prepared.default_action,
+                                         prepared.next_id};
+        auto saved = persistence_->save(snapshot);
+        if (saved) return *saved;
+    }
     try {
         engine_.replace_rules(std::move(candidate), prepared.default_action);
     } catch (const std::exception& error) {
@@ -71,6 +92,10 @@ RuleReloadResult PolicyManager::reload_rules(std::vector<Rule> rules, RuleAction
 
 std::string PolicyManager::format_rules(std::size_t max_bytes) const {
     return format_rule_listing(rules_.entries(), rules_.default_action(), max_bytes);
+}
+
+RuleStoreSnapshot PolicyManager::snapshot() const {
+    return rules_.snapshot();
 }
 
 } // namespace sentinel

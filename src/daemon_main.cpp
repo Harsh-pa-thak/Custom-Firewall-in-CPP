@@ -2,6 +2,7 @@
 #include "control_server.hpp"
 #include "daemon_lifecycle.hpp"
 #include "policy_manager.hpp"
+#include "policy_storage.hpp"
 #include "rule_parser.hpp"
 
 #include <array>
@@ -9,6 +10,7 @@
 #include <csignal>
 #include <cstdint>
 #include <iostream>
+#include <memory>
 #include <optional>
 #include <poll.h>
 #include <stdexcept>
@@ -24,8 +26,15 @@
 namespace {
 
 void usage(std::ostream& out) {
-    out << "Usage: sentineld [--socket <path>] <rule-file>\n"
+    out << "Usage: sentineld [--socket <path>] [--state <path>] <rule-file>\n"
            "       sentineld --help\n";
+}
+
+void print_file_error(const std::string& path, std::size_t line,
+                      const std::string& message) {
+    std::cerr << path;
+    if (line != 0) std::cerr << ':' << line;
+    std::cerr << ": " << message << '\n';
 }
 
 class SignalStopSource {
@@ -96,21 +105,36 @@ const char* action_name(sentinel::RuleAction action) noexcept {
 struct DaemonOptions {
     std::string rule_file;
     std::string socket_path;
+    std::optional<std::string> state_path;
 };
 
 std::optional<DaemonOptions> parse_options(int argc, char* argv[]) {
     std::optional<std::string> rule_file;
     std::optional<std::string> socket_path;
+    std::optional<std::string> state_path;
+    const auto parse_path = [&](int index, std::size_t max_bytes) -> std::optional<std::string> {
+        if (index >= argc) return std::nullopt;
+        const std::string_view path{argv[index]};
+        if (path.empty() || path.find('\0') != std::string_view::npos ||
+            path.size() > max_bytes) {
+            return std::nullopt;
+        }
+        return std::string(path);
+    };
     for (int index = 1; index < argc; ++index) {
         const std::string_view argument{argv[index]};
         if (argument == "--socket") {
-            if (socket_path || index + 1 >= argc) return std::nullopt;
-            const std::string_view path{argv[++index]};
-            if (path.empty() || path.find('\0') != std::string_view::npos ||
-                path.size() > sentinel::max_unix_socket_path_bytes) {
-                return std::nullopt;
-            }
-            socket_path = std::string(path);
+            if (socket_path) return std::nullopt;
+            auto path = parse_path(++index, sentinel::max_unix_socket_path_bytes);
+            if (!path) return std::nullopt;
+            socket_path = std::move(*path);
+            continue;
+        }
+        if (argument == "--state") {
+            if (state_path) return std::nullopt;
+            auto path = parse_path(++index, sentinel::max_cli_argument_bytes);
+            if (!path) return std::nullopt;
+            state_path = std::move(*path);
             continue;
         }
         if (argument.starts_with('-') || rule_file) return std::nullopt;
@@ -120,6 +144,7 @@ std::optional<DaemonOptions> parse_options(int argc, char* argv[]) {
     return DaemonOptions{
         std::move(*rule_file),
         socket_path.value_or(std::string(sentinel::default_management_socket)),
+        std::move(state_path),
     };
 }
 
@@ -136,13 +161,52 @@ int main(int argc, char* argv[]) try {
         return 2;
     }
 
-    auto loaded = sentinel::load_rule_configuration(options->rule_file);
-    if (const auto* error = std::get_if<sentinel::RuleConfigurationError>(&loaded)) {
-        std::cerr << options->rule_file << ':' << error->line << ": " << error->message << '\n';
-        return 1;
+    std::unique_ptr<sentinel::FilePolicyPersistence> persistence;
+    std::unique_ptr<sentinel::PolicyManager> policy;
+    if (options->state_path) {
+        auto state = sentinel::load_policy_state(*options->state_path);
+        sentinel::RuleStoreSnapshot snapshot;
+        bool seed_from_rules = false;
+        if (const auto* error = std::get_if<sentinel::PolicyStateError>(&state)) {
+            if (!error->not_found) {
+                print_file_error(*options->state_path, error->line, error->message);
+                return 1;
+            }
+            seed_from_rules = true;
+        } else {
+            snapshot = std::get<sentinel::RuleStoreSnapshot>(std::move(state));
+        }
+        if (seed_from_rules) {
+            auto loaded = sentinel::load_rule_configuration(options->rule_file);
+            if (const auto* error =
+                    std::get_if<sentinel::RuleConfigurationError>(&loaded)) {
+                print_file_error(options->rule_file, error->line, error->message);
+                return 1;
+            }
+            auto config = std::get<sentinel::RuleConfiguration>(std::move(loaded));
+            const sentinel::RuleStore initial_store(std::move(config.rules),
+                                                    config.default_action);
+            snapshot = initial_store.snapshot();
+            if (const auto error =
+                    sentinel::save_policy_state(*options->state_path, snapshot)) {
+                print_file_error(*options->state_path, error->line, error->message);
+                return 1;
+            }
+        }
+        persistence =
+            std::make_unique<sentinel::FilePolicyPersistence>(*options->state_path);
+        policy = std::make_unique<sentinel::PolicyManager>(
+            std::move(snapshot), persistence.get());
+    } else {
+        auto loaded = sentinel::load_rule_configuration(options->rule_file);
+        if (const auto* error = std::get_if<sentinel::RuleConfigurationError>(&loaded)) {
+            print_file_error(options->rule_file, error->line, error->message);
+            return 1;
+        }
+        auto config = std::get<sentinel::RuleConfiguration>(std::move(loaded));
+        policy = std::make_unique<sentinel::PolicyManager>(
+            std::move(config.rules), config.default_action);
     }
-    auto config = std::get<sentinel::RuleConfiguration>(std::move(loaded));
-    sentinel::PolicyManager policy(std::move(config.rules), config.default_action);
 
     SignalStopSource signals;
     sentinel::DaemonLifecycle lifecycle;
@@ -158,18 +222,19 @@ int main(int argc, char* argv[]) try {
                 using Command = std::decay_t<decltype(command)>;
                 if constexpr (std::is_same_v<Command, sentinel::ControlStatusRequest>) {
                     return {true, "state=" + std::string(state_name(lifecycle.state())) +
-                                      " rules=" + std::to_string(policy.rule_count()) +
-                                      " default=" + action_name(policy.default_action())};
+                                      " rules=" + std::to_string(policy->rule_count()) +
+                                      " default=" + action_name(policy->default_action())};
                 } else if constexpr (std::is_same_v<Command, sentinel::ControlRulesListRequest>) {
-                    return {true, policy.format_rules(sentinel::max_control_response_message_bytes)};
+                    return {true, policy->format_rules(
+                                      sentinel::max_control_response_message_bytes)};
                 } else if constexpr (std::is_same_v<Command, sentinel::ControlRulesAddRequest>) {
-                    auto result = policy.add_rule(command.rule);
+                    auto result = policy->add_rule(command.rule);
                     if (const auto* error = std::get_if<sentinel::RuleStoreError>(&result))
                         return {false, error->message};
                     return {true, "added rule id=" +
                                       std::to_string(std::get<sentinel::ManagedRule>(result).id)};
                 } else if constexpr (std::is_same_v<Command, sentinel::ControlRulesRemoveRequest>) {
-                    auto result = policy.remove_rule(command.rule_id);
+                    auto result = policy->remove_rule(command.rule_id);
                     if (const auto* error = std::get_if<sentinel::RuleStoreError>(&result))
                         return {false, error->message};
                     return {true, "removed rule id=" +
@@ -189,8 +254,8 @@ int main(int argc, char* argv[]) try {
                     }
                     auto config =
                         std::get<sentinel::RuleConfiguration>(std::move(loaded));
-                    auto result = policy.reload_rules(std::move(config.rules),
-                                                      config.default_action);
+                    auto result = policy->reload_rules(std::move(config.rules),
+                                                       config.default_action);
                     if (const auto* error =
                             std::get_if<sentinel::RuleStoreError>(&result)) {
                         return {false, error->message};
@@ -203,10 +268,12 @@ int main(int argc, char* argv[]) try {
             },
             request);
     };
-    std::cout << "Ready: rules=" << policy.rule_count() << " default="
-              << action_name(policy.default_action())
+    std::cout << "Ready: rules=" << policy->rule_count() << " default="
+              << action_name(policy->default_action())
               << " control-socket=" << control.path()
-              << " (no packet queue attached)\n" << std::flush;
+              << " (no packet queue attached)";
+    if (options->state_path) std::cout << " persistence=" << *options->state_path;
+    std::cout << '\n' << std::flush;
 
     while (lifecycle.state() == sentinel::DaemonState::running) {
         try {

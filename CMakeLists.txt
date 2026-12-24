@@ -43,7 +43,7 @@ endif()
 target_compile_features(sentinel PRIVATE cxx_std_20)
 
 add_executable(sentineld src/daemon_main.cpp src/daemon_lifecycle.cpp src/rule_parser.cpp
-    src/rule_store.cpp src/policy_manager.cpp
+    src/rule_store.cpp src/policy_manager.cpp src/policy_storage.cpp
     src/control_protocol.cpp src/control_io.cpp src/unix_socket_listener.cpp src/control_server.cpp)
 target_compile_features(sentineld PRIVATE cxx_std_20)
 target_include_directories(sentineld PRIVATE src)
@@ -67,6 +67,10 @@ if(BUILD_TESTING)
             ${CMAKE_CURRENT_SOURCE_DIR}/tests/rule_management_tests.py
             $<TARGET_FILE:sentineld> $<TARGET_FILE:sentinel>)
         set_tests_properties(rule_management_cli PROPERTIES LABELS "daemon;cli;control;rules")
+        add_test(NAME persistence_cli COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests/persistence_tests.py
+            $<TARGET_FILE:sentineld> $<TARGET_FILE:sentinel>)
+        set_tests_properties(persistence_cli PROPERTIES LABELS "daemon;cli;control;rules")
     endif()
     add_executable(daemon_lifecycle_tests tests/daemon_lifecycle_tests.cpp src/daemon_lifecycle.cpp)
     target_compile_features(daemon_lifecycle_tests PRIVATE cxx_std_20)
@@ -99,6 +103,14 @@ if(BUILD_TESTING)
     target_link_libraries(policy_manager_tests PRIVATE sentinel_state)
     add_test(NAME policy_manager COMMAND policy_manager_tests)
     set_tests_properties(policy_manager PROPERTIES LABELS "rules;daemon")
+    add_executable(policy_storage_tests tests/policy_storage_tests.cpp
+        src/policy_storage.cpp src/policy_manager.cpp src/rule_store.cpp src/rule_parser.cpp)
+    target_compile_features(policy_storage_tests PRIVATE cxx_std_20)
+    target_include_directories(policy_storage_tests PRIVATE src)
+    target_link_libraries(policy_storage_tests PRIVATE sentinel_state)
+    add_test(NAME policy_storage
+        COMMAND policy_storage_tests ${CMAKE_CURRENT_BINARY_DIR}/policy-state-fixtures)
+    set_tests_properties(policy_storage PROPERTIES LABELS "rules;daemon")
     add_executable(stateful_firewall_tests tests/stateful_firewall_tests.cpp)
     target_link_libraries(stateful_firewall_tests PRIVATE sentinel_state)
     add_test(NAME stateful_firewall COMMAND stateful_firewall_tests)

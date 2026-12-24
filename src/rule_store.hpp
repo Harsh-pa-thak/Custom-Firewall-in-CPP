@@ -16,6 +16,12 @@ struct ManagedRule {
     Rule rule;
 };
 
+struct RuleStoreSnapshot {
+    std::vector<ManagedRule> entries;
+    RuleAction default_action{RuleAction::drop};
+    std::uint64_t next_id{1};
+};
+
 enum class RuleStoreErrorCode {
     invalid_rule,
     rule_limit,
@@ -24,6 +30,7 @@ enum class RuleStoreErrorCode {
     not_found,
     id_exhausted,
     engine_update_failed,
+    persistence_failed,
 };
 
 struct RuleStoreError {
@@ -45,10 +52,15 @@ class RuleStore {
 public:
     explicit RuleStore(std::vector<Rule> rules,
                        RuleAction default_action = RuleAction::drop);
+    explicit RuleStore(RuleStoreSnapshot snapshot);
 
     RuleAction default_action() const noexcept { return default_action_; }
     std::size_t size() const noexcept { return entries_.size(); }
     const std::vector<ManagedRule>& entries() const noexcept { return entries_; }
+
+    RuleStoreSnapshot snapshot() const;
+    RuleStoreSnapshot snapshot_after_add(const ManagedRule& prepared) const;
+    RuleStoreSnapshot snapshot_after_remove(std::uint64_t id) const;
 
     // Non-mutating preparation; commit_* may only follow their matching preparation.
     RuleMutationResult prepare_add(std::string_view rule_text) const;

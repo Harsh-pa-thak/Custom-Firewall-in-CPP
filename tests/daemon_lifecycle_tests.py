@@ -27,9 +27,9 @@ def wait_for_ready(process, timeout=5.0):
     raise AssertionError(f"daemon did not become ready: {output!r}")
 
 
-def expect_signal_shutdown(executable, rule_file, signum):
+def expect_signal_shutdown(executable, rule_file, signum, socket_path):
     process = subprocess.Popen(
-        [str(executable), str(rule_file)],
+        [str(executable), "--socket", str(socket_path), str(rule_file)],
         text=True,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -37,7 +37,9 @@ def expect_signal_shutdown(executable, rule_file, signum):
     try:
         output = wait_for_ready(process)
         assert process.poll() is None, (process.returncode, output)
-        assert "no packet queue or control socket attached" in output, output
+        assert f"control-socket={socket_path}" in output, output
+        assert "(no packet queue attached)" in output, output
+        assert socket_path.exists(), "daemon did not create control socket"
         time.sleep(0.05)
         assert process.poll() is None, "daemon exited before a stop signal"
         process.send_signal(signum)
@@ -45,6 +47,7 @@ def expect_signal_shutdown(executable, rule_file, signum):
         assert process.returncode == 0, (process.returncode, stdout, stderr)
         assert stderr == "", stderr
         assert "Stopped: " in stdout, stdout
+        assert not socket_path.exists(), "daemon did not remove control socket"
     finally:
         if process.poll() is None:
             process.kill()
@@ -101,8 +104,8 @@ def main():
         assert result.returncode == 1 and "Ready" not in result.stdout, result
         assert f"{invalid}:2:" in result.stderr, result
 
-        expect_signal_shutdown(executable, valid, signal.SIGTERM)
-        expect_signal_shutdown(executable, valid, signal.SIGINT)
+        expect_signal_shutdown(executable, valid, signal.SIGTERM, root / "term.sock")
+        expect_signal_shutdown(executable, valid, signal.SIGINT, root / "int.sock")
 
     print("Daemon lifecycle CLI cases passed")
 

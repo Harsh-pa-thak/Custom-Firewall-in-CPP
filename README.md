@@ -34,21 +34,20 @@ See [the live procedure](docs/m6-live.md). M6 was closed on 2026-12-22 at
 the student's request after partial MCQ review; remaining learning verification
 was waived, with corrections and revisit topics recorded in LEARNING_LOG.md.
 
-The CLI is being prepared for M7 management. The approved M7.1 design keeps
-`sentinel` as an unprivileged one-shot CLI: offline commands stay local, while
-planned management commands (`status`, `stats`, `rules list/add/remove/reload`
-and `alerts`) will talk to a separate privileged `sentineld` daemon over a Unix
-domain socket. The M7.2 pure command parser is implemented in
-`src/cli_command.hpp/.cpp` with focused tests in
-`tests/cli_command_tests.cpp`; it validates offline and planned management
-arguments into typed commands or errors without I/O, and `main.cpp` still uses
-its existing argument handling so current CLI behavior is unchanged. M7.3 adds
-the long-running `sentineld <rule-file>` lifecycle process: it loads and
-validates rules, prints explicit readiness stating no packet queue or control
-socket is attached, and shuts down cleanly on SIGINT/SIGTERM (exit 0). It does
-not yet enforce live traffic; `sentinel-stateful` remains the lab NFQUEUE
-runner and no management socket exists yet. See
-[docs/cli.md](docs/cli.md) and
+M7 management is in progress. `sentinel` is the unprivileged one-shot CLI:
+offline commands stay local, while management commands use a Unix domain
+socket to talk to `sentineld`. The M7.2 parser (`src/cli_command.hpp/.cpp`) is
+now wired into the M7.4 dispatcher in `src/main.cpp`: syntax and range errors
+exit 2, runtime/transport errors exit 1, and existing offline output is
+preserved. M7.3/M7.4 add `sentineld [--socket <path>] <rule-file>`: it validates
+rules, binds a bounded control socket, prints readiness including the socket
+path and `(no packet queue attached)`, serves `sentinel --socket <path> status`
+(`state=running rules=N default=drop|allow`), rejects malformed/oversized
+requests without exiting, cleans up its socket, and shuts down cleanly on
+SIGINT/SIGTERM (exit 0). Other management commands (`stats`, `alerts`, `rules
+list/add/remove/reload`) are parsed but report not implemented yet. `sentineld`
+does not enforce live traffic yet; `sentinel-stateful` remains the isolated-VM
+NFQUEUE runner. See [docs/cli.md](docs/cli.md) and
 [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 for the command reference, exit codes, component boundaries and planned
 milestones.

@@ -1,3 +1,6 @@
+#include "cli_command.hpp"
+#include "control_client.hpp"
+#include "control_protocol.hpp"
 #include "frame_parser.hpp"
 #include "rule_parser.hpp"
 #include "stateful_replay.hpp"
@@ -12,7 +15,10 @@
 #include <cstdint>
 #include <iomanip>
 #include <iostream>
+#include <optional>
+#include <string>
 #include <string_view>
+#include <type_traits>
 #include <variant>
 #include <vector>
 
@@ -24,7 +30,14 @@ void usage(std::ostream& out) {
            "       sentinel inspect-hex <ethernet-frame-hex>\n"
            "       sentinel inspect-pcap <capture-file> [--rules <rule-file>]\n"
            "       sentinel replay-state <rule-file> <trace-file> [max-entries]\n"
-           "       sentinel capture <interface> <seconds> <max-packets>\n";
+           "       sentinel capture <interface> <seconds> <max-packets>\n"
+           "       sentinel [--socket <path>] status\n"
+           "       sentinel [--socket <path>] stats\n"
+           "       sentinel [--socket <path>] alerts\n"
+           "       sentinel [--socket <path>] rules list\n"
+           "       sentinel [--socket <path>] rules add <rule>\n"
+           "       sentinel [--socket <path>] rules remove <id>\n"
+           "       sentinel [--socket <path>] rules reload <file>\n";
 }
 
 bool parse_unsigned(std::string_view text, unsigned& value) {
@@ -322,36 +335,92 @@ int capture_interface(std::string_view interface, std::string_view duration_text
 #endif
 }
 
+int execute_management(const std::optional<std::string>& socket_override,
+                       std::string_view request_payload) {
+    const std::string socket_path =
+        socket_override.value_or(std::string(sentinel::default_management_socket));
+    auto exchanged =
+        sentinel::exchange_control_payload(socket_path, request_payload);
+    if (const auto* error = std::get_if<sentinel::ControlIoError>(&exchanged)) {
+        std::cerr << "Error: " << error->message << '\n';
+        return 1;
+    }
+    auto response = sentinel::parse_control_response(std::get<std::string>(exchanged));
+    if (const auto* error = std::get_if<std::string>(&response)) {
+        std::cerr << "Error: invalid control response: " << *error << '\n';
+        return 1;
+    }
+    const auto& parsed_response = std::get<sentinel::ControlResponse>(response);
+    if (!parsed_response.ok) {
+        std::cerr << "Error: " << parsed_response.message << '\n';
+        return 1;
+    }
+    if (!parsed_response.message.empty()) std::cout << parsed_response.message << '\n';
+    return 0;
+}
+
+int unavailable_management(std::string_view command) {
+    std::cerr << "Error: management command '" << command << "' is not implemented yet\n";
+    return 1;
+}
+
+int dispatch(const sentinel::ParsedCommand& parsed) {
+    return std::visit(
+        [&](const auto& command) -> int {
+            using Command = std::decay_t<decltype(command)>;
+            if constexpr (std::is_same_v<Command, sentinel::HelpCommand>) {
+                usage(std::cout);
+                return 0;
+            } else if constexpr (std::is_same_v<Command, sentinel::InspectHexCommand>) {
+                return inspect_hex(command.frame_hex);
+            } else if constexpr (std::is_same_v<Command, sentinel::InspectPcapCommand>) {
+                return inspect_pcap(
+                    command.capture_path.c_str(),
+                    command.rules_path ? command.rules_path->c_str() : nullptr);
+            } else if constexpr (std::is_same_v<Command, sentinel::ReplayStateCommand>) {
+                return sentinel::replay_state(
+                    command.rules_path.c_str(), command.trace_path.c_str(),
+                    command.max_entries);
+            } else if constexpr (std::is_same_v<Command, sentinel::CaptureCommand>) {
+                return capture_interface(
+                    command.interface, std::to_string(command.seconds),
+                    std::to_string(command.max_packets));
+            } else if constexpr (std::is_same_v<Command, sentinel::StatusCommand>) {
+                return execute_management(
+                    parsed.socket_path,
+                    sentinel::serialize_control_request(
+                        sentinel::ControlRequest{sentinel::ControlStatusRequest{}}));
+            } else if constexpr (std::is_same_v<Command, sentinel::StatsCommand>) {
+                return unavailable_management("stats");
+            } else if constexpr (std::is_same_v<Command, sentinel::AlertsCommand>) {
+                return unavailable_management("alerts");
+            } else if constexpr (std::is_same_v<Command, sentinel::RulesListCommand>) {
+                return unavailable_management("rules list");
+            } else if constexpr (std::is_same_v<Command, sentinel::RulesAddCommand>) {
+                return unavailable_management("rules add");
+            } else if constexpr (std::is_same_v<Command, sentinel::RulesRemoveCommand>) {
+                return unavailable_management("rules remove");
+            } else if constexpr (std::is_same_v<Command, sentinel::RulesReloadCommand>) {
+                return unavailable_management("rules reload");
+            }
+        },
+        parsed.action);
+}
+
 } // namespace
 
 int main(int argc, char* argv[]) try {
-    if (argc == 1 || (argc == 2 && std::string_view{argv[1]} == "--help")) {
-        usage(std::cout);
-        return 0;
+    std::vector<std::string_view> args;
+    if (argc > 1) args.reserve(static_cast<std::size_t>(argc - 1));
+    for (int index = 1; index < argc; ++index) args.emplace_back(argv[index]);
+
+    auto parsed = sentinel::parse_command(args);
+    if (const auto* error = std::get_if<sentinel::CliCommandError>(&parsed)) {
+        std::cerr << "Error: " << error->message << '\n';
+        usage(std::cerr);
+        return 2;
     }
-    if (argc == 3 && std::string_view{argv[1]} == "inspect-hex") {
-        return inspect_hex(argv[2]);
-    }
-    if ((argc == 4 || argc == 5) && std::string_view{argv[1]} == "replay-state") {
-        unsigned limit = 4096;
-        if (argc == 5 && (!parse_unsigned(argv[4], limit) || limit > 65536)) {
-            std::cerr << "Error: connection limit must be 0-65536.\n";
-            return 1;
-        }
-        return sentinel::replay_state(argv[2], argv[3], limit);
-    }
-    if (argc == 3 && std::string_view{argv[1]} == "inspect-pcap") {
-        return inspect_pcap(argv[2]);
-    }
-    if (argc == 5 && std::string_view{argv[1]} == "inspect-pcap" &&
-        std::string_view{argv[3]} == "--rules") {
-        return inspect_pcap(argv[2], argv[4]);
-    }
-    if (argc == 5 && std::string_view{argv[1]} == "capture") {
-        return capture_interface(argv[2], argv[3], argv[4]);
-    }
-    usage(std::cerr);
-    return 1;
+    return dispatch(std::get<sentinel::ParsedCommand>(parsed));
 } catch (const std::exception& error) {
     std::cerr << "Error: " << error.what() << '\n';
     return 1;

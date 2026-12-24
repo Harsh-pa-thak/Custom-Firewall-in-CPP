@@ -1,0 +1,84 @@
+#include "unix_socket_listener.hpp"
+
+#include <cerrno>
+#include <cstddef>
+#include <cstring>
+#include <stdexcept>
+#include <system_error>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/un.h>
+#include <unistd.h>
+#include <utility>
+
+namespace sentinel {
+
+UnixSocketListener::UnixSocketListener(std::string path) : path_(std::move(path)) {
+    if (path_.empty() || path_.find('\0') != std::string::npos) {
+        throw std::invalid_argument("control socket path must be non-empty without NUL");
+    }
+    sockaddr_un address{};
+    if (path_.size() >= sizeof(address.sun_path)) {
+        throw std::invalid_argument("control socket path exceeds " +
+                                    std::to_string(sizeof(address.sun_path) - 1) + " bytes");
+    }
+
+    fd_ = ::socket(AF_UNIX, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
+    if (fd_ < 0) {
+        throw std::system_error(errno, std::generic_category(), "create control socket");
+    }
+
+    address.sun_family = AF_UNIX;
+    std::memcpy(address.sun_path, path_.data(), path_.size());
+    if (::bind(fd_, reinterpret_cast<const sockaddr*>(&address), sizeof(address)) != 0) {
+        const int error = errno;
+        ::close(fd_);
+        fd_ = -1;
+        throw std::system_error(error, std::generic_category(),
+                                "bind control socket " + path_);
+    }
+    bound_ = true;
+
+    struct stat info {};
+    if (::lstat(path_.c_str(), &info) == 0) {
+        have_identity_ = true;
+        device_ = info.st_dev;
+        inode_ = info.st_ino;
+    }
+    if (::listen(fd_, 8) != 0) {
+        const int error = errno;
+        cleanup();
+        throw std::system_error(error, std::generic_category(),
+                                "listen on control socket " + path_);
+    }
+}
+
+UnixSocketListener::~UnixSocketListener() { cleanup(); }
+
+void UnixSocketListener::cleanup() noexcept {
+    if (fd_ >= 0) {
+        ::close(fd_);
+        fd_ = -1;
+    }
+    if (bound_ && have_identity_) {
+        struct stat info {};
+        if (::lstat(path_.c_str(), &info) == 0 && info.st_dev == device_ &&
+            info.st_ino == inode_) {
+            static_cast<void>(::unlink(path_.c_str()));
+        }
+    }
+    bound_ = false;
+    have_identity_ = false;
+}
+
+std::optional<int> UnixSocketListener::accept_client() {
+    for (;;) {
+        const int client = ::accept4(fd_, nullptr, nullptr, SOCK_NONBLOCK | SOCK_CLOEXEC);
+        if (client >= 0) return client;
+        if (errno == EINTR || errno == ECONNABORTED) continue;
+        if (errno == EAGAIN || errno == EWOULDBLOCK) return std::nullopt;
+        throw std::system_error(errno, std::generic_category(), "accept control connection");
+    }
+}
+
+} // namespace sentinel

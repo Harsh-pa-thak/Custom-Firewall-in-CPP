@@ -1,13 +1,18 @@
+#include "cli_command.hpp"
+#include "control_server.hpp"
 #include "daemon_lifecycle.hpp"
 #include "rule_parser.hpp"
 #include "stateful_firewall.hpp"
 
+#include <array>
 #include <cerrno>
 #include <csignal>
 #include <cstdint>
 #include <iostream>
+#include <optional>
 #include <poll.h>
 #include <stdexcept>
+#include <string>
 #include <string_view>
 #include <sys/signalfd.h>
 #include <system_error>
@@ -16,7 +21,7 @@
 namespace {
 
 void usage(std::ostream& out) {
-    out << "Usage: sentineld <rule-file>\n"
+    out << "Usage: sentineld [--socket <path>] <rule-file>\n"
            "       sentineld --help\n";
 }
 
@@ -43,25 +48,17 @@ public:
     SignalStopSource(const SignalStopSource&) = delete;
     SignalStopSource& operator=(const SignalStopSource&) = delete;
 
-    int wait_for_signal() {
-        for (;;) {
-            pollfd descriptor{fd_, POLLIN, 0};
-            const int ready = ::poll(&descriptor, 1, -1);
-            if (ready < 0 && errno == EINTR) continue;
-            if (ready < 0)
-                throw std::system_error(errno, std::generic_category(), "poll signal descriptor");
-            if (descriptor.revents & (POLLERR | POLLHUP | POLLNVAL))
-                throw std::runtime_error("shutdown signal descriptor failed");
-            if (!(descriptor.revents & POLLIN)) continue;
-            signalfd_siginfo info{};
-            const ssize_t received = ::read(fd_, &info, sizeof(info));
-            if (received < 0 && (errno == EINTR || errno == EAGAIN)) continue;
-            if (received < 0)
-                throw std::system_error(errno, std::generic_category(), "read signal descriptor");
-            if (received != static_cast<ssize_t>(sizeof(info)))
-                throw std::runtime_error("incomplete signal descriptor record");
-            return static_cast<int>(info.ssi_signo);
-        }
+    int fd() const noexcept { return fd_; }
+
+    std::optional<int> read_signal() {
+        signalfd_siginfo info{};
+        const ssize_t received = ::read(fd_, &info, sizeof(info));
+        if (received < 0 && (errno == EINTR || errno == EAGAIN)) return std::nullopt;
+        if (received < 0)
+            throw std::system_error(errno, std::generic_category(), "read signal descriptor");
+        if (received != static_cast<ssize_t>(sizeof(info)))
+            throw std::runtime_error("incomplete signal descriptor record");
+        return static_cast<int>(info.ssi_signo);
     }
 
 private:
@@ -79,6 +76,46 @@ const char* stop_reason_name(sentinel::DaemonStopReason reason) {
     return "unknown";
 }
 
+const char* state_name(sentinel::DaemonState state) {
+    switch (state) {
+    case sentinel::DaemonState::starting: return "starting";
+    case sentinel::DaemonState::running: return "running";
+    case sentinel::DaemonState::stopping: return "stopping";
+    case sentinel::DaemonState::stopped: return "stopped";
+    }
+    return "unknown";
+}
+
+struct DaemonOptions {
+    std::string rule_file;
+    std::string socket_path;
+};
+
+std::optional<DaemonOptions> parse_options(int argc, char* argv[]) {
+    std::optional<std::string> rule_file;
+    std::optional<std::string> socket_path;
+    for (int index = 1; index < argc; ++index) {
+        const std::string_view argument{argv[index]};
+        if (argument == "--socket") {
+            if (socket_path || index + 1 >= argc) return std::nullopt;
+            const std::string_view path{argv[++index]};
+            if (path.empty() || path.find('\0') != std::string_view::npos ||
+                path.size() > sentinel::max_unix_socket_path_bytes) {
+                return std::nullopt;
+            }
+            socket_path = std::string(path);
+            continue;
+        }
+        if (argument.starts_with('-') || rule_file) return std::nullopt;
+        rule_file = std::string(argument);
+    }
+    if (!rule_file) return std::nullopt;
+    return DaemonOptions{
+        std::move(*rule_file),
+        socket_path.value_or(std::string(sentinel::default_management_socket)),
+    };
+}
+
 } // namespace
 
 int main(int argc, char* argv[]) try {
@@ -86,18 +123,20 @@ int main(int argc, char* argv[]) try {
         usage(std::cout);
         return 0;
     }
-    if (argc != 2) {
+    const auto options = parse_options(argc, argv);
+    if (!options) {
         usage(std::cerr);
         return 2;
     }
 
-    auto loaded = sentinel::load_rule_configuration(argv[1]);
+    auto loaded = sentinel::load_rule_configuration(options->rule_file);
     if (const auto* error = std::get_if<sentinel::RuleConfigurationError>(&loaded)) {
-        std::cerr << argv[1] << ':' << error->line << ": " << error->message << '\n';
+        std::cerr << options->rule_file << ':' << error->line << ": " << error->message << '\n';
         return 1;
     }
     const auto config = std::get<sentinel::RuleConfiguration>(std::move(loaded));
     sentinel::StatefulFirewall engine(config.rules, config.default_action);
+    static_cast<void>(engine);
 
     SignalStopSource signals;
     sentinel::DaemonLifecycle lifecycle;
@@ -105,20 +144,49 @@ int main(int argc, char* argv[]) try {
         std::cerr << "sentineld: invalid lifecycle start\n";
         return 1;
     }
-    std::cout << "Ready: rules=" << config.rules.size() << " default="
-              << (config.default_action == sentinel::RuleAction::allow ? "allow" : "drop")
-              << " (no packet queue or control socket attached)\n" << std::flush;
-    static_cast<void>(engine);
+    sentinel::ControlServer control(options->socket_path, sentinel::default_control_io_timeout_ms);
+    const char* default_action =
+        config.default_action == sentinel::RuleAction::allow ? "allow" : "drop";
+    const auto status_handler =
+        [&](const sentinel::ControlRequest&) -> sentinel::ControlResponse {
+        return {true, "state=" + std::string(state_name(lifecycle.state())) +
+                          " rules=" + std::to_string(config.rules.size()) +
+                          " default=" + default_action};
+    };
+    std::cout << "Ready: rules=" << config.rules.size() << " default=" << default_action
+              << " control-socket=" << control.path()
+              << " (no packet queue attached)\n" << std::flush;
 
     while (lifecycle.state() == sentinel::DaemonState::running) {
         try {
-            const int signum = signals.wait_for_signal();
-            sentinel::DaemonStopReason reason = sentinel::DaemonStopReason::fatal_error;
-            if (signum == SIGINT) reason = sentinel::DaemonStopReason::sigint;
-            else if (signum == SIGTERM) reason = sentinel::DaemonStopReason::sigterm;
-            if (!lifecycle.request_stop(reason)) {
-                std::cerr << "sentineld: invalid lifecycle stop transition\n";
-                return 1;
+            std::array<pollfd, 2> descriptors{{
+                {signals.fd(), POLLIN, 0},
+                {control.fd(), POLLIN, 0},
+            }};
+            const int ready = ::poll(descriptors.data(), descriptors.size(), -1);
+            if (ready < 0) {
+                if (errno == EINTR) continue;
+                throw std::system_error(errno, std::generic_category(), "poll daemon descriptors");
+            }
+            if (descriptors[0].revents & (POLLERR | POLLHUP | POLLNVAL))
+                throw std::runtime_error("shutdown signal descriptor failed");
+            if (descriptors[0].revents & POLLIN) {
+                const auto signum = signals.read_signal();
+                if (signum) {
+                    sentinel::DaemonStopReason reason = sentinel::DaemonStopReason::fatal_error;
+                    if (*signum == SIGINT) reason = sentinel::DaemonStopReason::sigint;
+                    else if (*signum == SIGTERM) reason = sentinel::DaemonStopReason::sigterm;
+                    if (!lifecycle.request_stop(reason)) {
+                        std::cerr << "sentineld: invalid lifecycle stop transition\n";
+                        return 1;
+                    }
+                    continue;
+                }
+            }
+            if (descriptors[1].revents & (POLLERR | POLLHUP | POLLNVAL))
+                throw std::runtime_error("control socket listener failed");
+            if (descriptors[1].revents & POLLIN) {
+                static_cast<void>(control.serve_one(status_handler));
             }
         } catch (const std::exception& error) {
             std::cerr << "sentineld: " << error.what() << '\n';

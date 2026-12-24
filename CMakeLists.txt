@@ -29,7 +29,8 @@ else()
     message(STATUS "libnetfilter_queue development files not found: NFQUEUE component unavailable")
 endif()
 
-add_executable(sentinel src/main.cpp src/stateful_replay.cpp src/rule_parser.cpp src/cli_command.cpp)
+add_executable(sentinel src/main.cpp src/stateful_replay.cpp src/rule_parser.cpp src/cli_command.cpp
+    src/control_protocol.cpp src/control_io.cpp src/control_client.cpp)
 target_link_libraries(sentinel PRIVATE sentinel_state)
 if(TARGET PkgConfig::PCAP)
     target_sources(sentinel PRIVATE src/pcap_reader.cpp src/live_capture.cpp src/live_capture_loop.cpp)
@@ -41,7 +42,8 @@ endif()
 
 target_compile_features(sentinel PRIVATE cxx_std_20)
 
-add_executable(sentineld src/daemon_main.cpp src/daemon_lifecycle.cpp src/rule_parser.cpp)
+add_executable(sentineld src/daemon_main.cpp src/daemon_lifecycle.cpp src/rule_parser.cpp
+    src/control_protocol.cpp src/control_io.cpp src/unix_socket_listener.cpp src/control_server.cpp)
 target_compile_features(sentineld PRIVATE cxx_std_20)
 target_include_directories(sentineld PRIVATE src)
 target_link_libraries(sentineld PRIVATE sentinel_state)
@@ -56,6 +58,10 @@ if(BUILD_TESTING)
         add_test(NAME daemon_lifecycle_cli COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/tests/daemon_lifecycle_tests.py $<TARGET_FILE:sentineld>)
         set_tests_properties(daemon_lifecycle_cli PROPERTIES LABELS "daemon;cli")
+        add_test(NAME control_socket_cli COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests/control_socket_tests.py
+            $<TARGET_FILE:sentineld> $<TARGET_FILE:sentinel>)
+        set_tests_properties(control_socket_cli PROPERTIES LABELS "daemon;cli;control")
     endif()
     add_executable(daemon_lifecycle_tests tests/daemon_lifecycle_tests.cpp src/daemon_lifecycle.cpp)
     target_compile_features(daemon_lifecycle_tests PRIVATE cxx_std_20)
@@ -67,6 +73,20 @@ if(BUILD_TESTING)
     target_include_directories(cli_command_tests PRIVATE src)
     add_test(NAME cli_command COMMAND cli_command_tests)
     set_tests_properties(cli_command PROPERTIES LABELS "cli")
+    add_executable(control_protocol_tests tests/control_protocol_tests.cpp src/control_protocol.cpp)
+    target_compile_features(control_protocol_tests PRIVATE cxx_std_20)
+    target_include_directories(control_protocol_tests PRIVATE src)
+    add_test(NAME control_protocol COMMAND control_protocol_tests)
+    set_tests_properties(control_protocol PROPERTIES LABELS "daemon;control")
+    find_package(Threads REQUIRED)
+    add_executable(control_socket_tests tests/control_socket_tests.cpp
+        src/control_protocol.cpp src/control_io.cpp src/unix_socket_listener.cpp
+        src/control_server.cpp src/control_client.cpp)
+    target_compile_features(control_socket_tests PRIVATE cxx_std_20)
+    target_include_directories(control_socket_tests PRIVATE src)
+    target_link_libraries(control_socket_tests PRIVATE Threads::Threads)
+    add_test(NAME control_socket COMMAND control_socket_tests)
+    set_tests_properties(control_socket PROPERTIES LABELS "daemon;control")
     add_executable(stateful_firewall_tests tests/stateful_firewall_tests.cpp)
     target_link_libraries(stateful_firewall_tests PRIVATE sentinel_state)
     add_test(NAME stateful_firewall COMMAND stateful_firewall_tests)

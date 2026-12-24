@@ -1,0 +1,179 @@
+#include "control_protocol.hpp"
+
+#include <array>
+#include <cstdint>
+#include <iostream>
+#include <string>
+#include <string_view>
+#include <variant>
+#include <vector>
+
+namespace {
+
+int failures = 0;
+
+void check(bool condition, std::string_view message) {
+    if (!condition) {
+        std::cerr << "FAIL: " << message << '\n';
+        ++failures;
+    }
+}
+
+using namespace sentinel;
+
+std::vector<std::uint8_t> bytes(std::string_view text) {
+    return {text.begin(), text.end()};
+}
+
+void framing_tests() {
+    auto encoded = encode_control_frame("STATUS");
+    const auto* frame = std::get_if<std::string>(&encoded);
+    check(frame && frame->size() == control_header_bytes + 6 &&
+              frame->compare(0, 4, "SNT1") == 0 && (*frame)[7] == 6,
+          "frame encodes magic and big-endian length");
+    if (frame) {
+        const auto decoded = decode_control_frame(bytes(*frame));
+        const auto* payload = std::get_if<std::string>(&decoded);
+        check(payload && *payload == "STATUS", "frame round trips payload");
+    }
+
+    const std::string maximum(max_control_frame_payload_bytes, 'x');
+    auto max_encoded = encode_control_frame(maximum);
+    const auto* max_frame = std::get_if<std::string>(&max_encoded);
+    check(max_frame && max_frame->size() ==
+                            control_header_bytes + max_control_frame_payload_bytes,
+          "frame accepts the 65536-byte payload limit");
+    if (max_frame) {
+        const auto decoded = decode_control_frame(bytes(*max_frame));
+        const auto* payload = std::get_if<std::string>(&decoded);
+        check(payload && *payload == maximum, "maximum frame round trips");
+        auto trailing = bytes(*max_frame);
+        trailing.push_back(0);
+        const auto trailing_result = decode_control_frame(trailing);
+        const auto* trailing_error = std::get_if<ControlFrameError>(&trailing_result);
+        check(trailing_error &&
+                  trailing_error->code == ControlFrameErrorCode::trailing_bytes,
+              "frame rejects trailing bytes");
+    }
+
+    auto empty = encode_control_frame({});
+    const auto* empty_error = std::get_if<ControlFrameError>(&empty);
+    check(empty_error && empty_error->code == ControlFrameErrorCode::invalid_length,
+          "frame rejects empty payload");
+    auto oversized = encode_control_frame(std::string(
+        max_control_frame_payload_bytes + 1, 'x'));
+    const auto* oversized_error = std::get_if<ControlFrameError>(&oversized);
+    check(oversized_error &&
+              oversized_error->code == ControlFrameErrorCode::payload_too_large,
+          "frame rejects payload above 65536 bytes");
+
+    const auto truncated_header = decode_control_frame(bytes("SNT1"));
+    const auto* header_error = std::get_if<ControlFrameError>(&truncated_header);
+    check(header_error && header_error->code == ControlFrameErrorCode::truncated_frame,
+          "frame rejects truncated header");
+    const auto bad_magic = decode_control_frame(bytes(std::string("NOPE\0\0\0\x01", 8)));
+    const auto* magic_error = std::get_if<ControlFrameError>(&bad_magic);
+    check(magic_error && magic_error->code == ControlFrameErrorCode::invalid_magic,
+          "frame rejects wrong magic");
+    const auto zero_length = decode_control_frame(bytes(std::string("SNT1\0\0\0\0", 8)));
+    const auto* zero_error = std::get_if<ControlFrameError>(&zero_length);
+    check(zero_error && zero_error->code == ControlFrameErrorCode::invalid_length,
+          "frame rejects zero length");
+    const auto too_large = decode_control_frame(
+        bytes(std::string("SNT1\0\x01\0\x01", 8)));
+    const auto* large_error = std::get_if<ControlFrameError>(&too_large);
+    check(large_error && large_error->code == ControlFrameErrorCode::payload_too_large,
+          "header rejects lengths above 65536");
+    const auto truncated_payload =
+        decode_control_frame(bytes(std::string("SNT1\0\0\0\x04ST", 10)));
+    const auto* payload_error = std::get_if<ControlFrameError>(&truncated_payload);
+    check(payload_error && payload_error->code == ControlFrameErrorCode::truncated_frame,
+          "frame rejects truncated payload");
+
+    std::array<std::uint8_t, control_header_bytes> header{
+        'S', 'N', 'T', '1', 0, 0, 1, 2};
+    const auto decoded_header = decode_control_header(header);
+    const auto* valid_header = std::get_if<ControlFrameHeader>(&decoded_header);
+    check(valid_header && valid_header->payload_length == 258,
+          "header parses big-endian payload length");
+}
+
+void request_tests() {
+    auto parsed = parse_control_request("STATUS");
+    const auto* request = std::get_if<ControlRequest>(&parsed);
+    check(request && std::holds_alternative<ControlStatusRequest>(*request),
+          "STATUS request parses");
+    if (request) {
+        check(serialize_control_request(*request) == "STATUS",
+              "STATUS request serializes");
+    }
+
+    const auto expect_code = [](std::string_view payload, ControlRequestErrorCode code,
+                                std::string_view label) {
+        auto result = parse_control_request(payload);
+        const auto* error = std::get_if<ControlRequestError>(&result);
+        check(error && error->code == code && !error->message.empty(), label);
+    };
+    expect_code("", ControlRequestErrorCode::empty_payload,
+                "empty request rejected");
+    expect_code(std::string(max_control_request_payload_bytes + 1, 'X'),
+                ControlRequestErrorCode::payload_too_large,
+                "request payload above 8192 rejected");
+    expect_code(std::string("STATUS\0", 7), ControlRequestErrorCode::invalid_character,
+                "request NUL rejected");
+    expect_code("STATUS\r", ControlRequestErrorCode::invalid_character,
+                "request CR rejected");
+    expect_code("STATUS\n", ControlRequestErrorCode::invalid_character,
+                "request LF rejected");
+    expect_code("STATUS now", ControlRequestErrorCode::invalid_arguments,
+                "status arguments rejected");
+    expect_code("BOGUS", ControlRequestErrorCode::unknown_command,
+                "unknown request rejected");
+}
+
+void response_tests() {
+    auto parsed = parse_control_response("OK state=running rules=1 default=block");
+    const auto* response = std::get_if<ControlResponse>(&parsed);
+    check(response && response->ok &&
+              response->message == "state=running rules=1 default=block",
+          "OK response parses status detail");
+    parsed = parse_control_response("OK");
+    response = std::get_if<ControlResponse>(&parsed);
+    check(response && response->ok && response->message.empty(),
+          "OK response accepts empty detail");
+    parsed = parse_control_response("ERR denied");
+    response = std::get_if<ControlResponse>(&parsed);
+    check(response && !response->ok && response->message == "denied",
+          "ERR response parses failure detail");
+    parsed = parse_control_response("MAYBE");
+    check(std::holds_alternative<std::string>(parsed),
+          "unknown response prefix rejected");
+    parsed = parse_control_response("OK ");
+    check(std::holds_alternative<std::string>(parsed),
+          "empty OK detail rejected");
+
+    std::string dirty = "line1\nline2";
+    dirty.push_back('\0');
+    dirty += "line3";
+    const auto sanitized = serialize_control_response({true, dirty});
+    check(sanitized == "OK line1 line2 line3",
+          "response serialization replaces control characters");
+    const auto long_response =
+        serialize_control_response({true, std::string(5000, 'x')});
+    check(long_response.size() == 3 + max_control_response_message_bytes,
+          "response serialization caps message bytes");
+}
+
+} // namespace
+
+int main() {
+    framing_tests();
+    request_tests();
+    response_tests();
+    if (failures != 0) {
+        std::cerr << failures << " control protocol checks failed\n";
+        return 1;
+    }
+    std::cout << "Control protocol tests passed\n";
+    return 0;
+}

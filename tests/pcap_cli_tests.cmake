@@ -68,6 +68,6 @@ if(NOT "${missing_status}" STREQUAL "1" OR NOT missing_error MATCHES "cannot ope
 endif()
 execute_process(COMMAND "${SENTINEL}" inspect-pcap "${FIXTURE_DIR}/ipv4.pcap" --rules
     RESULT_VARIABLE argument_status ERROR_VARIABLE argument_error)
-if(NOT "${argument_status}" STREQUAL "1" OR NOT argument_error MATCHES "Usage:")
+if(NOT "${argument_status}" STREQUAL "2" OR NOT argument_error MATCHES "Usage:")
     message(FATAL_ERROR "Missing --rules value must show usage")
 endif()

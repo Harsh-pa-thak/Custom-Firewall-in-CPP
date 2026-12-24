@@ -72,7 +72,7 @@ def main():
         run(["bad " + packet()], expected=1)
         run(["0 xyz"], expected=1)
         run(["0 " + "00" * 65550], expected=1)
-        run([], limit=65537, expected=1)
+        run([], limit=65537, expected=2)
         output = run([f"0 {packet()}"], limit=0)
         assert "connection table full" in output, output
         rules.write_text("default block\nallow tcp from 10.0.0.1 to any\nblock tcp from 10.0.0.2 to any\n")

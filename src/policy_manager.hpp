@@ -1,0 +1,32 @@
+#pragma once
+
+#include "rule_store.hpp"
+#include "stateful_firewall.hpp"
+
+#include <cstddef>
+#include <string>
+#include <string_view>
+#include <vector>
+
+namespace sentinel {
+
+class PolicyManager {
+public:
+    explicit PolicyManager(std::vector<Rule> rules,
+                           RuleAction default_action = RuleAction::drop);
+
+    RuleMutationResult add_rule(std::string_view rule_text);
+    RuleMutationResult remove_rule(std::string_view rule_id);
+
+    std::string format_rules(std::size_t max_bytes) const;
+    std::size_t rule_count() const noexcept { return rules_.size(); }
+    RuleAction default_action() const noexcept { return rules_.default_action(); }
+    StatefulFirewall& engine() noexcept { return engine_; }
+    const StatefulFirewall& engine() const noexcept { return engine_; }
+
+private:
+    RuleStore rules_;
+    StatefulFirewall engine_;
+};
+
+} // namespace sentinel

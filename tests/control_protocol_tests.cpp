@@ -108,6 +108,49 @@ void request_tests() {
               "STATUS request serializes");
     }
 
+    parsed = parse_control_request("RULES LIST");
+    request = std::get_if<ControlRequest>(&parsed);
+    check(request && std::holds_alternative<ControlRulesListRequest>(*request),
+          "RULES LIST request parses");
+    if (request) {
+        check(serialize_control_request(*request) == "RULES LIST",
+              "RULES LIST request serializes");
+    }
+
+    const std::string add_payload =
+        "RULES ADD allow tcp from 10.0.0.1 to any destination-port 22";
+    parsed = parse_control_request(add_payload);
+    request = std::get_if<ControlRequest>(&parsed);
+    const auto* add = request ? std::get_if<ControlRulesAddRequest>(request) : nullptr;
+    check(add && add->rule == "allow tcp from 10.0.0.1 to any destination-port 22",
+          "RULES ADD preserves the complete rule text");
+    if (request) {
+        check(serialize_control_request(*request) == add_payload,
+              "RULES ADD request round trips");
+    }
+
+    parsed = parse_control_request("RULES ADD bogus");
+    request = std::get_if<ControlRequest>(&parsed);
+    add = request ? std::get_if<ControlRulesAddRequest>(request) : nullptr;
+    check(add && add->rule == "bogus",
+          "protocol forwards rule grammar to daemon rule validation");
+
+    parsed = parse_control_request("RULES REMOVE 0042");
+    request = std::get_if<ControlRequest>(&parsed);
+    const auto* remove = request ? std::get_if<ControlRulesRemoveRequest>(request) : nullptr;
+    check(remove && remove->rule_id == "0042",
+          "RULES REMOVE preserves decimal rule id text");
+    if (request) {
+        check(serialize_control_request(*request) == "RULES REMOVE 0042",
+              "RULES REMOVE request round trips");
+    }
+
+    parsed = parse_control_request("RULES REMOVE 18446744073709551616");
+    request = std::get_if<ControlRequest>(&parsed);
+    remove = request ? std::get_if<ControlRulesRemoveRequest>(request) : nullptr;
+    check(remove && remove->rule_id == "18446744073709551616",
+          "protocol forwards rule id range checks to the daemon store");
+
     const auto expect_code = [](std::string_view payload, ControlRequestErrorCode code,
                                 std::string_view label) {
         auto result = parse_control_request(payload);
@@ -125,8 +168,29 @@ void request_tests() {
                 "request CR rejected");
     expect_code("STATUS\n", ControlRequestErrorCode::invalid_character,
                 "request LF rejected");
+    expect_code("RULES ADD allow tcp from any to any\nblock any from any to any",
+                ControlRequestErrorCode::invalid_character,
+                "multi-line RULES ADD rejected");
     expect_code("STATUS now", ControlRequestErrorCode::invalid_arguments,
                 "status arguments rejected");
+    expect_code("RULES LIST extra", ControlRequestErrorCode::invalid_arguments,
+                "rules list arguments rejected");
+    expect_code("RULES ADD", ControlRequestErrorCode::invalid_arguments,
+                "rules add without rule rejected");
+    expect_code("RULES ADD ", ControlRequestErrorCode::invalid_arguments,
+                "rules add with empty rule rejected");
+    expect_code("RULES REMOVE", ControlRequestErrorCode::invalid_arguments,
+                "rules remove without id rejected");
+    expect_code("RULES REMOVE ", ControlRequestErrorCode::invalid_arguments,
+                "rules remove with empty id rejected");
+    expect_code("RULES REMOVE 1 extra", ControlRequestErrorCode::invalid_arguments,
+                "rules remove extra argument rejected");
+    expect_code("RULES REMOVE -1", ControlRequestErrorCode::invalid_arguments,
+                "rules remove negative id rejected");
+    expect_code("RULES REMOVE 1x", ControlRequestErrorCode::invalid_arguments,
+                "rules remove non-decimal id rejected");
+    expect_code("RULES BOGUS", ControlRequestErrorCode::unknown_command,
+                "unknown rules request rejected");
     expect_code("BOGUS", ControlRequestErrorCode::unknown_command,
                 "unknown request rejected");
 }
@@ -141,6 +205,11 @@ void response_tests() {
     response = std::get_if<ControlResponse>(&parsed);
     check(response && response->ok && response->message.empty(),
           "OK response accepts empty detail");
+    parsed = parse_control_response("OK rules=2 default=drop\n1: allow tcp\n2: block udp");
+    response = std::get_if<ControlResponse>(&parsed);
+    check(response && response->ok &&
+              response->message == "rules=2 default=drop\n1: allow tcp\n2: block udp",
+          "OK response preserves multiline rule listing");
     parsed = parse_control_response("ERR denied");
     response = std::get_if<ControlResponse>(&parsed);
     check(response && !response->ok && response->message == "denied",
@@ -151,17 +220,43 @@ void response_tests() {
     parsed = parse_control_response("OK ");
     check(std::holds_alternative<std::string>(parsed),
           "empty OK detail rejected");
+    parsed = parse_control_response("ERR ");
+    check(std::holds_alternative<std::string>(parsed),
+          "empty ERR detail rejected");
+    parsed = parse_control_response("ERR denied\nmore");
+    check(std::holds_alternative<std::string>(parsed),
+          "multiline ERR detail rejected");
+    parsed = parse_control_response("OK line1\rline2");
+    check(std::holds_alternative<std::string>(parsed), "CR response rejected");
+    parsed = parse_control_response(std::string("OK line1\0line2", 14));
+    check(std::holds_alternative<std::string>(parsed), "NUL response rejected");
+    const std::string max_detail(max_control_response_message_bytes, 'x');
+    parsed = parse_control_response("OK " + max_detail);
+    response = std::get_if<ControlResponse>(&parsed);
+    check(response && response->message.size() == max_control_response_message_bytes,
+          "maximum response detail parses");
+    parsed = parse_control_response("OK " + max_detail + "x");
+    check(std::holds_alternative<std::string>(parsed),
+          "over-limit response detail rejected");
 
-    std::string dirty = "line1\nline2";
+    std::string dirty = "line1\r\nline2";
     dirty.push_back('\0');
     dirty += "line3";
     const auto sanitized = serialize_control_response({true, dirty});
-    check(sanitized == "OK line1 line2 line3",
-          "response serialization replaces control characters");
+    check(sanitized == "OK line1 \nline2 line3",
+          "successful response keeps line separators and sanitizes NUL/CR");
+    const auto sanitized_error = serialize_control_response({false, dirty});
+    check(sanitized_error == "ERR line1  line2 line3",
+          "failure response remains single-line");
     const auto long_response =
-        serialize_control_response({true, std::string(5000, 'x')});
+        serialize_control_response({true, std::string(70000, 'x')});
     check(long_response.size() == 3 + max_control_response_message_bytes,
           "response serialization caps message bytes");
+    const auto long_error =
+        serialize_control_response({false, std::string(70000, 'x')});
+    check(long_error.size() == max_control_frame_payload_bytes &&
+              std::holds_alternative<std::string>(encode_control_frame(long_error)),
+          "maximum ERR response fits the frame payload limit");
 }
 
 } // namespace

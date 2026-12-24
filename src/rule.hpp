@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <optional>
 #include <span>
+#include <string>
 
 namespace sentinel {
 
@@ -50,6 +51,9 @@ struct ParsedIpv4Packet;
 
 // Throws std::invalid_argument if an explicit non-TCP/UDP protocol has ports.
 void validate_rule(const Rule& rule);
+
+// Canonical single-line form. Validates rule and supported protocol/port pairing.
+std::string format_rule(const Rule& rule);
 
 // Requires successfully parsed packet data. Checks conditions, not action.
 // Invalid rule configuration throws; a packet mismatch returns false.

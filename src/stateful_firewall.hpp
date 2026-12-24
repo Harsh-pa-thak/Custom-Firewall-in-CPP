@@ -34,6 +34,9 @@ public:
     StateDecision evaluate(const ParsedIpv4Packet& packet, std::uint64_t now_ms);
     StateDecision evaluate_ipv4(std::span<const std::uint8_t> bytes, std::uint64_t now_ms);
     std::size_t expire(std::uint64_t now_ms);
+
+    // Validates the complete candidate before replacing rules; tracked flows remain.
+    void replace_rules(std::vector<Rule> rules, RuleAction default_action);
     std::size_t size() const noexcept { return table_.size(); }
     std::optional<ConnectionState> state(const FlowKey& key) const { return table_.state(key); }
 

@@ -118,6 +118,11 @@ ControlResponse status_handler(const ControlRequest&) {
     return {true, "state=running rules=1 default=block"};
 }
 
+ControlResponse listing_handler(const ControlRequest&) {
+    return {true, "rules=2 default=block\n1: allow tcp from any to any\n"
+                  "2: block udp from any to any"};
+}
+
 ControlResponse throwing_handler(const ControlRequest&) {
     throw std::runtime_error("handler failed");
 }
@@ -207,11 +212,33 @@ void server_tests(const TempDirectory& temporary) {
     }
     expect_server_error(server, encoded("STATUS now"),
                         "status does not accept arguments");
+    expect_server_error(server, encoded("RULES LIST extra"),
+                        "rules list does not accept arguments");
+    expect_server_error(server, encoded("RULES ADD"), "rules add requires a rule");
+    expect_server_error(server, encoded("RULES REMOVE abc"),
+                        "decimal rule id");
     expect_server_error(server, encoded("BOGUS"), "unsupported control request");
     expect_server_error(server, raw_header("NOPE", 6), "magic");
     expect_server_error(server, raw_header("SNT1", 0), "non-empty");
     expect_server_error(server, raw_header("SNT1", 100000), "exceeds");
     expect_server_error(server, raw_header("SNT1", 8193), "8192");
+
+    {
+        auto client = connect_raw(server.path());
+        send_all(client.get(), encoded("RULES LIST"));
+        check(server.serve_one(listing_handler), "server accepts RULES LIST request");
+        auto response =
+            read_control_frame(client.get(), max_control_frame_payload_bytes, 300);
+        const auto* payload = std::get_if<std::string>(&response);
+        auto parsed = payload ? parse_control_response(*payload)
+                              : ControlResponseParseResult{std::string{"no frame"}};
+        const auto* listing = std::get_if<ControlResponse>(&parsed);
+        check(listing && listing->ok &&
+                  listing->message ==
+                      "rules=2 default=block\n1: allow tcp from any to any\n"
+                      "2: block udp from any to any",
+              "server transports multiline rule listing response");
+    }
 
     {
         auto client = connect_raw(server.path());

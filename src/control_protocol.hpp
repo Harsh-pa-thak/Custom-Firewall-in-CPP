@@ -12,7 +12,8 @@ namespace sentinel {
 inline constexpr std::size_t control_header_bytes = 8;
 inline constexpr std::size_t max_control_frame_payload_bytes = 65536;
 inline constexpr std::size_t max_control_request_payload_bytes = 8192;
-inline constexpr std::size_t max_control_response_message_bytes = 4096;
+inline constexpr std::size_t max_control_response_message_bytes =
+    max_control_frame_payload_bytes - 4;
 
 enum class ControlFrameErrorCode {
     invalid_magic,
@@ -44,7 +45,11 @@ ControlHeaderResult decode_control_header(
 ControlFrameDecodeResult decode_control_frame(std::span<const std::uint8_t> frame);
 
 struct ControlStatusRequest {};
-using ControlRequest = std::variant<ControlStatusRequest>;
+struct ControlRulesListRequest {};
+struct ControlRulesAddRequest { std::string rule; };
+struct ControlRulesRemoveRequest { std::string rule_id; };
+using ControlRequest = std::variant<ControlStatusRequest, ControlRulesListRequest,
+                                    ControlRulesAddRequest, ControlRulesRemoveRequest>;
 
 enum class ControlRequestErrorCode {
     empty_payload,

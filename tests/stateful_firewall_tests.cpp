@@ -276,10 +276,72 @@ void capacity_stress() {
     StatefulFirewall maximum({}, RuleAction::drop, config);
     check(maximum.size() == 0, "maximum configured capacity constructs an empty bounded table");
 }
+
+void rule_replacement() {
+    StatefulFirewall engine(outbound());
+    allowed(engine, udp(), 0, "initial snapshot allows UDP flow");
+    check(engine.size() == 1, "initial allowed flow is tracked");
+
+    Rule deny_all;
+    engine.replace_rules({deny_all}, RuleAction::allow);
+    rejected(engine, udp(), 1, StateReason::rule_drop,
+             "new matching DROP overrides existing tracked flow");
+    check(engine.size() == 0, "new DROP revokes tracked flow state");
+
+    engine.replace_rules({}, RuleAction::allow);
+    const auto default_decision = engine.evaluate(udp(), 2);
+    check(default_decision.action == RuleAction::allow &&
+              default_decision.reason == StateReason::default_allow,
+          "replacement default allows new flow");
+    const auto tracked_decision = engine.evaluate(udp(), 3);
+    check(tracked_decision.action == RuleAction::allow &&
+              tracked_decision.reason == StateReason::tracked_flow,
+          "replacement default tracks created flow");
+
+    StatefulFirewall removing(outbound());
+    allowed(removing, udp(), 0, "flow established under ALLOW snapshot");
+    removing.replace_rules({}, RuleAction::drop);
+    const auto existing = removing.evaluate(udp(), 1);
+    check(existing.action == RuleAction::allow &&
+              existing.reason == StateReason::tracked_flow,
+          "removing ALLOW preserves existing tracked flow");
+    auto fresh = udp();
+    fresh.udp->source_port += 1;
+    rejected(removing, fresh, 2, StateReason::default_drop,
+             "removed ALLOW does not permit a new flow");
+
+    Rule invalid;
+    invalid.protocol = 1;
+    invalid.source_port = 22;
+    bool threw = false;
+    try {
+        removing.replace_rules({deny_all, invalid}, RuleAction::allow);
+    } catch (const std::invalid_argument&) {
+        threw = true;
+    }
+    check(threw, "invalid replacement candidate is rejected");
+    auto after_failure = udp();
+    after_failure.udp->source_port += 2;
+    rejected(removing, after_failure, 3, StateReason::default_drop,
+             "failed replacement leaves previous snapshot and default active");
+
+    std::vector<Rule> too_many(4097);
+    threw = false;
+    try {
+        removing.replace_rules(std::move(too_many), RuleAction::allow);
+    } catch (const std::invalid_argument&) {
+        threw = true;
+    }
+    check(threw, "replacement above rule limit is rejected");
+    auto after_limit = udp();
+    after_limit.udp->source_port += 3;
+    rejected(removing, after_limit, 4, StateReason::default_drop,
+             "over-limit replacement leaves previous snapshot active");
+}
 } // namespace
 
 int main() {
     lifecycle(); resets_and_wrap(); udp_and_limits(); policy_and_failures();
-    additional_lifecycles(); capacity_stress();
+    additional_lifecycles(); capacity_stress(); rule_replacement();
     return failures == 0 ? 0 : 1;
 }

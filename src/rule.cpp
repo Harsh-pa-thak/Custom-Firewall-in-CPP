@@ -2,6 +2,7 @@
 #include "frame_parser.hpp"
 
 #include <stdexcept>
+#include <string>
 
 namespace sentinel {
 namespace {
@@ -11,6 +12,20 @@ std::uint32_t address_value(const Ipv4Address& address) {
            (static_cast<std::uint32_t>(address[1]) << 16) |
            (static_cast<std::uint32_t>(address[2]) << 8) |
            static_cast<std::uint32_t>(address[3]);
+}
+
+void append_address(std::string& output, const std::optional<Ipv4Cidr>& cidr) {
+    if (!cidr) {
+        output += "any";
+        return;
+    }
+    const auto address = cidr->network_address();
+    for (std::size_t index = 0; index < address.size(); ++index) {
+        if (index != 0) output += '.';
+        output += std::to_string(address[index]);
+    }
+    output += '/';
+    output += std::to_string(cidr->prefix_length());
 }
 
 } // namespace
@@ -70,6 +85,37 @@ void validate_rule(const Rule& rule) {
         throw std::invalid_argument(
             "Port conditions require TCP, UDP, or an unspecified protocol");
     }
+}
+
+std::string format_rule(const Rule& rule) {
+    validate_rule(rule);
+
+    std::string output;
+    output.reserve(96);
+    output += rule.action == RuleAction::allow ? "allow " : "block ";
+    if (!rule.protocol) {
+        output += "any";
+    } else {
+        switch (*rule.protocol) {
+        case 1: output += "icmp"; break;
+        case 6: output += "tcp"; break;
+        case 17: output += "udp"; break;
+        default: throw std::invalid_argument("rule protocol is unsupported");
+        }
+    }
+    output += " from ";
+    append_address(output, rule.source_address);
+    output += " to ";
+    append_address(output, rule.destination_address);
+    if (rule.source_port) {
+        output += " source-port ";
+        output += std::to_string(*rule.source_port);
+    }
+    if (rule.destination_port) {
+        output += " destination-port ";
+        output += std::to_string(*rule.destination_port);
+    }
+    return output;
 }
 
 bool matches_rule(

@@ -395,11 +395,22 @@ int dispatch(const sentinel::ParsedCommand& parsed) {
             } else if constexpr (std::is_same_v<Command, sentinel::AlertsCommand>) {
                 return unavailable_management("alerts");
             } else if constexpr (std::is_same_v<Command, sentinel::RulesListCommand>) {
-                return unavailable_management("rules list");
+                return execute_management(
+                    parsed.socket_path,
+                    sentinel::serialize_control_request(
+                        sentinel::ControlRequest{sentinel::ControlRulesListRequest{}}));
             } else if constexpr (std::is_same_v<Command, sentinel::RulesAddCommand>) {
-                return unavailable_management("rules add");
+                return execute_management(
+                    parsed.socket_path,
+                    sentinel::serialize_control_request(
+                        sentinel::ControlRequest{
+                            sentinel::ControlRulesAddRequest{command.rule}}));
             } else if constexpr (std::is_same_v<Command, sentinel::RulesRemoveCommand>) {
-                return unavailable_management("rules remove");
+                return execute_management(
+                    parsed.socket_path,
+                    sentinel::serialize_control_request(
+                        sentinel::ControlRequest{
+                            sentinel::ControlRulesRemoveRequest{command.rule_id}}));
             } else if constexpr (std::is_same_v<Command, sentinel::RulesReloadCommand>) {
                 return unavailable_management("rules reload");
             }

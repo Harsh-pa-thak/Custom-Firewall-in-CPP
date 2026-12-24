@@ -43,6 +43,7 @@ endif()
 target_compile_features(sentinel PRIVATE cxx_std_20)
 
 add_executable(sentineld src/daemon_main.cpp src/daemon_lifecycle.cpp src/rule_parser.cpp
+    src/rule_store.cpp src/policy_manager.cpp
     src/control_protocol.cpp src/control_io.cpp src/unix_socket_listener.cpp src/control_server.cpp)
 target_compile_features(sentineld PRIVATE cxx_std_20)
 target_include_directories(sentineld PRIVATE src)
@@ -62,6 +63,10 @@ if(BUILD_TESTING)
             ${CMAKE_CURRENT_SOURCE_DIR}/tests/control_socket_tests.py
             $<TARGET_FILE:sentineld> $<TARGET_FILE:sentinel>)
         set_tests_properties(control_socket_cli PROPERTIES LABELS "daemon;cli;control")
+        add_test(NAME rule_management_cli COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests/rule_management_tests.py
+            $<TARGET_FILE:sentineld> $<TARGET_FILE:sentinel>)
+        set_tests_properties(rule_management_cli PROPERTIES LABELS "daemon;cli;control;rules")
     endif()
     add_executable(daemon_lifecycle_tests tests/daemon_lifecycle_tests.cpp src/daemon_lifecycle.cpp)
     target_compile_features(daemon_lifecycle_tests PRIVATE cxx_std_20)
@@ -87,6 +92,13 @@ if(BUILD_TESTING)
     target_link_libraries(control_socket_tests PRIVATE Threads::Threads)
     add_test(NAME control_socket COMMAND control_socket_tests)
     set_tests_properties(control_socket PROPERTIES LABELS "daemon;control")
+    add_executable(policy_manager_tests tests/policy_manager_tests.cpp
+        src/policy_manager.cpp src/rule_store.cpp src/rule_parser.cpp)
+    target_compile_features(policy_manager_tests PRIVATE cxx_std_20)
+    target_include_directories(policy_manager_tests PRIVATE src)
+    target_link_libraries(policy_manager_tests PRIVATE sentinel_state)
+    add_test(NAME policy_manager COMMAND policy_manager_tests)
+    set_tests_properties(policy_manager PROPERTIES LABELS "rules;daemon")
     add_executable(stateful_firewall_tests tests/stateful_firewall_tests.cpp)
     target_link_libraries(stateful_firewall_tests PRIVATE sentinel_state)
     add_test(NAME stateful_firewall COMMAND stateful_firewall_tests)

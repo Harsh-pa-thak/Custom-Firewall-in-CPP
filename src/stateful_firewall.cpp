@@ -45,6 +45,13 @@ std::size_t StatefulFirewall::expire(std::uint64_t now_ms) {
     return table_.expire(now_ms);
 }
 
+void StatefulFirewall::replace_rules(std::vector<Rule> rules, RuleAction default_action) {
+    if (rules.size() > 4096) throw std::invalid_argument("rule limit exceeds 4096");
+    for (const auto& rule : rules) validate_rule(rule);
+    rules_ = std::move(rules);
+    default_action_ = default_action;
+}
+
 StateDecision StatefulFirewall::evaluate_ipv4(std::span<const std::uint8_t> bytes, std::uint64_t now_ms) {
     StateDecision decision = deny(StateReason::malformed_packet);
     try {

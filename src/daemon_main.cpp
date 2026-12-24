@@ -1,8 +1,8 @@
 #include "cli_command.hpp"
 #include "control_server.hpp"
 #include "daemon_lifecycle.hpp"
+#include "policy_manager.hpp"
 #include "rule_parser.hpp"
-#include "stateful_firewall.hpp"
 
 #include <array>
 #include <cerrno>
@@ -16,7 +16,10 @@
 #include <string_view>
 #include <sys/signalfd.h>
 #include <system_error>
+#include <type_traits>
 #include <unistd.h>
+#include <utility>
+#include <variant>
 
 namespace {
 
@@ -134,9 +137,8 @@ int main(int argc, char* argv[]) try {
         std::cerr << options->rule_file << ':' << error->line << ": " << error->message << '\n';
         return 1;
     }
-    const auto config = std::get<sentinel::RuleConfiguration>(std::move(loaded));
-    sentinel::StatefulFirewall engine(config.rules, config.default_action);
-    static_cast<void>(engine);
+    auto config = std::get<sentinel::RuleConfiguration>(std::move(loaded));
+    sentinel::PolicyManager policy(std::move(config.rules), config.default_action);
 
     SignalStopSource signals;
     sentinel::DaemonLifecycle lifecycle;
@@ -146,14 +148,35 @@ int main(int argc, char* argv[]) try {
     }
     sentinel::ControlServer control(options->socket_path, sentinel::default_control_io_timeout_ms);
     const char* default_action =
-        config.default_action == sentinel::RuleAction::allow ? "allow" : "drop";
-    const auto status_handler =
-        [&](const sentinel::ControlRequest&) -> sentinel::ControlResponse {
-        return {true, "state=" + std::string(state_name(lifecycle.state())) +
-                          " rules=" + std::to_string(config.rules.size()) +
-                          " default=" + default_action};
+        policy.default_action() == sentinel::RuleAction::allow ? "allow" : "drop";
+    const auto request_handler =
+        [&](const sentinel::ControlRequest& request) -> sentinel::ControlResponse {
+        return std::visit(
+            [&](const auto& command) -> sentinel::ControlResponse {
+                using Command = std::decay_t<decltype(command)>;
+                if constexpr (std::is_same_v<Command, sentinel::ControlStatusRequest>) {
+                    return {true, "state=" + std::string(state_name(lifecycle.state())) +
+                                      " rules=" + std::to_string(policy.rule_count()) +
+                                      " default=" + default_action};
+                } else if constexpr (std::is_same_v<Command, sentinel::ControlRulesListRequest>) {
+                    return {true, policy.format_rules(sentinel::max_control_response_message_bytes)};
+                } else if constexpr (std::is_same_v<Command, sentinel::ControlRulesAddRequest>) {
+                    auto result = policy.add_rule(command.rule);
+                    if (const auto* error = std::get_if<sentinel::RuleStoreError>(&result))
+                        return {false, error->message};
+                    return {true, "added rule id=" +
+                                      std::to_string(std::get<sentinel::ManagedRule>(result).id)};
+                } else {
+                    auto result = policy.remove_rule(command.rule_id);
+                    if (const auto* error = std::get_if<sentinel::RuleStoreError>(&result))
+                        return {false, error->message};
+                    return {true, "removed rule id=" +
+                                      std::to_string(std::get<sentinel::ManagedRule>(result).id)};
+                }
+            },
+            request);
     };
-    std::cout << "Ready: rules=" << config.rules.size() << " default=" << default_action
+    std::cout << "Ready: rules=" << policy.rule_count() << " default=" << default_action
               << " control-socket=" << control.path()
               << " (no packet queue attached)\n" << std::flush;
 
@@ -186,7 +209,7 @@ int main(int argc, char* argv[]) try {
             if (descriptors[1].revents & (POLLERR | POLLHUP | POLLNVAL))
                 throw std::runtime_error("control socket listener failed");
             if (descriptors[1].revents & POLLIN) {
-                static_cast<void>(control.serve_one(status_handler));
+                static_cast<void>(control.serve_one(request_handler));
             }
         } catch (const std::exception& error) {
             std::cerr << "sentineld: " << error.what() << '\n';

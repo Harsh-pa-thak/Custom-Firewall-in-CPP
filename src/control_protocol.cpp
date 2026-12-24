@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cstring>
+#include <type_traits>
 #include <utility>
 
 namespace sentinel {
@@ -95,24 +96,73 @@ ControlRequestParseResult parse_control_request(std::string_view payload) {
     if (payload.starts_with("STATUS "))
         return ControlRequestError{ControlRequestErrorCode::invalid_arguments,
                                    "status does not accept arguments"};
+    if (payload == "RULES LIST") return ControlRequest{ControlRulesListRequest{}};
+    if (payload.starts_with("RULES LIST "))
+        return ControlRequestError{ControlRequestErrorCode::invalid_arguments,
+                                   "rules list does not accept arguments"};
+    constexpr std::string_view add_prefix = "RULES ADD ";
+    if (payload == "RULES ADD" || payload.starts_with(add_prefix)) {
+        if (payload.size() <= add_prefix.size())
+            return ControlRequestError{ControlRequestErrorCode::invalid_arguments,
+                                       "rules add requires a rule"};
+        return ControlRequest{ControlRulesAddRequest{
+            std::string(payload.substr(add_prefix.size()))}};
+    }
+    constexpr std::string_view remove_prefix = "RULES REMOVE ";
+    if (payload == "RULES REMOVE" || payload.starts_with(remove_prefix)) {
+        if (payload.size() <= remove_prefix.size())
+            return ControlRequestError{ControlRequestErrorCode::invalid_arguments,
+                                       "rules remove requires a rule id"};
+        const auto rule_id = payload.substr(remove_prefix.size());
+        const bool digits = std::all_of(rule_id.begin(), rule_id.end(), [](char character) {
+            return character >= '0' && character <= '9';
+        });
+        if (!digits)
+            return ControlRequestError{ControlRequestErrorCode::invalid_arguments,
+                                       "rules remove requires one decimal rule id"};
+        return ControlRequest{ControlRulesRemoveRequest{std::string(rule_id)}};
+    }
     return ControlRequestError{ControlRequestErrorCode::unknown_command,
                                "unsupported control request"};
 }
 
 std::string serialize_control_request(const ControlRequest& request) {
-    return std::visit([](const auto&) { return std::string{"STATUS"}; }, request);
+    return std::visit(
+        [](const auto& command) -> std::string {
+            using Command = std::decay_t<decltype(command)>;
+            if constexpr (std::is_same_v<Command, ControlStatusRequest>) {
+                return "STATUS";
+            } else if constexpr (std::is_same_v<Command, ControlRulesListRequest>) {
+                return "RULES LIST";
+            } else if constexpr (std::is_same_v<Command, ControlRulesAddRequest>) {
+                return "RULES ADD " + command.rule;
+            } else {
+                return "RULES REMOVE " + command.rule_id;
+            }
+        },
+        request);
 }
 
 ControlResponseParseResult parse_control_response(std::string_view payload) {
     if (payload.empty() || payload.size() > max_control_frame_payload_bytes ||
-        !is_clean_text(payload)) {
-        return std::string{"control response must be bounded single-line text"};
+        payload.find_first_of(std::string_view{"\0\r", 2}) != std::string_view::npos) {
+        return std::string{"control response must be bounded text without NUL or CR"};
     }
     if (payload == "OK") return ControlResponse{true, {}};
-    if (payload.starts_with("OK ") && payload.size() > 3)
-        return ControlResponse{true, std::string(payload.substr(3))};
-    if (payload.starts_with("ERR ") && payload.size() > 4)
-        return ControlResponse{false, std::string(payload.substr(4))};
+    if (payload.starts_with("OK ")) {
+        const auto detail = payload.substr(3);
+        if (detail.empty() || detail.size() > max_control_response_message_bytes)
+            return std::string{"OK detail must be non-empty and bounded"};
+        return ControlResponse{true, std::string(detail)};
+    }
+    if (payload.starts_with("ERR ")) {
+        const auto detail = payload.substr(4);
+        if (detail.empty() || detail.size() > max_control_response_message_bytes ||
+            detail.find('\n') != std::string_view::npos) {
+            return std::string{"ERR detail must be non-empty, single-line and bounded"};
+        }
+        return ControlResponse{false, std::string(detail)};
+    }
     return std::string{"control response must start with OK or ERR followed by text"};
 }
 
@@ -122,7 +172,10 @@ std::string serialize_control_response(const ControlResponse& response) {
         message.resize(max_control_response_message_bytes);
     }
     for (auto& character : message) {
-        if (character == '\0' || character == '\r' || character == '\n') character = ' ';
+        if (character == '\0' || character == '\r' ||
+            (!response.ok && character == '\n')) {
+            character = ' ';
+        }
     }
     std::string payload = response.ok ? "OK" : "ERR";
     if (!message.empty()) {

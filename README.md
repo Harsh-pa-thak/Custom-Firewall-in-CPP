@@ -44,10 +44,15 @@ rules, binds a bounded control socket, prints readiness including the socket
 path and `(no packet queue attached)`, serves `sentinel --socket <path> status`
 (`state=running rules=N default=drop|allow`), rejects malformed/oversized
 requests without exiting, cleans up its socket, and shuts down cleanly on
-SIGINT/SIGTERM (exit 0). Other management commands (`stats`, `alerts`, `rules
-list/add/remove/reload`) are parsed but report not implemented yet. `sentineld`
-does not enforce live traffic yet; `sentinel-stateful` remains the isolated-VM
-NFQUEUE runner. See [docs/cli.md](docs/cli.md) and
+SIGINT/SIGTERM (exit 0). M7.5 adds validated daemon-owned rule management:
+`sentinel [--socket <path>] rules list`, `rules add <rule>` and
+`rules remove <id>`. Rules receive stable monotonic IDs, listings are canonical
+and bounded/truncated, and failed mutations leave the active policy unchanged.
+Remaining commands (`stats`, `alerts`, `rules reload`) still report not
+implemented yet. Rule changes are in-memory only (lost on restart), do not
+filter live traffic while no NFQUEUE is attached, and socket authorization
+remains future M7.10 work. `sentinel-stateful` remains the isolated-VM NFQUEUE
+runner. See [docs/cli.md](docs/cli.md) and
 [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 for the command reference, exit codes, component boundaries and planned
 milestones.

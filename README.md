@@ -51,11 +51,17 @@ and bounded/truncated, and failed mutations leave the active policy unchanged.
 M7.6 adds `rules reload <file>`: the CLI resolves the path to an absolute
 value, the daemon validates the complete regular file atomically, and
 successful reloads allocate fresh IDs while keeping the old policy active on
-failure. Remaining commands (`stats`, `alerts`) still report not implemented
-yet. Rule changes are in-memory only (lost on restart), do not filter live
-traffic while no NFQUEUE is attached, and socket authorization remains future
-M7.10 work. `sentinel-stateful` remains the isolated-VM NFQUEUE runner. See
-[docs/cli.md](docs/cli.md) and
+failure. M7.7 adds optional `sentineld [--socket <path>] [--state <path>]
+<rule-file>` persistence: a missing state file is seeded and atomically written
+from `<rule-file>`; an existing state file is authoritative, and invalid state
+fails startup without fallback. Successful rule mutations persist the complete
+rule/default/next-ID snapshot before committing; write failures leave the
+active policy unchanged. Without `--state`, rule changes remain in-memory and
+reset on restart. Dynamic connection state is not persisted. Remaining
+commands (`stats`, `alerts`) still report not implemented yet. Changes do not
+filter live traffic while no NFQUEUE is attached, and socket authorization
+remains future M7.10 work. `sentinel-stateful` remains the isolated-VM NFQUEUE
+runner. See [docs/cli.md](docs/cli.md) and
 [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 for the command reference, exit codes, component boundaries and planned
 milestones.

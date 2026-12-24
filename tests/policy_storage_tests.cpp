@@ -166,21 +166,25 @@ void snapshot_and_state_format() {
     }
 
     check(throws_invalid_argument([&] {
-              const RuleStore invalid_ids({{3, allow_icmp}, {2, block_udp}});
+              const RuleStore invalid_ids(
+                  RuleStoreSnapshot{{{3, allow_icmp}, {2, block_udp}}, RuleAction::drop, 1});
           }),
           "restored store rejects decreasing ids");
     check(throws_invalid_argument([&] {
-              const RuleStore invalid_zero({{0, allow_icmp}});
+              const RuleStore invalid_zero(
+                  RuleStoreSnapshot{{{0, allow_icmp}}, RuleAction::drop, 1});
           }),
           "restored store rejects zero id");
     check(throws_invalid_argument([&] {
-              const RuleStore invalid_next({{5, allow_icmp}}, RuleAction::drop, 5);
+              const RuleStore invalid_next(
+                  RuleStoreSnapshot{{{5, allow_icmp}}, RuleAction::drop, 5});
           }),
           "restored store rejects next-id not above active ids");
     Rule unsupported;
     unsupported.protocol = 99;
     check(throws_invalid_argument([&] {
-              const RuleStore invalid_rule({{1, unsupported}});
+              const RuleStore invalid_rule(
+                  RuleStoreSnapshot{{{1, unsupported}}, RuleAction::drop, 2});
           }),
           "restored store validates rules");
 }
@@ -343,7 +347,7 @@ void file_loading_saving(const std::filesystem::path& root) {
 
     FilePolicyPersistence persistence(state_path.string());
     check(!persistence.save(first), "file persistence adapter saves successfully");
-    const FilePolicyPersistence bad_persistence(missing_parent.string());
+    FilePolicyPersistence bad_persistence(missing_parent.string());
     const auto adapter_error = bad_persistence.save(first);
     check(adapter_error && adapter_error->code == RuleStoreErrorCode::persistence_failed &&
               adapter_error->message.find(missing_parent.string()) != std::string::npos,

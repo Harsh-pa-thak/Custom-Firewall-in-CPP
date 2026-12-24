@@ -122,6 +122,17 @@ ControlRequestParseResult parse_control_request(std::string_view payload) {
                                        "rules remove requires one decimal rule id"};
         return ControlRequest{ControlRulesRemoveRequest{std::string(rule_id)}};
     }
+    constexpr std::string_view reload_prefix = "RULES RELOAD ";
+    if (payload == "RULES RELOAD" || payload.starts_with(reload_prefix)) {
+        if (payload.size() <= reload_prefix.size())
+            return ControlRequestError{ControlRequestErrorCode::invalid_arguments,
+                                       "rules reload requires a rule file"};
+        const auto rule_path = payload.substr(reload_prefix.size());
+        if (rule_path.size() > max_control_rule_path_bytes)
+            return ControlRequestError{ControlRequestErrorCode::invalid_arguments,
+                                       "rules reload path exceeds 4096 bytes"};
+        return ControlRequest{ControlRulesReloadRequest{std::string(rule_path)}};
+    }
     return ControlRequestError{ControlRequestErrorCode::unknown_command,
                                "unsupported control request"};
 }
@@ -136,8 +147,10 @@ std::string serialize_control_request(const ControlRequest& request) {
                 return "RULES LIST";
             } else if constexpr (std::is_same_v<Command, ControlRulesAddRequest>) {
                 return "RULES ADD " + command.rule;
-            } else {
+            } else if constexpr (std::is_same_v<Command, ControlRulesRemoveRequest>) {
                 return "RULES REMOVE " + command.rule_id;
+            } else {
+                return "RULES RELOAD " + command.rule_path;
             }
         },
         request);

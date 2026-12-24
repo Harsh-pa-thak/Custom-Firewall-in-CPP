@@ -12,6 +12,7 @@ namespace sentinel {
 inline constexpr std::size_t control_header_bytes = 8;
 inline constexpr std::size_t max_control_frame_payload_bytes = 65536;
 inline constexpr std::size_t max_control_request_payload_bytes = 8192;
+inline constexpr std::size_t max_control_rule_path_bytes = 4096;
 inline constexpr std::size_t max_control_response_message_bytes =
     max_control_frame_payload_bytes - 4;
 
@@ -48,8 +49,10 @@ struct ControlStatusRequest {};
 struct ControlRulesListRequest {};
 struct ControlRulesAddRequest { std::string rule; };
 struct ControlRulesRemoveRequest { std::string rule_id; };
+struct ControlRulesReloadRequest { std::string rule_path; };
 using ControlRequest = std::variant<ControlStatusRequest, ControlRulesListRequest,
-                                    ControlRulesAddRequest, ControlRulesRemoveRequest>;
+                                    ControlRulesAddRequest, ControlRulesRemoveRequest,
+                                    ControlRulesReloadRequest>;
 
 enum class ControlRequestErrorCode {
     empty_payload,

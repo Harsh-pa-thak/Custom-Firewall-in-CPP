@@ -10,6 +10,13 @@
 
 namespace sentinel {
 
+struct RuleReloadSummary {
+    std::size_t rule_count{};
+    RuleAction default_action{};
+};
+
+using RuleReloadResult = std::variant<RuleReloadSummary, RuleStoreError>;
+
 class PolicyManager {
 public:
     explicit PolicyManager(std::vector<Rule> rules,
@@ -17,6 +24,7 @@ public:
 
     RuleMutationResult add_rule(std::string_view rule_text);
     RuleMutationResult remove_rule(std::string_view rule_id);
+    RuleReloadResult reload_rules(std::vector<Rule> rules, RuleAction default_action);
 
     std::string format_rules(std::size_t max_bytes) const;
     std::size_t rule_count() const noexcept { return rules_.size(); }

@@ -51,6 +51,24 @@ RuleMutationResult PolicyManager::remove_rule(std::string_view rule_id) {
     return removed;
 }
 
+RuleReloadResult PolicyManager::reload_rules(std::vector<Rule> rules, RuleAction default_action) {
+    auto prepared_result = rules_.prepare_reload(std::move(rules), default_action);
+    if (const auto* error = std::get_if<RuleStoreError>(&prepared_result)) return *error;
+    auto prepared = std::get<PreparedRuleReload>(std::move(prepared_result));
+
+    std::vector<Rule> candidate;
+    candidate.reserve(prepared.entries.size());
+    for (const auto& entry : prepared.entries) candidate.push_back(entry.rule);
+    try {
+        engine_.replace_rules(std::move(candidate), prepared.default_action);
+    } catch (const std::exception& error) {
+        return engine_failure(error);
+    }
+    const RuleReloadSummary summary{prepared.entries.size(), prepared.default_action};
+    rules_.commit_reload(std::move(prepared));
+    return summary;
+}
+
 std::string PolicyManager::format_rules(std::size_t max_bytes) const {
     return format_rule_listing(rules_.entries(), rules_.default_action(), max_bytes);
 }

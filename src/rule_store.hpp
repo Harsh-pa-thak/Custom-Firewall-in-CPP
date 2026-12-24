@@ -33,6 +33,14 @@ struct RuleStoreError {
 
 using RuleMutationResult = std::variant<ManagedRule, RuleStoreError>;
 
+struct PreparedRuleReload {
+    std::vector<ManagedRule> entries;
+    RuleAction default_action{RuleAction::drop};
+    std::uint64_t next_id{1};
+};
+
+using RuleReloadPreparationResult = std::variant<PreparedRuleReload, RuleStoreError>;
+
 class RuleStore {
 public:
     explicit RuleStore(std::vector<Rule> rules,
@@ -45,9 +53,12 @@ public:
     // Non-mutating preparation; commit_* may only follow their matching preparation.
     RuleMutationResult prepare_add(std::string_view rule_text) const;
     RuleMutationResult prepare_remove(std::string_view rule_id) const;
+    RuleReloadPreparationResult prepare_reload(std::vector<Rule> rules,
+                                               RuleAction default_action) const;
 
     void commit_add(ManagedRule prepared) noexcept;
     bool commit_remove(std::uint64_t id) noexcept;
+    void commit_reload(PreparedRuleReload prepared) noexcept;
 
     std::vector<Rule> rules_snapshot() const;
     std::vector<Rule> rules_snapshot_with(const Rule& extra) const;

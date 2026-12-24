@@ -25,6 +25,21 @@ std::string_view default_action_name(RuleAction action) noexcept {
     return action == RuleAction::allow ? "allow" : "drop";
 }
 
+bool validate_store_rule(const Rule& rule, std::string& problem) {
+    try {
+        validate_rule(rule);
+    } catch (const std::invalid_argument& error) {
+        problem = error.what();
+        return false;
+    }
+    if (rule.protocol && *rule.protocol != 1 && *rule.protocol != 6 &&
+        *rule.protocol != 17) {
+        problem = "rule protocol is unsupported";
+        return false;
+    }
+    return true;
+}
+
 } // namespace
 
 RuleStore::RuleStore(std::vector<Rule> rules, RuleAction default_action)
@@ -33,11 +48,8 @@ RuleStore::RuleStore(std::vector<Rule> rules, RuleAction default_action)
         throw std::invalid_argument("rule limit exceeds 4096");
     entries_.reserve(max_rule_count);
     for (auto& rule : rules) {
-        validate_rule(rule);
-        if (rule.protocol && *rule.protocol != 1 && *rule.protocol != 6 &&
-            *rule.protocol != 17) {
-            throw std::invalid_argument("rule protocol is unsupported");
-        }
+        std::string problem;
+        if (!validate_store_rule(rule, problem)) throw std::invalid_argument(problem);
         entries_.push_back(ManagedRule{next_id_, std::move(rule)});
         ++next_id_;
     }
@@ -96,6 +108,33 @@ RuleMutationResult RuleStore::prepare_remove(std::string_view rule_id) const {
     return ManagedRule{id, found->rule};
 }
 
+RuleReloadPreparationResult RuleStore::prepare_reload(std::vector<Rule> rules,
+                                                      RuleAction default_action) const {
+    if (rules.size() > max_rule_count)
+        return store_error(RuleStoreErrorCode::rule_limit, "rule limit reached: 4096 rules");
+    for (const auto& rule : rules) {
+        std::string problem;
+        if (!validate_store_rule(rule, problem))
+            return store_error(RuleStoreErrorCode::invalid_rule,
+                               "invalid rule: " + problem);
+    }
+    const auto remaining = next_id_ == 0
+        ? std::uint64_t{0}
+        : std::numeric_limits<std::uint64_t>::max() - next_id_ + 1;
+    if (static_cast<std::uint64_t>(rules.size()) > remaining)
+        return store_error(RuleStoreErrorCode::id_exhausted, "rule id space exhausted");
+
+    std::vector<ManagedRule> replacement;
+    replacement.reserve(max_rule_count);
+    auto next_id = next_id_;
+    for (auto& rule : rules) {
+        replacement.push_back(ManagedRule{next_id, std::move(rule)});
+        if (next_id == std::numeric_limits<std::uint64_t>::max()) next_id = 0;
+        else ++next_id;
+    }
+    return PreparedRuleReload{std::move(replacement), default_action, next_id};
+}
+
 void RuleStore::commit_add(ManagedRule prepared) noexcept {
     assert(prepared.id == next_id_);
     assert(entries_.size() < max_rule_count);
@@ -110,6 +149,14 @@ bool RuleStore::commit_remove(std::uint64_t id) noexcept {
     if (found == entries_.end()) return false;
     entries_.erase(found);
     return true;
+}
+
+void RuleStore::commit_reload(PreparedRuleReload prepared) noexcept {
+    assert(prepared.entries.size() <= max_rule_count);
+    assert(prepared.entries.capacity() >= max_rule_count);
+    entries_ = std::move(prepared.entries);
+    default_action_ = prepared.default_action;
+    next_id_ = prepared.next_id;
 }
 
 std::vector<Rule> RuleStore::rules_snapshot() const {

@@ -50,9 +50,10 @@ struct ControlRulesListRequest {};
 struct ControlRulesAddRequest { std::string rule; };
 struct ControlRulesRemoveRequest { std::string rule_id; };
 struct ControlRulesReloadRequest { std::string rule_path; };
+struct ControlAlertsRequest {};
 using ControlRequest = std::variant<ControlStatusRequest, ControlRulesListRequest,
                                     ControlRulesAddRequest, ControlRulesRemoveRequest,
-                                    ControlRulesReloadRequest>;
+                                    ControlRulesReloadRequest, ControlAlertsRequest>;
 
 enum class ControlRequestErrorCode {
     empty_payload,

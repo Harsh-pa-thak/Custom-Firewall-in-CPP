@@ -394,7 +394,10 @@ int dispatch(const sentinel::ParsedCommand& parsed) {
             } else if constexpr (std::is_same_v<Command, sentinel::StatsCommand>) {
                 return unavailable_management("stats");
             } else if constexpr (std::is_same_v<Command, sentinel::AlertsCommand>) {
-                return unavailable_management("alerts");
+                return execute_management(
+                    parsed.socket_path,
+                    sentinel::serialize_control_request(
+                        sentinel::ControlRequest{sentinel::ControlAlertsRequest{}}));
             } else if constexpr (std::is_same_v<Command, sentinel::RulesListCommand>) {
                 return execute_management(
                     parsed.socket_path,

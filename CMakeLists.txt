@@ -6,7 +6,7 @@ add_library(sentinel_state STATIC src/connection_table.cpp src/flow_key.cpp src/
     src/stateful_firewall.cpp src/security_event.cpp src/traffic_counter.cpp
     src/port_scan_detector.cpp src/suspicious_syn_detector.cpp
     src/connection_rate_detector.cpp src/detection_pipeline.cpp
-    src/temporary_block_table.cpp
+    src/security_log.cpp src/temporary_block_table.cpp
     src/frame_parser.cpp src/ethernet.cpp src/ipv4.cpp
     src/tcp.cpp src/udp.cpp src/icmp.cpp src/rule.cpp)
 target_compile_features(sentinel_state PUBLIC cxx_std_20)
@@ -71,6 +71,10 @@ if(BUILD_TESTING)
             ${CMAKE_CURRENT_SOURCE_DIR}/tests/persistence_tests.py
             $<TARGET_FILE:sentineld> $<TARGET_FILE:sentinel>)
         set_tests_properties(persistence_cli PROPERTIES LABELS "daemon;cli;control;rules")
+        add_test(NAME security_logging_cli COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests/security_logging_tests.py
+            $<TARGET_FILE:sentineld> $<TARGET_FILE:sentinel>)
+        set_tests_properties(security_logging_cli PROPERTIES LABELS "daemon;cli;control;logging")
     endif()
     add_executable(daemon_lifecycle_tests tests/daemon_lifecycle_tests.cpp src/daemon_lifecycle.cpp)
     target_compile_features(daemon_lifecycle_tests PRIVATE cxx_std_20)
@@ -119,6 +123,11 @@ if(BUILD_TESTING)
     target_link_libraries(security_event_tests PRIVATE sentinel_state)
     add_test(NAME security_event COMMAND security_event_tests)
     set_tests_properties(security_event PROPERTIES LABELS "ids;state")
+    add_executable(security_log_tests tests/security_log_tests.cpp)
+    target_compile_features(security_log_tests PRIVATE cxx_std_20)
+    target_link_libraries(security_log_tests PRIVATE sentinel_state)
+    add_test(NAME security_log COMMAND security_log_tests)
+    set_tests_properties(security_log PROPERTIES LABELS "daemon;logging")
     add_executable(traffic_counter_tests tests/traffic_counter_tests.cpp)
     target_link_libraries(traffic_counter_tests PRIVATE sentinel_state)
     add_test(NAME traffic_counter COMMAND traffic_counter_tests)

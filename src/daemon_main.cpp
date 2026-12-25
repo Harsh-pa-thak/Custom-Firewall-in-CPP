@@ -4,9 +4,11 @@
 #include "policy_manager.hpp"
 #include "policy_storage.hpp"
 #include "rule_parser.hpp"
+#include "security_log.hpp"
 
 #include <array>
 #include <cerrno>
+#include <chrono>
 #include <csignal>
 #include <cstdint>
 #include <iostream>
@@ -96,6 +98,12 @@ const char* state_name(sentinel::DaemonState state) {
     case sentinel::DaemonState::stopped: return "stopped";
     }
     return "unknown";
+}
+
+std::uint64_t wall_time_ms() noexcept {
+    const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now().time_since_epoch()).count();
+    return elapsed > 0 ? static_cast<std::uint64_t>(elapsed) : 0;
 }
 
 const char* action_name(sentinel::RuleAction action) noexcept {
@@ -208,6 +216,7 @@ int main(int argc, char* argv[]) try {
             std::move(config.rules), config.default_action);
     }
 
+    sentinel::SecurityLog security_log;
     SignalStopSource signals;
     sentinel::DaemonLifecycle lifecycle;
     if (!lifecycle.start()) {
@@ -229,20 +238,34 @@ int main(int argc, char* argv[]) try {
                                       sentinel::max_control_response_message_bytes)};
                 } else if constexpr (std::is_same_v<Command, sentinel::ControlRulesAddRequest>) {
                     auto result = policy->add_rule(command.rule);
-                    if (const auto* error = std::get_if<sentinel::RuleStoreError>(&result))
+                    if (const auto* error = std::get_if<sentinel::RuleStoreError>(&result)) {
+                        security_log.record_rule_change_failed(
+                            wall_time_ms(), sentinel::SecurityLogOperation::add,
+                            sentinel::security_log_failure(error->code));
                         return {false, error->message};
-                    return {true, "added rule id=" +
-                                      std::to_string(std::get<sentinel::ManagedRule>(result).id)};
+                    }
+                    const auto rule_id = std::get<sentinel::ManagedRule>(result).id;
+                    security_log.record_rule_added(wall_time_ms(), rule_id);
+                    return {true, "added rule id=" + std::to_string(rule_id)};
                 } else if constexpr (std::is_same_v<Command, sentinel::ControlRulesRemoveRequest>) {
                     auto result = policy->remove_rule(command.rule_id);
-                    if (const auto* error = std::get_if<sentinel::RuleStoreError>(&result))
+                    if (const auto* error = std::get_if<sentinel::RuleStoreError>(&result)) {
+                        security_log.record_rule_change_failed(
+                            wall_time_ms(), sentinel::SecurityLogOperation::remove,
+                            sentinel::security_log_failure(error->code));
                         return {false, error->message};
-                    return {true, "removed rule id=" +
-                                      std::to_string(std::get<sentinel::ManagedRule>(result).id)};
-                } else {
+                    }
+                    const auto rule_id = std::get<sentinel::ManagedRule>(result).id;
+                    security_log.record_rule_removed(wall_time_ms(), rule_id);
+                    return {true, "removed rule id=" + std::to_string(rule_id)};
+                } else if constexpr (std::is_same_v<Command,
+                                                     sentinel::ControlRulesReloadRequest>) {
                     auto loaded = sentinel::load_rule_configuration(command.rule_path);
                     if (const auto* error =
                             std::get_if<sentinel::RuleConfigurationError>(&loaded)) {
+                        security_log.record_rule_change_failed(
+                            wall_time_ms(), sentinel::SecurityLogOperation::reload,
+                            sentinel::SecurityLogFailure::invalid_rule_file);
                         std::string detail = command.rule_path;
                         if (error->line != 0) {
                             detail += ':';
@@ -258,16 +281,28 @@ int main(int argc, char* argv[]) try {
                                                        config.default_action);
                     if (const auto* error =
                             std::get_if<sentinel::RuleStoreError>(&result)) {
+                        security_log.record_rule_change_failed(
+                            wall_time_ms(), sentinel::SecurityLogOperation::reload,
+                            sentinel::security_log_failure(error->code));
                         return {false, error->message};
                     }
                     const auto& summary = std::get<sentinel::RuleReloadSummary>(result);
+                    security_log.record_rules_reloaded(wall_time_ms(), summary.rule_count,
+                                                       summary.default_action);
                     return {true, "reloaded rules=" +
                                       std::to_string(summary.rule_count) +
                                       " default=" + action_name(summary.default_action)};
+                } else if constexpr (std::is_same_v<Command,
+                                                     sentinel::ControlAlertsRequest>) {
+                    return {true, sentinel::format_security_log_listing(
+                                      security_log,
+                                      sentinel::max_control_response_message_bytes)};
                 }
             },
             request);
     };
+    security_log.record_started(wall_time_ms(), policy->rule_count(),
+                                policy->default_action(), options->state_path.has_value());
     std::cout << "Ready: rules=" << policy->rule_count() << " default="
               << action_name(policy->default_action())
               << " control-socket=" << control.path()

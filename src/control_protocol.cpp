@@ -133,6 +133,10 @@ ControlRequestParseResult parse_control_request(std::string_view payload) {
                                        "rules reload path exceeds 4096 bytes"};
         return ControlRequest{ControlRulesReloadRequest{std::string(rule_path)}};
     }
+    if (payload == "ALERTS") return ControlRequest{ControlAlertsRequest{}};
+    if (payload.starts_with("ALERTS "))
+        return ControlRequestError{ControlRequestErrorCode::invalid_arguments,
+                                   "alerts does not accept arguments"};
     return ControlRequestError{ControlRequestErrorCode::unknown_command,
                                "unsupported control request"};
 }
@@ -149,8 +153,10 @@ std::string serialize_control_request(const ControlRequest& request) {
                 return "RULES ADD " + command.rule;
             } else if constexpr (std::is_same_v<Command, ControlRulesRemoveRequest>) {
                 return "RULES REMOVE " + command.rule_id;
-            } else {
+            } else if constexpr (std::is_same_v<Command, ControlRulesReloadRequest>) {
                 return "RULES RELOAD " + command.rule_path;
+            } else {
+                return "ALERTS";
             }
         },
         request);

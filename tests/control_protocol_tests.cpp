@@ -168,6 +168,15 @@ void request_tests() {
     check(reload && reload->rule_path.size() == max_control_rule_path_bytes,
           "RULES RELOAD accepts exactly 4096 path bytes");
 
+    parsed = parse_control_request("ALERTS");
+    request = std::get_if<ControlRequest>(&parsed);
+    check(request && std::holds_alternative<ControlAlertsRequest>(*request),
+          "ALERTS request parses");
+    if (request) {
+        check(serialize_control_request(*request) == "ALERTS",
+              "ALERTS request serializes");
+    }
+
     const auto expect_code = [](std::string_view payload, ControlRequestErrorCode code,
                                 std::string_view label) {
         auto result = parse_control_request(payload);
@@ -192,6 +201,10 @@ void request_tests() {
                 "status arguments rejected");
     expect_code("RULES LIST extra", ControlRequestErrorCode::invalid_arguments,
                 "rules list arguments rejected");
+    expect_code("ALERTS extra", ControlRequestErrorCode::invalid_arguments,
+                "alerts arguments rejected");
+    expect_code("ALERTS ", ControlRequestErrorCode::invalid_arguments,
+                "alerts trailing space rejected");
     expect_code("RULES ADD", ControlRequestErrorCode::invalid_arguments,
                 "rules add without rule rejected");
     expect_code("RULES ADD ", ControlRequestErrorCode::invalid_arguments,

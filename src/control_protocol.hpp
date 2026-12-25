@@ -46,14 +46,16 @@ ControlHeaderResult decode_control_header(
 ControlFrameDecodeResult decode_control_frame(std::span<const std::uint8_t> frame);
 
 struct ControlStatusRequest {};
+struct ControlStatsRequest {};
 struct ControlRulesListRequest {};
 struct ControlRulesAddRequest { std::string rule; };
 struct ControlRulesRemoveRequest { std::string rule_id; };
 struct ControlRulesReloadRequest { std::string rule_path; };
 struct ControlAlertsRequest {};
-using ControlRequest = std::variant<ControlStatusRequest, ControlRulesListRequest,
-                                    ControlRulesAddRequest, ControlRulesRemoveRequest,
-                                    ControlRulesReloadRequest, ControlAlertsRequest>;
+using ControlRequest = std::variant<ControlStatusRequest, ControlStatsRequest,
+                                    ControlRulesListRequest, ControlRulesAddRequest,
+                                    ControlRulesRemoveRequest, ControlRulesReloadRequest,
+                                    ControlAlertsRequest>;
 
 enum class ControlRequestErrorCode {
     empty_payload,

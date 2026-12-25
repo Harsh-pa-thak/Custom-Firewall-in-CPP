@@ -96,6 +96,10 @@ ControlRequestParseResult parse_control_request(std::string_view payload) {
     if (payload.starts_with("STATUS "))
         return ControlRequestError{ControlRequestErrorCode::invalid_arguments,
                                    "status does not accept arguments"};
+    if (payload == "STATS") return ControlRequest{ControlStatsRequest{}};
+    if (payload.starts_with("STATS "))
+        return ControlRequestError{ControlRequestErrorCode::invalid_arguments,
+                                   "stats does not accept arguments"};
     if (payload == "RULES LIST") return ControlRequest{ControlRulesListRequest{}};
     if (payload.starts_with("RULES LIST "))
         return ControlRequestError{ControlRequestErrorCode::invalid_arguments,
@@ -147,6 +151,8 @@ std::string serialize_control_request(const ControlRequest& request) {
             using Command = std::decay_t<decltype(command)>;
             if constexpr (std::is_same_v<Command, ControlStatusRequest>) {
                 return "STATUS";
+            } else if constexpr (std::is_same_v<Command, ControlStatsRequest>) {
+                return "STATS";
             } else if constexpr (std::is_same_v<Command, ControlRulesListRequest>) {
                 return "RULES LIST";
             } else if constexpr (std::is_same_v<Command, ControlRulesAddRequest>) {

@@ -77,7 +77,11 @@ int replay_state(const char* rules_path, const char* trace_path, std::size_t max
     }
     if (input.bad()) throw std::runtime_error("trace read failed");
     if (!line.empty()) process();
-    std::cout << "Packets replayed: " << number << "; active entries: " << engine.size() << '\n';
+    const auto& statistics = engine.traffic_statistics();
+    std::cout << "Packets replayed: " << number << "; active entries: " << engine.size() << '\n'
+              << "Traffic statistics: packets=" << statistics.packets
+              << " allowed=" << statistics.allowed << " dropped=" << statistics.dropped
+              << " new-flows=" << statistics.new_flows << '\n';
     return errors ? 1 : 0;
 }
 } // namespace sentinel

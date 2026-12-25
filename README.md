@@ -57,10 +57,19 @@ from `<rule-file>`; an existing state file is authoritative, and invalid state
 fails startup without fallback. Successful rule mutations persist the complete
 rule/default/next-ID snapshot before committing; write failures leave the
 active policy unchanged. Without `--state`, rule changes remain in-memory and
-reset on restart. Dynamic connection state is not persisted. Remaining
-commands (`stats`, `alerts`) still report not implemented yet. Changes do not
-filter live traffic while no NFQUEUE is attached, and socket authorization
-remains future M7.10 work. `sentinel-stateful` remains the isolated-VM NFQUEUE
+reset on restart. Dynamic connection state is not persisted. M7.8 adds a
+bounded in-memory structured security log: `sentineld` records startup and
+rule-management successes/failures (and advisory alerts when a packet path is
+attached), and `sentinel [--socket <path>] alerts` returns `records=N
+dropped=M` with bounded JSON lines. The log is single-threaded, non-persistent
+and has no file sink. M7.9 adds saturating, fixed-size traffic statistics
+(packet/allowed/dropped/new-flow totals, active entries and per-reason
+counters) inside `StatefulFirewall`; `sentinel [--socket <path>] stats`
+queries the daemon over the `STATS` control request, and `replay-state` prints
+a summary for known traces. Statistics reset on restart and are not persisted;
+because `sentineld` still has no NFQUEUE packet path attached, daemon counters
+remain zero until that integration, and changes do not filter live traffic.
+Socket authorization remains future M7.10 work. `sentinel-stateful` remains the isolated-VM NFQUEUE
 runner. See [docs/cli.md](docs/cli.md) and
 [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 for the command reference, exit codes, component boundaries and planned

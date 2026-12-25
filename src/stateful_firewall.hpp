@@ -4,6 +4,7 @@
 #include "frame_parser.hpp"
 #include "rule.hpp"
 #include "state_decision.hpp"
+#include "traffic_statistics.hpp"
 
 #include <cstddef>
 #include <cstdint>
@@ -39,6 +40,9 @@ public:
     void replace_rules(std::vector<Rule> rules, RuleAction default_action);
     std::size_t size() const noexcept { return table_.size(); }
     std::optional<ConnectionState> state(const FlowKey& key) const { return table_.state(key); }
+    const TrafficStatisticsSnapshot& traffic_statistics() const noexcept {
+        return statistics_.snapshot();
+    }
 
     // Listener failures are counted and never alter verdicts; re-entrant evaluation is unsupported.
     void set_security_listener(SecurityEventListener* listener) noexcept { listener_ = listener; }
@@ -60,6 +64,7 @@ private:
     SecurityEventListener* listener_{};
     TemporaryBlockTable* blocks_{};
     std::size_t listener_failures_{};
+    TrafficStatistics statistics_;
     std::uint64_t timeout(const ConnectionState& state) const;
 };
 

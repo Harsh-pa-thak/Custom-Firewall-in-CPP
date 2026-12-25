@@ -62,12 +62,14 @@ StateDecision StatefulFirewall::evaluate_ipv4(std::span<const std::uint8_t> byte
         decision = deny(StateReason::resource_failure);
     }
     publish_security_event(nullptr, decision, now_ms);
+    statistics_.record(decision);
     return decision;
 }
 
 StateDecision StatefulFirewall::evaluate(const ParsedIpv4Packet& packet, std::uint64_t now_ms) {
     const auto decision = evaluate_parsed(packet, now_ms);
     publish_security_event(&packet, decision, now_ms);
+    statistics_.record(decision);
     return decision;
 }
 

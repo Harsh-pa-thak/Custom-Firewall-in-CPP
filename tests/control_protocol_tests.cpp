@@ -108,6 +108,15 @@ void request_tests() {
               "STATUS request serializes");
     }
 
+    parsed = parse_control_request("STATS");
+    request = std::get_if<ControlRequest>(&parsed);
+    check(request && std::holds_alternative<ControlStatsRequest>(*request),
+          "STATS request parses");
+    if (request) {
+        check(serialize_control_request(*request) == "STATS",
+              "STATS request serializes");
+    }
+
     parsed = parse_control_request("RULES LIST");
     request = std::get_if<ControlRequest>(&parsed);
     check(request && std::holds_alternative<ControlRulesListRequest>(*request),
@@ -199,6 +208,10 @@ void request_tests() {
                 "multi-line RULES ADD rejected");
     expect_code("STATUS now", ControlRequestErrorCode::invalid_arguments,
                 "status arguments rejected");
+    expect_code("STATS extra", ControlRequestErrorCode::invalid_arguments,
+                "stats arguments rejected");
+    expect_code("STATS ", ControlRequestErrorCode::invalid_arguments,
+                "stats trailing space rejected");
     expect_code("RULES LIST extra", ControlRequestErrorCode::invalid_arguments,
                 "rules list arguments rejected");
     expect_code("ALERTS extra", ControlRequestErrorCode::invalid_arguments,

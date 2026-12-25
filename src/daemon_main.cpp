@@ -5,6 +5,7 @@
 #include "policy_storage.hpp"
 #include "rule_parser.hpp"
 #include "security_log.hpp"
+#include "traffic_statistics.hpp"
 
 #include <array>
 #include <cerrno>
@@ -233,6 +234,11 @@ int main(int argc, char* argv[]) try {
                     return {true, "state=" + std::string(state_name(lifecycle.state())) +
                                       " rules=" + std::to_string(policy->rule_count()) +
                                       " default=" + action_name(policy->default_action())};
+                } else if constexpr (std::is_same_v<Command, sentinel::ControlStatsRequest>) {
+                    return {true, sentinel::format_traffic_statistics(
+                                      policy->engine().traffic_statistics(),
+                                      policy->engine().size(),
+                                      sentinel::max_control_response_message_bytes)};
                 } else if constexpr (std::is_same_v<Command, sentinel::ControlRulesListRequest>) {
                     return {true, policy->format_rules(
                                       sentinel::max_control_response_message_bytes)};

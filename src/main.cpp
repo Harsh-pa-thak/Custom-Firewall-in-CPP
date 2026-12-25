@@ -360,11 +360,6 @@ int execute_management(const std::optional<std::string>& socket_override,
     return 0;
 }
 
-int unavailable_management(std::string_view command) {
-    std::cerr << "Error: management command '" << command << "' is not implemented yet\n";
-    return 1;
-}
-
 int dispatch(const sentinel::ParsedCommand& parsed) {
     return std::visit(
         [&](const auto& command) -> int {
@@ -392,7 +387,10 @@ int dispatch(const sentinel::ParsedCommand& parsed) {
                     sentinel::serialize_control_request(
                         sentinel::ControlRequest{sentinel::ControlStatusRequest{}}));
             } else if constexpr (std::is_same_v<Command, sentinel::StatsCommand>) {
-                return unavailable_management("stats");
+                return execute_management(
+                    parsed.socket_path,
+                    sentinel::serialize_control_request(
+                        sentinel::ControlRequest{sentinel::ControlStatsRequest{}}));
             } else if constexpr (std::is_same_v<Command, sentinel::AlertsCommand>) {
                 return execute_management(
                     parsed.socket_path,

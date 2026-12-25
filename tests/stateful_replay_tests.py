@@ -58,17 +58,23 @@ def main():
         output = run([f"{i} {frame}" for i, frame in enumerate(frames)])
         assert output.count(": ALLOW") == 8 and "tcp=time-wait" in output, output
         assert "direction=reverse" in output and "rule-line=2" in output, output
+        assert "Traffic statistics: packets=8 allowed=8 dropped=0 new-flows=1" in output, output
         output = run([f"0 {packet(protocol=17)}", f"1 {packet(True, protocol=17)}",
                       f"120001 {packet(True, protocol=17)}"])
         assert output.count(": ALLOW") == 2 and "default DROP" in output, output
+        assert "Traffic statistics: packets=3 allowed=2 dropped=1 new-flows=1" in output, output
         output = run([f"0 {packet(protocol=17)}", f"1 {packet(protocol=17, port=50001)}"], limit=1)
         assert "connection table full" in output and "active entries: 1" in output, output
+        assert "Traffic statistics: packets=2 allowed=1 dropped=1 new-flows=1" in output, output
         output = run([f"0 {packet()}", f"1 {packet(flags=0x10, seq=101, ack=901)}"])
         assert "invalid or unsupported TCP" in output, output
+        assert "Traffic statistics: packets=2 allowed=1 dropped=1 new-flows=1" in output, output
         output = run([f"5 {packet(protocol=17)}", f"4 {packet(protocol=17)}"], expected=1)
         assert "clock moved backwards" in output, output
+        assert "Traffic statistics: packets=2 allowed=1 dropped=1 new-flows=1" in output, output
         output = run(["0 4500"], expected=1)
         assert "malformed" in output, output
+        assert "Traffic statistics: packets=1 allowed=0 dropped=1 new-flows=0" in output, output
         run(["bad " + packet()], expected=1)
         run(["0 xyz"], expected=1)
         run(["0 " + "00" * 65550], expected=1)
@@ -78,6 +84,7 @@ def main():
         rules.write_text("default block\nallow tcp from 10.0.0.1 to any\nblock tcp from 10.0.0.2 to any\n")
         output = run([f"0 {frames[0]}", f"1 {frames[1]}"])
         assert "matching DROP overrides ALLOW and state" in output and "rule-line=3" in output, output
+        assert "Traffic statistics: packets=2 allowed=1 dropped=1 new-flows=1" in output, output
         rules.write_text("default block\nallow icmp from any to any destination-port 22\n")
         run([f"0 {frames[0]}"], expected=1)
         missing = subprocess.run([executable, "replay-state", str(root / "missing"), str(trace)],

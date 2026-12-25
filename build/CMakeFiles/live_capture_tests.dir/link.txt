@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/live_capture_tests.dir/link.d CMakeFiles/live_capture_tests.dir/tests/live_capture_tests.cpp.o CMakeFiles/live_capture_tests.dir/src/live_capture_loop.cpp.o -o live_capture_tests

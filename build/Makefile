@@ -127,6 +127,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named sentinel_state
+
+# Build rule for target.
+sentinel_state: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel_state
+.PHONY : sentinel_state
+
+# fast build rule for target.
+sentinel_state/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/build
+.PHONY : sentinel_state/fast
+
+#=============================================================================
 # Target rules for targets named sentinel
 
 # Build rule for target.
@@ -138,6 +151,19 @@ sentinel: cmake_check_build_system
 sentinel/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/build
 .PHONY : sentinel/fast
+
+#=============================================================================
+# Target rules for targets named sentineld
+
+# Build rule for target.
+sentineld: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentineld
+.PHONY : sentineld
+
+# fast build rule for target.
+sentineld/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/build
+.PHONY : sentineld/fast
 
 #=============================================================================
 # Target rules for targets named Experimental
@@ -504,6 +530,331 @@ ContinuousSubmit/fast:
 .PHONY : ContinuousSubmit/fast
 
 #=============================================================================
+# Target rules for targets named daemon_lifecycle_tests
+
+# Build rule for target.
+daemon_lifecycle_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 daemon_lifecycle_tests
+.PHONY : daemon_lifecycle_tests
+
+# fast build rule for target.
+daemon_lifecycle_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/daemon_lifecycle_tests.dir/build.make CMakeFiles/daemon_lifecycle_tests.dir/build
+.PHONY : daemon_lifecycle_tests/fast
+
+#=============================================================================
+# Target rules for targets named cli_command_tests
+
+# Build rule for target.
+cli_command_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 cli_command_tests
+.PHONY : cli_command_tests
+
+# fast build rule for target.
+cli_command_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cli_command_tests.dir/build.make CMakeFiles/cli_command_tests.dir/build
+.PHONY : cli_command_tests/fast
+
+#=============================================================================
+# Target rules for targets named control_protocol_tests
+
+# Build rule for target.
+control_protocol_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 control_protocol_tests
+.PHONY : control_protocol_tests
+
+# fast build rule for target.
+control_protocol_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/build
+.PHONY : control_protocol_tests/fast
+
+#=============================================================================
+# Target rules for targets named control_socket_tests
+
+# Build rule for target.
+control_socket_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 control_socket_tests
+.PHONY : control_socket_tests
+
+# fast build rule for target.
+control_socket_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/build
+.PHONY : control_socket_tests/fast
+
+#=============================================================================
+# Target rules for targets named policy_manager_tests
+
+# Build rule for target.
+policy_manager_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 policy_manager_tests
+.PHONY : policy_manager_tests
+
+# fast build rule for target.
+policy_manager_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/build
+.PHONY : policy_manager_tests/fast
+
+#=============================================================================
+# Target rules for targets named policy_storage_tests
+
+# Build rule for target.
+policy_storage_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 policy_storage_tests
+.PHONY : policy_storage_tests
+
+# fast build rule for target.
+policy_storage_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/build
+.PHONY : policy_storage_tests/fast
+
+#=============================================================================
+# Target rules for targets named stateful_firewall_tests
+
+# Build rule for target.
+stateful_firewall_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 stateful_firewall_tests
+.PHONY : stateful_firewall_tests
+
+# fast build rule for target.
+stateful_firewall_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/stateful_firewall_tests.dir/build.make CMakeFiles/stateful_firewall_tests.dir/build
+.PHONY : stateful_firewall_tests/fast
+
+#=============================================================================
+# Target rules for targets named security_event_tests
+
+# Build rule for target.
+security_event_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 security_event_tests
+.PHONY : security_event_tests
+
+# fast build rule for target.
+security_event_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_event_tests.dir/build.make CMakeFiles/security_event_tests.dir/build
+.PHONY : security_event_tests/fast
+
+#=============================================================================
+# Target rules for targets named security_log_tests
+
+# Build rule for target.
+security_log_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 security_log_tests
+.PHONY : security_log_tests
+
+# fast build rule for target.
+security_log_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_log_tests.dir/build.make CMakeFiles/security_log_tests.dir/build
+.PHONY : security_log_tests/fast
+
+#=============================================================================
+# Target rules for targets named traffic_statistics_tests
+
+# Build rule for target.
+traffic_statistics_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 traffic_statistics_tests
+.PHONY : traffic_statistics_tests
+
+# fast build rule for target.
+traffic_statistics_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_statistics_tests.dir/build.make CMakeFiles/traffic_statistics_tests.dir/build
+.PHONY : traffic_statistics_tests/fast
+
+#=============================================================================
+# Target rules for targets named traffic_counter_tests
+
+# Build rule for target.
+traffic_counter_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 traffic_counter_tests
+.PHONY : traffic_counter_tests
+
+# fast build rule for target.
+traffic_counter_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_counter_tests.dir/build.make CMakeFiles/traffic_counter_tests.dir/build
+.PHONY : traffic_counter_tests/fast
+
+#=============================================================================
+# Target rules for targets named port_scan_detector_tests
+
+# Build rule for target.
+port_scan_detector_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 port_scan_detector_tests
+.PHONY : port_scan_detector_tests
+
+# fast build rule for target.
+port_scan_detector_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/port_scan_detector_tests.dir/build.make CMakeFiles/port_scan_detector_tests.dir/build
+.PHONY : port_scan_detector_tests/fast
+
+#=============================================================================
+# Target rules for targets named suspicious_syn_detector_tests
+
+# Build rule for target.
+suspicious_syn_detector_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 suspicious_syn_detector_tests
+.PHONY : suspicious_syn_detector_tests
+
+# fast build rule for target.
+suspicious_syn_detector_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/suspicious_syn_detector_tests.dir/build.make CMakeFiles/suspicious_syn_detector_tests.dir/build
+.PHONY : suspicious_syn_detector_tests/fast
+
+#=============================================================================
+# Target rules for targets named connection_rate_detector_tests
+
+# Build rule for target.
+connection_rate_detector_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 connection_rate_detector_tests
+.PHONY : connection_rate_detector_tests
+
+# fast build rule for target.
+connection_rate_detector_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_rate_detector_tests.dir/build.make CMakeFiles/connection_rate_detector_tests.dir/build
+.PHONY : connection_rate_detector_tests/fast
+
+#=============================================================================
+# Target rules for targets named detection_pipeline_tests
+
+# Build rule for target.
+detection_pipeline_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 detection_pipeline_tests
+.PHONY : detection_pipeline_tests
+
+# fast build rule for target.
+detection_pipeline_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_pipeline_tests.dir/build.make CMakeFiles/detection_pipeline_tests.dir/build
+.PHONY : detection_pipeline_tests/fast
+
+#=============================================================================
+# Target rules for targets named temporary_block_table_tests
+
+# Build rule for target.
+temporary_block_table_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 temporary_block_table_tests
+.PHONY : temporary_block_table_tests
+
+# fast build rule for target.
+temporary_block_table_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/temporary_block_table_tests.dir/build.make CMakeFiles/temporary_block_table_tests.dir/build
+.PHONY : temporary_block_table_tests/fast
+
+#=============================================================================
+# Target rules for targets named detection_evaluation_tests
+
+# Build rule for target.
+detection_evaluation_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 detection_evaluation_tests
+.PHONY : detection_evaluation_tests
+
+# fast build rule for target.
+detection_evaluation_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_evaluation_tests.dir/build.make CMakeFiles/detection_evaluation_tests.dir/build
+.PHONY : detection_evaluation_tests/fast
+
+#=============================================================================
+# Target rules for targets named tcp_handshake_tests
+
+# Build rule for target.
+tcp_handshake_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tcp_handshake_tests
+.PHONY : tcp_handshake_tests
+
+# fast build rule for target.
+tcp_handshake_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_handshake_tests.dir/build.make CMakeFiles/tcp_handshake_tests.dir/build
+.PHONY : tcp_handshake_tests/fast
+
+#=============================================================================
+# Target rules for targets named connection_table_tests
+
+# Build rule for target.
+connection_table_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 connection_table_tests
+.PHONY : connection_table_tests
+
+# fast build rule for target.
+connection_table_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/build
+.PHONY : connection_table_tests/fast
+
+#=============================================================================
+# Target rules for targets named flow_key_tests
+
+# Build rule for target.
+flow_key_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 flow_key_tests
+.PHONY : flow_key_tests
+
+# fast build rule for target.
+flow_key_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_tests.dir/build.make CMakeFiles/flow_key_tests.dir/build
+.PHONY : flow_key_tests/fast
+
+#=============================================================================
+# Target rules for targets named flow_key_extraction_tests
+
+# Build rule for target.
+flow_key_extraction_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 flow_key_extraction_tests
+.PHONY : flow_key_extraction_tests
+
+# fast build rule for target.
+flow_key_extraction_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/build
+.PHONY : flow_key_extraction_tests/fast
+
+#=============================================================================
+# Target rules for targets named rule_configuration_tests
+
+# Build rule for target.
+rule_configuration_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 rule_configuration_tests
+.PHONY : rule_configuration_tests
+
+# fast build rule for target.
+rule_configuration_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/build
+.PHONY : rule_configuration_tests/fast
+
+#=============================================================================
+# Target rules for targets named rule_parser_tests
+
+# Build rule for target.
+rule_parser_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 rule_parser_tests
+.PHONY : rule_parser_tests
+
+# fast build rule for target.
+rule_parser_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/build
+.PHONY : rule_parser_tests/fast
+
+#=============================================================================
+# Target rules for targets named rule_tests
+
+# Build rule for target.
+rule_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 rule_tests
+.PHONY : rule_tests
+
+# fast build rule for target.
+rule_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_tests.dir/build.make CMakeFiles/rule_tests.dir/build
+.PHONY : rule_tests/fast
+
+#=============================================================================
+# Target rules for targets named rule_matching_tests
+
+# Build rule for target.
+rule_matching_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 rule_matching_tests
+.PHONY : rule_matching_tests
+
+# fast build rule for target.
+rule_matching_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/build
+.PHONY : rule_matching_tests/fast
+
+#=============================================================================
 # Target rules for targets named ipv4_tests
 
 # Build rule for target.
@@ -542,12 +893,362 @@ frame_parser_tests/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/build
 .PHONY : frame_parser_tests/fast
 
+#=============================================================================
+# Target rules for targets named tcp_tests
+
+# Build rule for target.
+tcp_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tcp_tests
+.PHONY : tcp_tests
+
+# fast build rule for target.
+tcp_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_tests.dir/build.make CMakeFiles/tcp_tests.dir/build
+.PHONY : tcp_tests/fast
+
+#=============================================================================
+# Target rules for targets named udp_tests
+
+# Build rule for target.
+udp_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 udp_tests
+.PHONY : udp_tests
+
+# fast build rule for target.
+udp_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/udp_tests.dir/build.make CMakeFiles/udp_tests.dir/build
+.PHONY : udp_tests/fast
+
+#=============================================================================
+# Target rules for targets named icmp_tests
+
+# Build rule for target.
+icmp_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 icmp_tests
+.PHONY : icmp_tests
+
+# fast build rule for target.
+icmp_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/icmp_tests.dir/build.make CMakeFiles/icmp_tests.dir/build
+.PHONY : icmp_tests/fast
+
+#=============================================================================
+# Target rules for targets named live_capture_tests
+
+# Build rule for target.
+live_capture_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 live_capture_tests
+.PHONY : live_capture_tests
+
+# fast build rule for target.
+live_capture_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_tests.dir/build.make CMakeFiles/live_capture_tests.dir/build
+.PHONY : live_capture_tests/fast
+
+#=============================================================================
+# Target rules for targets named live_capture_config_tests
+
+# Build rule for target.
+live_capture_config_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 live_capture_config_tests
+.PHONY : live_capture_config_tests
+
+# fast build rule for target.
+live_capture_config_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/build
+.PHONY : live_capture_config_tests/fast
+
+#=============================================================================
+# Target rules for targets named pcap_reader_tests
+
+# Build rule for target.
+pcap_reader_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 pcap_reader_tests
+.PHONY : pcap_reader_tests
+
+# fast build rule for target.
+pcap_reader_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pcap_reader_tests.dir/build.make CMakeFiles/pcap_reader_tests.dir/build
+.PHONY : pcap_reader_tests/fast
+
+src/cli_command.o: src/cli_command.cpp.o
+.PHONY : src/cli_command.o
+
+# target to build an object file
+src/cli_command.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/cli_command.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cli_command_tests.dir/build.make CMakeFiles/cli_command_tests.dir/src/cli_command.cpp.o
+.PHONY : src/cli_command.cpp.o
+
+src/cli_command.i: src/cli_command.cpp.i
+.PHONY : src/cli_command.i
+
+# target to preprocess a source file
+src/cli_command.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/cli_command.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cli_command_tests.dir/build.make CMakeFiles/cli_command_tests.dir/src/cli_command.cpp.i
+.PHONY : src/cli_command.cpp.i
+
+src/cli_command.s: src/cli_command.cpp.s
+.PHONY : src/cli_command.s
+
+# target to generate assembly for a file
+src/cli_command.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/cli_command.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cli_command_tests.dir/build.make CMakeFiles/cli_command_tests.dir/src/cli_command.cpp.s
+.PHONY : src/cli_command.cpp.s
+
+src/connection_rate_detector.o: src/connection_rate_detector.cpp.o
+.PHONY : src/connection_rate_detector.o
+
+# target to build an object file
+src/connection_rate_detector.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/connection_rate_detector.cpp.o
+.PHONY : src/connection_rate_detector.cpp.o
+
+src/connection_rate_detector.i: src/connection_rate_detector.cpp.i
+.PHONY : src/connection_rate_detector.i
+
+# target to preprocess a source file
+src/connection_rate_detector.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/connection_rate_detector.cpp.i
+.PHONY : src/connection_rate_detector.cpp.i
+
+src/connection_rate_detector.s: src/connection_rate_detector.cpp.s
+.PHONY : src/connection_rate_detector.s
+
+# target to generate assembly for a file
+src/connection_rate_detector.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/connection_rate_detector.cpp.s
+.PHONY : src/connection_rate_detector.cpp.s
+
+src/connection_table.o: src/connection_table.cpp.o
+.PHONY : src/connection_table.o
+
+# target to build an object file
+src/connection_table.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/connection_table.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/src/connection_table.cpp.o
+.PHONY : src/connection_table.cpp.o
+
+src/connection_table.i: src/connection_table.cpp.i
+.PHONY : src/connection_table.i
+
+# target to preprocess a source file
+src/connection_table.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/connection_table.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/src/connection_table.cpp.i
+.PHONY : src/connection_table.cpp.i
+
+src/connection_table.s: src/connection_table.cpp.s
+.PHONY : src/connection_table.s
+
+# target to generate assembly for a file
+src/connection_table.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/connection_table.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/src/connection_table.cpp.s
+.PHONY : src/connection_table.cpp.s
+
+src/control_client.o: src/control_client.cpp.o
+.PHONY : src/control_client.o
+
+# target to build an object file
+src/control_client.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/control_client.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o
+.PHONY : src/control_client.cpp.o
+
+src/control_client.i: src/control_client.cpp.i
+.PHONY : src/control_client.i
+
+# target to preprocess a source file
+src/control_client.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/control_client.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_client.cpp.i
+.PHONY : src/control_client.cpp.i
+
+src/control_client.s: src/control_client.cpp.s
+.PHONY : src/control_client.s
+
+# target to generate assembly for a file
+src/control_client.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/control_client.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_client.cpp.s
+.PHONY : src/control_client.cpp.s
+
+src/control_io.o: src/control_io.cpp.o
+.PHONY : src/control_io.o
+
+# target to build an object file
+src/control_io.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/control_io.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_io.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_io.cpp.o
+.PHONY : src/control_io.cpp.o
+
+src/control_io.i: src/control_io.cpp.i
+.PHONY : src/control_io.i
+
+# target to preprocess a source file
+src/control_io.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/control_io.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_io.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_io.cpp.i
+.PHONY : src/control_io.cpp.i
+
+src/control_io.s: src/control_io.cpp.s
+.PHONY : src/control_io.s
+
+# target to generate assembly for a file
+src/control_io.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/control_io.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_io.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_io.cpp.s
+.PHONY : src/control_io.cpp.s
+
+src/control_protocol.o: src/control_protocol.cpp.o
+.PHONY : src/control_protocol.o
+
+# target to build an object file
+src/control_protocol.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/control_protocol.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_protocol.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/src/control_protocol.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_protocol.cpp.o
+.PHONY : src/control_protocol.cpp.o
+
+src/control_protocol.i: src/control_protocol.cpp.i
+.PHONY : src/control_protocol.i
+
+# target to preprocess a source file
+src/control_protocol.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/control_protocol.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_protocol.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/src/control_protocol.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_protocol.cpp.i
+.PHONY : src/control_protocol.cpp.i
+
+src/control_protocol.s: src/control_protocol.cpp.s
+.PHONY : src/control_protocol.s
+
+# target to generate assembly for a file
+src/control_protocol.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/control_protocol.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_protocol.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/src/control_protocol.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_protocol.cpp.s
+.PHONY : src/control_protocol.cpp.s
+
+src/control_server.o: src/control_server.cpp.o
+.PHONY : src/control_server.o
+
+# target to build an object file
+src/control_server.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_server.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_server.cpp.o
+.PHONY : src/control_server.cpp.o
+
+src/control_server.i: src/control_server.cpp.i
+.PHONY : src/control_server.i
+
+# target to preprocess a source file
+src/control_server.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_server.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_server.cpp.i
+.PHONY : src/control_server.cpp.i
+
+src/control_server.s: src/control_server.cpp.s
+.PHONY : src/control_server.s
+
+# target to generate assembly for a file
+src/control_server.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_server.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_server.cpp.s
+.PHONY : src/control_server.cpp.s
+
+src/daemon_lifecycle.o: src/daemon_lifecycle.cpp.o
+.PHONY : src/daemon_lifecycle.o
+
+# target to build an object file
+src/daemon_lifecycle.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/daemon_lifecycle.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/daemon_lifecycle_tests.dir/build.make CMakeFiles/daemon_lifecycle_tests.dir/src/daemon_lifecycle.cpp.o
+.PHONY : src/daemon_lifecycle.cpp.o
+
+src/daemon_lifecycle.i: src/daemon_lifecycle.cpp.i
+.PHONY : src/daemon_lifecycle.i
+
+# target to preprocess a source file
+src/daemon_lifecycle.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/daemon_lifecycle.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/daemon_lifecycle_tests.dir/build.make CMakeFiles/daemon_lifecycle_tests.dir/src/daemon_lifecycle.cpp.i
+.PHONY : src/daemon_lifecycle.cpp.i
+
+src/daemon_lifecycle.s: src/daemon_lifecycle.cpp.s
+.PHONY : src/daemon_lifecycle.s
+
+# target to generate assembly for a file
+src/daemon_lifecycle.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/daemon_lifecycle.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/daemon_lifecycle_tests.dir/build.make CMakeFiles/daemon_lifecycle_tests.dir/src/daemon_lifecycle.cpp.s
+.PHONY : src/daemon_lifecycle.cpp.s
+
+src/daemon_main.o: src/daemon_main.cpp.o
+.PHONY : src/daemon_main.o
+
+# target to build an object file
+src/daemon_main.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/daemon_main.cpp.o
+.PHONY : src/daemon_main.cpp.o
+
+src/daemon_main.i: src/daemon_main.cpp.i
+.PHONY : src/daemon_main.i
+
+# target to preprocess a source file
+src/daemon_main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/daemon_main.cpp.i
+.PHONY : src/daemon_main.cpp.i
+
+src/daemon_main.s: src/daemon_main.cpp.s
+.PHONY : src/daemon_main.s
+
+# target to generate assembly for a file
+src/daemon_main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/daemon_main.cpp.s
+.PHONY : src/daemon_main.cpp.s
+
+src/detection_pipeline.o: src/detection_pipeline.cpp.o
+.PHONY : src/detection_pipeline.o
+
+# target to build an object file
+src/detection_pipeline.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/detection_pipeline.cpp.o
+.PHONY : src/detection_pipeline.cpp.o
+
+src/detection_pipeline.i: src/detection_pipeline.cpp.i
+.PHONY : src/detection_pipeline.i
+
+# target to preprocess a source file
+src/detection_pipeline.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/detection_pipeline.cpp.i
+.PHONY : src/detection_pipeline.cpp.i
+
+src/detection_pipeline.s: src/detection_pipeline.cpp.s
+.PHONY : src/detection_pipeline.s
+
+# target to generate assembly for a file
+src/detection_pipeline.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/detection_pipeline.cpp.s
+.PHONY : src/detection_pipeline.cpp.s
+
 src/ethernet.o: src/ethernet.cpp.o
 .PHONY : src/ethernet.o
 
 # target to build an object file
 src/ethernet.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/ethernet.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/ethernet.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/ethernet.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/ethernet.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ethernet_tests.dir/build.make CMakeFiles/ethernet_tests.dir/src/ethernet.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/ethernet.cpp.o
 .PHONY : src/ethernet.cpp.o
@@ -557,7 +1258,9 @@ src/ethernet.i: src/ethernet.cpp.i
 
 # target to preprocess a source file
 src/ethernet.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/ethernet.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/ethernet.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/ethernet.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/ethernet.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ethernet_tests.dir/build.make CMakeFiles/ethernet_tests.dir/src/ethernet.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/ethernet.cpp.i
 .PHONY : src/ethernet.cpp.i
@@ -567,17 +1270,48 @@ src/ethernet.s: src/ethernet.cpp.s
 
 # target to generate assembly for a file
 src/ethernet.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/ethernet.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/ethernet.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/ethernet.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/ethernet.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ethernet_tests.dir/build.make CMakeFiles/ethernet_tests.dir/src/ethernet.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/ethernet.cpp.s
 .PHONY : src/ethernet.cpp.s
+
+src/flow_key.o: src/flow_key.cpp.o
+.PHONY : src/flow_key.o
+
+# target to build an object file
+src/flow_key.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/flow_key.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/flow_key.cpp.o
+.PHONY : src/flow_key.cpp.o
+
+src/flow_key.i: src/flow_key.cpp.i
+.PHONY : src/flow_key.i
+
+# target to preprocess a source file
+src/flow_key.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/flow_key.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/flow_key.cpp.i
+.PHONY : src/flow_key.cpp.i
+
+src/flow_key.s: src/flow_key.cpp.s
+.PHONY : src/flow_key.s
+
+# target to generate assembly for a file
+src/flow_key.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/flow_key.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/flow_key.cpp.s
+.PHONY : src/flow_key.cpp.s
 
 src/frame_parser.o: src/frame_parser.cpp.o
 .PHONY : src/frame_parser.o
 
 # target to build an object file
 src/frame_parser.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/frame_parser.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/frame_parser.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/frame_parser.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/frame_parser.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/frame_parser.cpp.o
 .PHONY : src/frame_parser.cpp.o
 
@@ -586,7 +1320,9 @@ src/frame_parser.i: src/frame_parser.cpp.i
 
 # target to preprocess a source file
 src/frame_parser.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/frame_parser.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/frame_parser.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/frame_parser.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/frame_parser.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/frame_parser.cpp.i
 .PHONY : src/frame_parser.cpp.i
 
@@ -595,16 +1331,56 @@ src/frame_parser.s: src/frame_parser.cpp.s
 
 # target to generate assembly for a file
 src/frame_parser.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/frame_parser.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/frame_parser.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/frame_parser.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/frame_parser.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/frame_parser.cpp.s
 .PHONY : src/frame_parser.cpp.s
+
+src/icmp.o: src/icmp.cpp.o
+.PHONY : src/icmp.o
+
+# target to build an object file
+src/icmp.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/icmp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/icmp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/icmp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/icmp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/icmp_tests.dir/build.make CMakeFiles/icmp_tests.dir/src/icmp.cpp.o
+.PHONY : src/icmp.cpp.o
+
+src/icmp.i: src/icmp.cpp.i
+.PHONY : src/icmp.i
+
+# target to preprocess a source file
+src/icmp.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/icmp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/icmp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/icmp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/icmp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/icmp_tests.dir/build.make CMakeFiles/icmp_tests.dir/src/icmp.cpp.i
+.PHONY : src/icmp.cpp.i
+
+src/icmp.s: src/icmp.cpp.s
+.PHONY : src/icmp.s
+
+# target to generate assembly for a file
+src/icmp.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/icmp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/icmp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/icmp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/icmp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/icmp_tests.dir/build.make CMakeFiles/icmp_tests.dir/src/icmp.cpp.s
+.PHONY : src/icmp.cpp.s
 
 src/ipv4.o: src/ipv4.cpp.o
 .PHONY : src/ipv4.o
 
 # target to build an object file
 src/ipv4.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/ipv4.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/ipv4.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/ipv4.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/ipv4.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ipv4_tests.dir/build.make CMakeFiles/ipv4_tests.dir/src/ipv4.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/ipv4.cpp.o
 .PHONY : src/ipv4.cpp.o
@@ -614,7 +1390,9 @@ src/ipv4.i: src/ipv4.cpp.i
 
 # target to preprocess a source file
 src/ipv4.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/ipv4.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/ipv4.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/ipv4.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/ipv4.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ipv4_tests.dir/build.make CMakeFiles/ipv4_tests.dir/src/ipv4.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/ipv4.cpp.i
 .PHONY : src/ipv4.cpp.i
@@ -624,10 +1402,69 @@ src/ipv4.s: src/ipv4.cpp.s
 
 # target to generate assembly for a file
 src/ipv4.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/ipv4.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/ipv4.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/ipv4.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/ipv4.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ipv4_tests.dir/build.make CMakeFiles/ipv4_tests.dir/src/ipv4.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/ipv4.cpp.s
 .PHONY : src/ipv4.cpp.s
+
+src/live_capture.o: src/live_capture.cpp.o
+.PHONY : src/live_capture.o
+
+# target to build an object file
+src/live_capture.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/live_capture.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/src/live_capture.cpp.o
+.PHONY : src/live_capture.cpp.o
+
+src/live_capture.i: src/live_capture.cpp.i
+.PHONY : src/live_capture.i
+
+# target to preprocess a source file
+src/live_capture.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/live_capture.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/src/live_capture.cpp.i
+.PHONY : src/live_capture.cpp.i
+
+src/live_capture.s: src/live_capture.cpp.s
+.PHONY : src/live_capture.s
+
+# target to generate assembly for a file
+src/live_capture.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/live_capture.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/src/live_capture.cpp.s
+.PHONY : src/live_capture.cpp.s
+
+src/live_capture_loop.o: src/live_capture_loop.cpp.o
+.PHONY : src/live_capture_loop.o
+
+# target to build an object file
+src/live_capture_loop.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/live_capture_loop.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_tests.dir/build.make CMakeFiles/live_capture_tests.dir/src/live_capture_loop.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/src/live_capture_loop.cpp.o
+.PHONY : src/live_capture_loop.cpp.o
+
+src/live_capture_loop.i: src/live_capture_loop.cpp.i
+.PHONY : src/live_capture_loop.i
+
+# target to preprocess a source file
+src/live_capture_loop.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/live_capture_loop.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_tests.dir/build.make CMakeFiles/live_capture_tests.dir/src/live_capture_loop.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/src/live_capture_loop.cpp.i
+.PHONY : src/live_capture_loop.cpp.i
+
+src/live_capture_loop.s: src/live_capture_loop.cpp.s
+.PHONY : src/live_capture_loop.s
+
+# target to generate assembly for a file
+src/live_capture_loop.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/live_capture_loop.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_tests.dir/build.make CMakeFiles/live_capture_tests.dir/src/live_capture_loop.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/src/live_capture_loop.cpp.s
+.PHONY : src/live_capture_loop.cpp.s
 
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
@@ -653,6 +1490,750 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/pcap_reader.o: src/pcap_reader.cpp.o
+.PHONY : src/pcap_reader.o
+
+# target to build an object file
+src/pcap_reader.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/pcap_reader.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pcap_reader_tests.dir/build.make CMakeFiles/pcap_reader_tests.dir/src/pcap_reader.cpp.o
+.PHONY : src/pcap_reader.cpp.o
+
+src/pcap_reader.i: src/pcap_reader.cpp.i
+.PHONY : src/pcap_reader.i
+
+# target to preprocess a source file
+src/pcap_reader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/pcap_reader.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pcap_reader_tests.dir/build.make CMakeFiles/pcap_reader_tests.dir/src/pcap_reader.cpp.i
+.PHONY : src/pcap_reader.cpp.i
+
+src/pcap_reader.s: src/pcap_reader.cpp.s
+.PHONY : src/pcap_reader.s
+
+# target to generate assembly for a file
+src/pcap_reader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/pcap_reader.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pcap_reader_tests.dir/build.make CMakeFiles/pcap_reader_tests.dir/src/pcap_reader.cpp.s
+.PHONY : src/pcap_reader.cpp.s
+
+src/policy_manager.o: src/policy_manager.cpp.o
+.PHONY : src/policy_manager.o
+
+# target to build an object file
+src/policy_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/policy_manager.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/src/policy_manager.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/src/policy_manager.cpp.o
+.PHONY : src/policy_manager.cpp.o
+
+src/policy_manager.i: src/policy_manager.cpp.i
+.PHONY : src/policy_manager.i
+
+# target to preprocess a source file
+src/policy_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/policy_manager.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/src/policy_manager.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/src/policy_manager.cpp.i
+.PHONY : src/policy_manager.cpp.i
+
+src/policy_manager.s: src/policy_manager.cpp.s
+.PHONY : src/policy_manager.s
+
+# target to generate assembly for a file
+src/policy_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/policy_manager.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/src/policy_manager.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/src/policy_manager.cpp.s
+.PHONY : src/policy_manager.cpp.s
+
+src/policy_storage.o: src/policy_storage.cpp.o
+.PHONY : src/policy_storage.o
+
+# target to build an object file
+src/policy_storage.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/policy_storage.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/src/policy_storage.cpp.o
+.PHONY : src/policy_storage.cpp.o
+
+src/policy_storage.i: src/policy_storage.cpp.i
+.PHONY : src/policy_storage.i
+
+# target to preprocess a source file
+src/policy_storage.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/policy_storage.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/src/policy_storage.cpp.i
+.PHONY : src/policy_storage.cpp.i
+
+src/policy_storage.s: src/policy_storage.cpp.s
+.PHONY : src/policy_storage.s
+
+# target to generate assembly for a file
+src/policy_storage.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/policy_storage.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/src/policy_storage.cpp.s
+.PHONY : src/policy_storage.cpp.s
+
+src/port_scan_detector.o: src/port_scan_detector.cpp.o
+.PHONY : src/port_scan_detector.o
+
+# target to build an object file
+src/port_scan_detector.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/port_scan_detector.cpp.o
+.PHONY : src/port_scan_detector.cpp.o
+
+src/port_scan_detector.i: src/port_scan_detector.cpp.i
+.PHONY : src/port_scan_detector.i
+
+# target to preprocess a source file
+src/port_scan_detector.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/port_scan_detector.cpp.i
+.PHONY : src/port_scan_detector.cpp.i
+
+src/port_scan_detector.s: src/port_scan_detector.cpp.s
+.PHONY : src/port_scan_detector.s
+
+# target to generate assembly for a file
+src/port_scan_detector.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/port_scan_detector.cpp.s
+.PHONY : src/port_scan_detector.cpp.s
+
+src/rule.o: src/rule.cpp.o
+.PHONY : src/rule.o
+
+# target to build an object file
+src/rule.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/rule.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/src/rule.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/src/rule.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_tests.dir/build.make CMakeFiles/rule_tests.dir/src/rule.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/rule.cpp.o
+.PHONY : src/rule.cpp.o
+
+src/rule.i: src/rule.cpp.i
+.PHONY : src/rule.i
+
+# target to preprocess a source file
+src/rule.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/rule.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/src/rule.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/src/rule.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_tests.dir/build.make CMakeFiles/rule_tests.dir/src/rule.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/rule.cpp.i
+.PHONY : src/rule.cpp.i
+
+src/rule.s: src/rule.cpp.s
+.PHONY : src/rule.s
+
+# target to generate assembly for a file
+src/rule.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/rule.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/src/rule.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/src/rule.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_tests.dir/build.make CMakeFiles/rule_tests.dir/src/rule.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/rule.cpp.s
+.PHONY : src/rule.cpp.s
+
+src/rule_parser.o: src/rule_parser.cpp.o
+.PHONY : src/rule_parser.o
+
+# target to build an object file
+src/rule_parser.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/rule_parser.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/rule_parser.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/src/rule_parser.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/src/rule_parser.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/src/rule_parser.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/src/rule_parser.cpp.o
+.PHONY : src/rule_parser.cpp.o
+
+src/rule_parser.i: src/rule_parser.cpp.i
+.PHONY : src/rule_parser.i
+
+# target to preprocess a source file
+src/rule_parser.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/rule_parser.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/rule_parser.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/src/rule_parser.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/src/rule_parser.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/src/rule_parser.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/src/rule_parser.cpp.i
+.PHONY : src/rule_parser.cpp.i
+
+src/rule_parser.s: src/rule_parser.cpp.s
+.PHONY : src/rule_parser.s
+
+# target to generate assembly for a file
+src/rule_parser.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/rule_parser.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/rule_parser.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/src/rule_parser.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/src/rule_parser.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/src/rule_parser.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/src/rule_parser.cpp.s
+.PHONY : src/rule_parser.cpp.s
+
+src/rule_store.o: src/rule_store.cpp.o
+.PHONY : src/rule_store.o
+
+# target to build an object file
+src/rule_store.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/rule_store.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/src/rule_store.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/src/rule_store.cpp.o
+.PHONY : src/rule_store.cpp.o
+
+src/rule_store.i: src/rule_store.cpp.i
+.PHONY : src/rule_store.i
+
+# target to preprocess a source file
+src/rule_store.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/rule_store.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/src/rule_store.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/src/rule_store.cpp.i
+.PHONY : src/rule_store.cpp.i
+
+src/rule_store.s: src/rule_store.cpp.s
+.PHONY : src/rule_store.s
+
+# target to generate assembly for a file
+src/rule_store.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/rule_store.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/src/rule_store.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/src/rule_store.cpp.s
+.PHONY : src/rule_store.cpp.s
+
+src/security_event.o: src/security_event.cpp.o
+.PHONY : src/security_event.o
+
+# target to build an object file
+src/security_event.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/security_event.cpp.o
+.PHONY : src/security_event.cpp.o
+
+src/security_event.i: src/security_event.cpp.i
+.PHONY : src/security_event.i
+
+# target to preprocess a source file
+src/security_event.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/security_event.cpp.i
+.PHONY : src/security_event.cpp.i
+
+src/security_event.s: src/security_event.cpp.s
+.PHONY : src/security_event.s
+
+# target to generate assembly for a file
+src/security_event.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/security_event.cpp.s
+.PHONY : src/security_event.cpp.s
+
+src/security_log.o: src/security_log.cpp.o
+.PHONY : src/security_log.o
+
+# target to build an object file
+src/security_log.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/security_log.cpp.o
+.PHONY : src/security_log.cpp.o
+
+src/security_log.i: src/security_log.cpp.i
+.PHONY : src/security_log.i
+
+# target to preprocess a source file
+src/security_log.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/security_log.cpp.i
+.PHONY : src/security_log.cpp.i
+
+src/security_log.s: src/security_log.cpp.s
+.PHONY : src/security_log.s
+
+# target to generate assembly for a file
+src/security_log.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/security_log.cpp.s
+.PHONY : src/security_log.cpp.s
+
+src/stateful_firewall.o: src/stateful_firewall.cpp.o
+.PHONY : src/stateful_firewall.o
+
+# target to build an object file
+src/stateful_firewall.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/stateful_firewall.cpp.o
+.PHONY : src/stateful_firewall.cpp.o
+
+src/stateful_firewall.i: src/stateful_firewall.cpp.i
+.PHONY : src/stateful_firewall.i
+
+# target to preprocess a source file
+src/stateful_firewall.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/stateful_firewall.cpp.i
+.PHONY : src/stateful_firewall.cpp.i
+
+src/stateful_firewall.s: src/stateful_firewall.cpp.s
+.PHONY : src/stateful_firewall.s
+
+# target to generate assembly for a file
+src/stateful_firewall.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/stateful_firewall.cpp.s
+.PHONY : src/stateful_firewall.cpp.s
+
+src/stateful_replay.o: src/stateful_replay.cpp.o
+.PHONY : src/stateful_replay.o
+
+# target to build an object file
+src/stateful_replay.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/stateful_replay.cpp.o
+.PHONY : src/stateful_replay.cpp.o
+
+src/stateful_replay.i: src/stateful_replay.cpp.i
+.PHONY : src/stateful_replay.i
+
+# target to preprocess a source file
+src/stateful_replay.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/stateful_replay.cpp.i
+.PHONY : src/stateful_replay.cpp.i
+
+src/stateful_replay.s: src/stateful_replay.cpp.s
+.PHONY : src/stateful_replay.s
+
+# target to generate assembly for a file
+src/stateful_replay.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/src/stateful_replay.cpp.s
+.PHONY : src/stateful_replay.cpp.s
+
+src/suspicious_syn_detector.o: src/suspicious_syn_detector.cpp.o
+.PHONY : src/suspicious_syn_detector.o
+
+# target to build an object file
+src/suspicious_syn_detector.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/suspicious_syn_detector.cpp.o
+.PHONY : src/suspicious_syn_detector.cpp.o
+
+src/suspicious_syn_detector.i: src/suspicious_syn_detector.cpp.i
+.PHONY : src/suspicious_syn_detector.i
+
+# target to preprocess a source file
+src/suspicious_syn_detector.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/suspicious_syn_detector.cpp.i
+.PHONY : src/suspicious_syn_detector.cpp.i
+
+src/suspicious_syn_detector.s: src/suspicious_syn_detector.cpp.s
+.PHONY : src/suspicious_syn_detector.s
+
+# target to generate assembly for a file
+src/suspicious_syn_detector.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/suspicious_syn_detector.cpp.s
+.PHONY : src/suspicious_syn_detector.cpp.s
+
+src/tcp.o: src/tcp.cpp.o
+.PHONY : src/tcp.o
+
+# target to build an object file
+src/tcp.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/tcp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/tcp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/tcp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/tcp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_tests.dir/build.make CMakeFiles/tcp_tests.dir/src/tcp.cpp.o
+.PHONY : src/tcp.cpp.o
+
+src/tcp.i: src/tcp.cpp.i
+.PHONY : src/tcp.i
+
+# target to preprocess a source file
+src/tcp.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/tcp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/tcp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/tcp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/tcp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_tests.dir/build.make CMakeFiles/tcp_tests.dir/src/tcp.cpp.i
+.PHONY : src/tcp.cpp.i
+
+src/tcp.s: src/tcp.cpp.s
+.PHONY : src/tcp.s
+
+# target to generate assembly for a file
+src/tcp.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/tcp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/tcp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/tcp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/tcp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_tests.dir/build.make CMakeFiles/tcp_tests.dir/src/tcp.cpp.s
+.PHONY : src/tcp.cpp.s
+
+src/tcp_handshake.o: src/tcp_handshake.cpp.o
+.PHONY : src/tcp_handshake.o
+
+# target to build an object file
+src/tcp_handshake.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_handshake_tests.dir/build.make CMakeFiles/tcp_handshake_tests.dir/src/tcp_handshake.cpp.o
+.PHONY : src/tcp_handshake.cpp.o
+
+src/tcp_handshake.i: src/tcp_handshake.cpp.i
+.PHONY : src/tcp_handshake.i
+
+# target to preprocess a source file
+src/tcp_handshake.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_handshake_tests.dir/build.make CMakeFiles/tcp_handshake_tests.dir/src/tcp_handshake.cpp.i
+.PHONY : src/tcp_handshake.cpp.i
+
+src/tcp_handshake.s: src/tcp_handshake.cpp.s
+.PHONY : src/tcp_handshake.s
+
+# target to generate assembly for a file
+src/tcp_handshake.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_handshake_tests.dir/build.make CMakeFiles/tcp_handshake_tests.dir/src/tcp_handshake.cpp.s
+.PHONY : src/tcp_handshake.cpp.s
+
+src/tcp_state.o: src/tcp_state.cpp.o
+.PHONY : src/tcp_state.o
+
+# target to build an object file
+src/tcp_state.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/tcp_state.cpp.o
+.PHONY : src/tcp_state.cpp.o
+
+src/tcp_state.i: src/tcp_state.cpp.i
+.PHONY : src/tcp_state.i
+
+# target to preprocess a source file
+src/tcp_state.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/tcp_state.cpp.i
+.PHONY : src/tcp_state.cpp.i
+
+src/tcp_state.s: src/tcp_state.cpp.s
+.PHONY : src/tcp_state.s
+
+# target to generate assembly for a file
+src/tcp_state.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/tcp_state.cpp.s
+.PHONY : src/tcp_state.cpp.s
+
+src/temporary_block_table.o: src/temporary_block_table.cpp.o
+.PHONY : src/temporary_block_table.o
+
+# target to build an object file
+src/temporary_block_table.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/temporary_block_table.cpp.o
+.PHONY : src/temporary_block_table.cpp.o
+
+src/temporary_block_table.i: src/temporary_block_table.cpp.i
+.PHONY : src/temporary_block_table.i
+
+# target to preprocess a source file
+src/temporary_block_table.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/temporary_block_table.cpp.i
+.PHONY : src/temporary_block_table.cpp.i
+
+src/temporary_block_table.s: src/temporary_block_table.cpp.s
+.PHONY : src/temporary_block_table.s
+
+# target to generate assembly for a file
+src/temporary_block_table.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/temporary_block_table.cpp.s
+.PHONY : src/temporary_block_table.cpp.s
+
+src/traffic_counter.o: src/traffic_counter.cpp.o
+.PHONY : src/traffic_counter.o
+
+# target to build an object file
+src/traffic_counter.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/traffic_counter.cpp.o
+.PHONY : src/traffic_counter.cpp.o
+
+src/traffic_counter.i: src/traffic_counter.cpp.i
+.PHONY : src/traffic_counter.i
+
+# target to preprocess a source file
+src/traffic_counter.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/traffic_counter.cpp.i
+.PHONY : src/traffic_counter.cpp.i
+
+src/traffic_counter.s: src/traffic_counter.cpp.s
+.PHONY : src/traffic_counter.s
+
+# target to generate assembly for a file
+src/traffic_counter.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/traffic_counter.cpp.s
+.PHONY : src/traffic_counter.cpp.s
+
+src/traffic_statistics.o: src/traffic_statistics.cpp.o
+.PHONY : src/traffic_statistics.o
+
+# target to build an object file
+src/traffic_statistics.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/traffic_statistics.cpp.o
+.PHONY : src/traffic_statistics.cpp.o
+
+src/traffic_statistics.i: src/traffic_statistics.cpp.i
+.PHONY : src/traffic_statistics.i
+
+# target to preprocess a source file
+src/traffic_statistics.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/traffic_statistics.cpp.i
+.PHONY : src/traffic_statistics.cpp.i
+
+src/traffic_statistics.s: src/traffic_statistics.cpp.s
+.PHONY : src/traffic_statistics.s
+
+# target to generate assembly for a file
+src/traffic_statistics.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/traffic_statistics.cpp.s
+.PHONY : src/traffic_statistics.cpp.s
+
+src/udp.o: src/udp.cpp.o
+.PHONY : src/udp.o
+
+# target to build an object file
+src/udp.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/udp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/udp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/udp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/udp.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/udp_tests.dir/build.make CMakeFiles/udp_tests.dir/src/udp.cpp.o
+.PHONY : src/udp.cpp.o
+
+src/udp.i: src/udp.cpp.i
+.PHONY : src/udp.i
+
+# target to preprocess a source file
+src/udp.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/udp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/udp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/udp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/udp.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/udp_tests.dir/build.make CMakeFiles/udp_tests.dir/src/udp.cpp.i
+.PHONY : src/udp.cpp.i
+
+src/udp.s: src/udp.cpp.s
+.PHONY : src/udp.s
+
+# target to generate assembly for a file
+src/udp.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/src/udp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/src/udp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/src/udp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/src/udp.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/udp_tests.dir/build.make CMakeFiles/udp_tests.dir/src/udp.cpp.s
+.PHONY : src/udp.cpp.s
+
+src/unix_socket_listener.o: src/unix_socket_listener.cpp.o
+.PHONY : src/unix_socket_listener.o
+
+# target to build an object file
+src/unix_socket_listener.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o
+.PHONY : src/unix_socket_listener.cpp.o
+
+src/unix_socket_listener.i: src/unix_socket_listener.cpp.i
+.PHONY : src/unix_socket_listener.i
+
+# target to preprocess a source file
+src/unix_socket_listener.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.i
+.PHONY : src/unix_socket_listener.cpp.i
+
+src/unix_socket_listener.s: src/unix_socket_listener.cpp.s
+.PHONY : src/unix_socket_listener.s
+
+# target to generate assembly for a file
+src/unix_socket_listener.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.s
+.PHONY : src/unix_socket_listener.cpp.s
+
+tests/cli_command_tests.o: tests/cli_command_tests.cpp.o
+.PHONY : tests/cli_command_tests.o
+
+# target to build an object file
+tests/cli_command_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cli_command_tests.dir/build.make CMakeFiles/cli_command_tests.dir/tests/cli_command_tests.cpp.o
+.PHONY : tests/cli_command_tests.cpp.o
+
+tests/cli_command_tests.i: tests/cli_command_tests.cpp.i
+.PHONY : tests/cli_command_tests.i
+
+# target to preprocess a source file
+tests/cli_command_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cli_command_tests.dir/build.make CMakeFiles/cli_command_tests.dir/tests/cli_command_tests.cpp.i
+.PHONY : tests/cli_command_tests.cpp.i
+
+tests/cli_command_tests.s: tests/cli_command_tests.cpp.s
+.PHONY : tests/cli_command_tests.s
+
+# target to generate assembly for a file
+tests/cli_command_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cli_command_tests.dir/build.make CMakeFiles/cli_command_tests.dir/tests/cli_command_tests.cpp.s
+.PHONY : tests/cli_command_tests.cpp.s
+
+tests/connection_rate_detector_tests.o: tests/connection_rate_detector_tests.cpp.o
+.PHONY : tests/connection_rate_detector_tests.o
+
+# target to build an object file
+tests/connection_rate_detector_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_rate_detector_tests.dir/build.make CMakeFiles/connection_rate_detector_tests.dir/tests/connection_rate_detector_tests.cpp.o
+.PHONY : tests/connection_rate_detector_tests.cpp.o
+
+tests/connection_rate_detector_tests.i: tests/connection_rate_detector_tests.cpp.i
+.PHONY : tests/connection_rate_detector_tests.i
+
+# target to preprocess a source file
+tests/connection_rate_detector_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_rate_detector_tests.dir/build.make CMakeFiles/connection_rate_detector_tests.dir/tests/connection_rate_detector_tests.cpp.i
+.PHONY : tests/connection_rate_detector_tests.cpp.i
+
+tests/connection_rate_detector_tests.s: tests/connection_rate_detector_tests.cpp.s
+.PHONY : tests/connection_rate_detector_tests.s
+
+# target to generate assembly for a file
+tests/connection_rate_detector_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_rate_detector_tests.dir/build.make CMakeFiles/connection_rate_detector_tests.dir/tests/connection_rate_detector_tests.cpp.s
+.PHONY : tests/connection_rate_detector_tests.cpp.s
+
+tests/connection_table_tests.o: tests/connection_table_tests.cpp.o
+.PHONY : tests/connection_table_tests.o
+
+# target to build an object file
+tests/connection_table_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/tests/connection_table_tests.cpp.o
+.PHONY : tests/connection_table_tests.cpp.o
+
+tests/connection_table_tests.i: tests/connection_table_tests.cpp.i
+.PHONY : tests/connection_table_tests.i
+
+# target to preprocess a source file
+tests/connection_table_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/tests/connection_table_tests.cpp.i
+.PHONY : tests/connection_table_tests.cpp.i
+
+tests/connection_table_tests.s: tests/connection_table_tests.cpp.s
+.PHONY : tests/connection_table_tests.s
+
+# target to generate assembly for a file
+tests/connection_table_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/tests/connection_table_tests.cpp.s
+.PHONY : tests/connection_table_tests.cpp.s
+
+tests/control_protocol_tests.o: tests/control_protocol_tests.cpp.o
+.PHONY : tests/control_protocol_tests.o
+
+# target to build an object file
+tests/control_protocol_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/tests/control_protocol_tests.cpp.o
+.PHONY : tests/control_protocol_tests.cpp.o
+
+tests/control_protocol_tests.i: tests/control_protocol_tests.cpp.i
+.PHONY : tests/control_protocol_tests.i
+
+# target to preprocess a source file
+tests/control_protocol_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/tests/control_protocol_tests.cpp.i
+.PHONY : tests/control_protocol_tests.cpp.i
+
+tests/control_protocol_tests.s: tests/control_protocol_tests.cpp.s
+.PHONY : tests/control_protocol_tests.s
+
+# target to generate assembly for a file
+tests/control_protocol_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/tests/control_protocol_tests.cpp.s
+.PHONY : tests/control_protocol_tests.cpp.s
+
+tests/control_socket_tests.o: tests/control_socket_tests.cpp.o
+.PHONY : tests/control_socket_tests.o
+
+# target to build an object file
+tests/control_socket_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/tests/control_socket_tests.cpp.o
+.PHONY : tests/control_socket_tests.cpp.o
+
+tests/control_socket_tests.i: tests/control_socket_tests.cpp.i
+.PHONY : tests/control_socket_tests.i
+
+# target to preprocess a source file
+tests/control_socket_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/tests/control_socket_tests.cpp.i
+.PHONY : tests/control_socket_tests.cpp.i
+
+tests/control_socket_tests.s: tests/control_socket_tests.cpp.s
+.PHONY : tests/control_socket_tests.s
+
+# target to generate assembly for a file
+tests/control_socket_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/tests/control_socket_tests.cpp.s
+.PHONY : tests/control_socket_tests.cpp.s
+
+tests/daemon_lifecycle_tests.o: tests/daemon_lifecycle_tests.cpp.o
+.PHONY : tests/daemon_lifecycle_tests.o
+
+# target to build an object file
+tests/daemon_lifecycle_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/daemon_lifecycle_tests.dir/build.make CMakeFiles/daemon_lifecycle_tests.dir/tests/daemon_lifecycle_tests.cpp.o
+.PHONY : tests/daemon_lifecycle_tests.cpp.o
+
+tests/daemon_lifecycle_tests.i: tests/daemon_lifecycle_tests.cpp.i
+.PHONY : tests/daemon_lifecycle_tests.i
+
+# target to preprocess a source file
+tests/daemon_lifecycle_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/daemon_lifecycle_tests.dir/build.make CMakeFiles/daemon_lifecycle_tests.dir/tests/daemon_lifecycle_tests.cpp.i
+.PHONY : tests/daemon_lifecycle_tests.cpp.i
+
+tests/daemon_lifecycle_tests.s: tests/daemon_lifecycle_tests.cpp.s
+.PHONY : tests/daemon_lifecycle_tests.s
+
+# target to generate assembly for a file
+tests/daemon_lifecycle_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/daemon_lifecycle_tests.dir/build.make CMakeFiles/daemon_lifecycle_tests.dir/tests/daemon_lifecycle_tests.cpp.s
+.PHONY : tests/daemon_lifecycle_tests.cpp.s
+
+tests/detection_evaluation_tests.o: tests/detection_evaluation_tests.cpp.o
+.PHONY : tests/detection_evaluation_tests.o
+
+# target to build an object file
+tests/detection_evaluation_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_evaluation_tests.dir/build.make CMakeFiles/detection_evaluation_tests.dir/tests/detection_evaluation_tests.cpp.o
+.PHONY : tests/detection_evaluation_tests.cpp.o
+
+tests/detection_evaluation_tests.i: tests/detection_evaluation_tests.cpp.i
+.PHONY : tests/detection_evaluation_tests.i
+
+# target to preprocess a source file
+tests/detection_evaluation_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_evaluation_tests.dir/build.make CMakeFiles/detection_evaluation_tests.dir/tests/detection_evaluation_tests.cpp.i
+.PHONY : tests/detection_evaluation_tests.cpp.i
+
+tests/detection_evaluation_tests.s: tests/detection_evaluation_tests.cpp.s
+.PHONY : tests/detection_evaluation_tests.s
+
+# target to generate assembly for a file
+tests/detection_evaluation_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_evaluation_tests.dir/build.make CMakeFiles/detection_evaluation_tests.dir/tests/detection_evaluation_tests.cpp.s
+.PHONY : tests/detection_evaluation_tests.cpp.s
+
+tests/detection_pipeline_tests.o: tests/detection_pipeline_tests.cpp.o
+.PHONY : tests/detection_pipeline_tests.o
+
+# target to build an object file
+tests/detection_pipeline_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_pipeline_tests.dir/build.make CMakeFiles/detection_pipeline_tests.dir/tests/detection_pipeline_tests.cpp.o
+.PHONY : tests/detection_pipeline_tests.cpp.o
+
+tests/detection_pipeline_tests.i: tests/detection_pipeline_tests.cpp.i
+.PHONY : tests/detection_pipeline_tests.i
+
+# target to preprocess a source file
+tests/detection_pipeline_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_pipeline_tests.dir/build.make CMakeFiles/detection_pipeline_tests.dir/tests/detection_pipeline_tests.cpp.i
+.PHONY : tests/detection_pipeline_tests.cpp.i
+
+tests/detection_pipeline_tests.s: tests/detection_pipeline_tests.cpp.s
+.PHONY : tests/detection_pipeline_tests.s
+
+# target to generate assembly for a file
+tests/detection_pipeline_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_pipeline_tests.dir/build.make CMakeFiles/detection_pipeline_tests.dir/tests/detection_pipeline_tests.cpp.s
+.PHONY : tests/detection_pipeline_tests.cpp.s
+
 tests/ethernet_tests.o: tests/ethernet_tests.cpp.o
 .PHONY : tests/ethernet_tests.o
 
@@ -676,6 +2257,54 @@ tests/ethernet_tests.s: tests/ethernet_tests.cpp.s
 tests/ethernet_tests.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ethernet_tests.dir/build.make CMakeFiles/ethernet_tests.dir/tests/ethernet_tests.cpp.s
 .PHONY : tests/ethernet_tests.cpp.s
+
+tests/flow_key_extraction_tests.o: tests/flow_key_extraction_tests.cpp.o
+.PHONY : tests/flow_key_extraction_tests.o
+
+# target to build an object file
+tests/flow_key_extraction_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/tests/flow_key_extraction_tests.cpp.o
+.PHONY : tests/flow_key_extraction_tests.cpp.o
+
+tests/flow_key_extraction_tests.i: tests/flow_key_extraction_tests.cpp.i
+.PHONY : tests/flow_key_extraction_tests.i
+
+# target to preprocess a source file
+tests/flow_key_extraction_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/tests/flow_key_extraction_tests.cpp.i
+.PHONY : tests/flow_key_extraction_tests.cpp.i
+
+tests/flow_key_extraction_tests.s: tests/flow_key_extraction_tests.cpp.s
+.PHONY : tests/flow_key_extraction_tests.s
+
+# target to generate assembly for a file
+tests/flow_key_extraction_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/tests/flow_key_extraction_tests.cpp.s
+.PHONY : tests/flow_key_extraction_tests.cpp.s
+
+tests/flow_key_tests.o: tests/flow_key_tests.cpp.o
+.PHONY : tests/flow_key_tests.o
+
+# target to build an object file
+tests/flow_key_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_tests.dir/build.make CMakeFiles/flow_key_tests.dir/tests/flow_key_tests.cpp.o
+.PHONY : tests/flow_key_tests.cpp.o
+
+tests/flow_key_tests.i: tests/flow_key_tests.cpp.i
+.PHONY : tests/flow_key_tests.i
+
+# target to preprocess a source file
+tests/flow_key_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_tests.dir/build.make CMakeFiles/flow_key_tests.dir/tests/flow_key_tests.cpp.i
+.PHONY : tests/flow_key_tests.cpp.i
+
+tests/flow_key_tests.s: tests/flow_key_tests.cpp.s
+.PHONY : tests/flow_key_tests.s
+
+# target to generate assembly for a file
+tests/flow_key_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_tests.dir/build.make CMakeFiles/flow_key_tests.dir/tests/flow_key_tests.cpp.s
+.PHONY : tests/flow_key_tests.cpp.s
 
 tests/frame_parser_tests.o: tests/frame_parser_tests.cpp.o
 .PHONY : tests/frame_parser_tests.o
@@ -701,6 +2330,30 @@ tests/frame_parser_tests.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/tests/frame_parser_tests.cpp.s
 .PHONY : tests/frame_parser_tests.cpp.s
 
+tests/icmp_tests.o: tests/icmp_tests.cpp.o
+.PHONY : tests/icmp_tests.o
+
+# target to build an object file
+tests/icmp_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/icmp_tests.dir/build.make CMakeFiles/icmp_tests.dir/tests/icmp_tests.cpp.o
+.PHONY : tests/icmp_tests.cpp.o
+
+tests/icmp_tests.i: tests/icmp_tests.cpp.i
+.PHONY : tests/icmp_tests.i
+
+# target to preprocess a source file
+tests/icmp_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/icmp_tests.dir/build.make CMakeFiles/icmp_tests.dir/tests/icmp_tests.cpp.i
+.PHONY : tests/icmp_tests.cpp.i
+
+tests/icmp_tests.s: tests/icmp_tests.cpp.s
+.PHONY : tests/icmp_tests.s
+
+# target to generate assembly for a file
+tests/icmp_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/icmp_tests.dir/build.make CMakeFiles/icmp_tests.dir/tests/icmp_tests.cpp.s
+.PHONY : tests/icmp_tests.cpp.s
+
 tests/ipv4_tests.o: tests/ipv4_tests.cpp.o
 .PHONY : tests/ipv4_tests.o
 
@@ -724,6 +2377,486 @@ tests/ipv4_tests.s: tests/ipv4_tests.cpp.s
 tests/ipv4_tests.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ipv4_tests.dir/build.make CMakeFiles/ipv4_tests.dir/tests/ipv4_tests.cpp.s
 .PHONY : tests/ipv4_tests.cpp.s
+
+tests/live_capture_config_tests.o: tests/live_capture_config_tests.cpp.o
+.PHONY : tests/live_capture_config_tests.o
+
+# target to build an object file
+tests/live_capture_config_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/tests/live_capture_config_tests.cpp.o
+.PHONY : tests/live_capture_config_tests.cpp.o
+
+tests/live_capture_config_tests.i: tests/live_capture_config_tests.cpp.i
+.PHONY : tests/live_capture_config_tests.i
+
+# target to preprocess a source file
+tests/live_capture_config_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/tests/live_capture_config_tests.cpp.i
+.PHONY : tests/live_capture_config_tests.cpp.i
+
+tests/live_capture_config_tests.s: tests/live_capture_config_tests.cpp.s
+.PHONY : tests/live_capture_config_tests.s
+
+# target to generate assembly for a file
+tests/live_capture_config_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/tests/live_capture_config_tests.cpp.s
+.PHONY : tests/live_capture_config_tests.cpp.s
+
+tests/live_capture_tests.o: tests/live_capture_tests.cpp.o
+.PHONY : tests/live_capture_tests.o
+
+# target to build an object file
+tests/live_capture_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_tests.dir/build.make CMakeFiles/live_capture_tests.dir/tests/live_capture_tests.cpp.o
+.PHONY : tests/live_capture_tests.cpp.o
+
+tests/live_capture_tests.i: tests/live_capture_tests.cpp.i
+.PHONY : tests/live_capture_tests.i
+
+# target to preprocess a source file
+tests/live_capture_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_tests.dir/build.make CMakeFiles/live_capture_tests.dir/tests/live_capture_tests.cpp.i
+.PHONY : tests/live_capture_tests.cpp.i
+
+tests/live_capture_tests.s: tests/live_capture_tests.cpp.s
+.PHONY : tests/live_capture_tests.s
+
+# target to generate assembly for a file
+tests/live_capture_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_tests.dir/build.make CMakeFiles/live_capture_tests.dir/tests/live_capture_tests.cpp.s
+.PHONY : tests/live_capture_tests.cpp.s
+
+tests/pcap_reader_tests.o: tests/pcap_reader_tests.cpp.o
+.PHONY : tests/pcap_reader_tests.o
+
+# target to build an object file
+tests/pcap_reader_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pcap_reader_tests.dir/build.make CMakeFiles/pcap_reader_tests.dir/tests/pcap_reader_tests.cpp.o
+.PHONY : tests/pcap_reader_tests.cpp.o
+
+tests/pcap_reader_tests.i: tests/pcap_reader_tests.cpp.i
+.PHONY : tests/pcap_reader_tests.i
+
+# target to preprocess a source file
+tests/pcap_reader_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pcap_reader_tests.dir/build.make CMakeFiles/pcap_reader_tests.dir/tests/pcap_reader_tests.cpp.i
+.PHONY : tests/pcap_reader_tests.cpp.i
+
+tests/pcap_reader_tests.s: tests/pcap_reader_tests.cpp.s
+.PHONY : tests/pcap_reader_tests.s
+
+# target to generate assembly for a file
+tests/pcap_reader_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pcap_reader_tests.dir/build.make CMakeFiles/pcap_reader_tests.dir/tests/pcap_reader_tests.cpp.s
+.PHONY : tests/pcap_reader_tests.cpp.s
+
+tests/policy_manager_tests.o: tests/policy_manager_tests.cpp.o
+.PHONY : tests/policy_manager_tests.o
+
+# target to build an object file
+tests/policy_manager_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/tests/policy_manager_tests.cpp.o
+.PHONY : tests/policy_manager_tests.cpp.o
+
+tests/policy_manager_tests.i: tests/policy_manager_tests.cpp.i
+.PHONY : tests/policy_manager_tests.i
+
+# target to preprocess a source file
+tests/policy_manager_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/tests/policy_manager_tests.cpp.i
+.PHONY : tests/policy_manager_tests.cpp.i
+
+tests/policy_manager_tests.s: tests/policy_manager_tests.cpp.s
+.PHONY : tests/policy_manager_tests.s
+
+# target to generate assembly for a file
+tests/policy_manager_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/tests/policy_manager_tests.cpp.s
+.PHONY : tests/policy_manager_tests.cpp.s
+
+tests/policy_storage_tests.o: tests/policy_storage_tests.cpp.o
+.PHONY : tests/policy_storage_tests.o
+
+# target to build an object file
+tests/policy_storage_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/tests/policy_storage_tests.cpp.o
+.PHONY : tests/policy_storage_tests.cpp.o
+
+tests/policy_storage_tests.i: tests/policy_storage_tests.cpp.i
+.PHONY : tests/policy_storage_tests.i
+
+# target to preprocess a source file
+tests/policy_storage_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/tests/policy_storage_tests.cpp.i
+.PHONY : tests/policy_storage_tests.cpp.i
+
+tests/policy_storage_tests.s: tests/policy_storage_tests.cpp.s
+.PHONY : tests/policy_storage_tests.s
+
+# target to generate assembly for a file
+tests/policy_storage_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/tests/policy_storage_tests.cpp.s
+.PHONY : tests/policy_storage_tests.cpp.s
+
+tests/port_scan_detector_tests.o: tests/port_scan_detector_tests.cpp.o
+.PHONY : tests/port_scan_detector_tests.o
+
+# target to build an object file
+tests/port_scan_detector_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/port_scan_detector_tests.dir/build.make CMakeFiles/port_scan_detector_tests.dir/tests/port_scan_detector_tests.cpp.o
+.PHONY : tests/port_scan_detector_tests.cpp.o
+
+tests/port_scan_detector_tests.i: tests/port_scan_detector_tests.cpp.i
+.PHONY : tests/port_scan_detector_tests.i
+
+# target to preprocess a source file
+tests/port_scan_detector_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/port_scan_detector_tests.dir/build.make CMakeFiles/port_scan_detector_tests.dir/tests/port_scan_detector_tests.cpp.i
+.PHONY : tests/port_scan_detector_tests.cpp.i
+
+tests/port_scan_detector_tests.s: tests/port_scan_detector_tests.cpp.s
+.PHONY : tests/port_scan_detector_tests.s
+
+# target to generate assembly for a file
+tests/port_scan_detector_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/port_scan_detector_tests.dir/build.make CMakeFiles/port_scan_detector_tests.dir/tests/port_scan_detector_tests.cpp.s
+.PHONY : tests/port_scan_detector_tests.cpp.s
+
+tests/rule_configuration_tests.o: tests/rule_configuration_tests.cpp.o
+.PHONY : tests/rule_configuration_tests.o
+
+# target to build an object file
+tests/rule_configuration_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/tests/rule_configuration_tests.cpp.o
+.PHONY : tests/rule_configuration_tests.cpp.o
+
+tests/rule_configuration_tests.i: tests/rule_configuration_tests.cpp.i
+.PHONY : tests/rule_configuration_tests.i
+
+# target to preprocess a source file
+tests/rule_configuration_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/tests/rule_configuration_tests.cpp.i
+.PHONY : tests/rule_configuration_tests.cpp.i
+
+tests/rule_configuration_tests.s: tests/rule_configuration_tests.cpp.s
+.PHONY : tests/rule_configuration_tests.s
+
+# target to generate assembly for a file
+tests/rule_configuration_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/tests/rule_configuration_tests.cpp.s
+.PHONY : tests/rule_configuration_tests.cpp.s
+
+tests/rule_matching_tests.o: tests/rule_matching_tests.cpp.o
+.PHONY : tests/rule_matching_tests.o
+
+# target to build an object file
+tests/rule_matching_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/tests/rule_matching_tests.cpp.o
+.PHONY : tests/rule_matching_tests.cpp.o
+
+tests/rule_matching_tests.i: tests/rule_matching_tests.cpp.i
+.PHONY : tests/rule_matching_tests.i
+
+# target to preprocess a source file
+tests/rule_matching_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/tests/rule_matching_tests.cpp.i
+.PHONY : tests/rule_matching_tests.cpp.i
+
+tests/rule_matching_tests.s: tests/rule_matching_tests.cpp.s
+.PHONY : tests/rule_matching_tests.s
+
+# target to generate assembly for a file
+tests/rule_matching_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/tests/rule_matching_tests.cpp.s
+.PHONY : tests/rule_matching_tests.cpp.s
+
+tests/rule_parser_tests.o: tests/rule_parser_tests.cpp.o
+.PHONY : tests/rule_parser_tests.o
+
+# target to build an object file
+tests/rule_parser_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/tests/rule_parser_tests.cpp.o
+.PHONY : tests/rule_parser_tests.cpp.o
+
+tests/rule_parser_tests.i: tests/rule_parser_tests.cpp.i
+.PHONY : tests/rule_parser_tests.i
+
+# target to preprocess a source file
+tests/rule_parser_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/tests/rule_parser_tests.cpp.i
+.PHONY : tests/rule_parser_tests.cpp.i
+
+tests/rule_parser_tests.s: tests/rule_parser_tests.cpp.s
+.PHONY : tests/rule_parser_tests.s
+
+# target to generate assembly for a file
+tests/rule_parser_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/tests/rule_parser_tests.cpp.s
+.PHONY : tests/rule_parser_tests.cpp.s
+
+tests/rule_tests.o: tests/rule_tests.cpp.o
+.PHONY : tests/rule_tests.o
+
+# target to build an object file
+tests/rule_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_tests.dir/build.make CMakeFiles/rule_tests.dir/tests/rule_tests.cpp.o
+.PHONY : tests/rule_tests.cpp.o
+
+tests/rule_tests.i: tests/rule_tests.cpp.i
+.PHONY : tests/rule_tests.i
+
+# target to preprocess a source file
+tests/rule_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_tests.dir/build.make CMakeFiles/rule_tests.dir/tests/rule_tests.cpp.i
+.PHONY : tests/rule_tests.cpp.i
+
+tests/rule_tests.s: tests/rule_tests.cpp.s
+.PHONY : tests/rule_tests.s
+
+# target to generate assembly for a file
+tests/rule_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_tests.dir/build.make CMakeFiles/rule_tests.dir/tests/rule_tests.cpp.s
+.PHONY : tests/rule_tests.cpp.s
+
+tests/security_event_tests.o: tests/security_event_tests.cpp.o
+.PHONY : tests/security_event_tests.o
+
+# target to build an object file
+tests/security_event_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_event_tests.dir/build.make CMakeFiles/security_event_tests.dir/tests/security_event_tests.cpp.o
+.PHONY : tests/security_event_tests.cpp.o
+
+tests/security_event_tests.i: tests/security_event_tests.cpp.i
+.PHONY : tests/security_event_tests.i
+
+# target to preprocess a source file
+tests/security_event_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_event_tests.dir/build.make CMakeFiles/security_event_tests.dir/tests/security_event_tests.cpp.i
+.PHONY : tests/security_event_tests.cpp.i
+
+tests/security_event_tests.s: tests/security_event_tests.cpp.s
+.PHONY : tests/security_event_tests.s
+
+# target to generate assembly for a file
+tests/security_event_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_event_tests.dir/build.make CMakeFiles/security_event_tests.dir/tests/security_event_tests.cpp.s
+.PHONY : tests/security_event_tests.cpp.s
+
+tests/security_log_tests.o: tests/security_log_tests.cpp.o
+.PHONY : tests/security_log_tests.o
+
+# target to build an object file
+tests/security_log_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_log_tests.dir/build.make CMakeFiles/security_log_tests.dir/tests/security_log_tests.cpp.o
+.PHONY : tests/security_log_tests.cpp.o
+
+tests/security_log_tests.i: tests/security_log_tests.cpp.i
+.PHONY : tests/security_log_tests.i
+
+# target to preprocess a source file
+tests/security_log_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_log_tests.dir/build.make CMakeFiles/security_log_tests.dir/tests/security_log_tests.cpp.i
+.PHONY : tests/security_log_tests.cpp.i
+
+tests/security_log_tests.s: tests/security_log_tests.cpp.s
+.PHONY : tests/security_log_tests.s
+
+# target to generate assembly for a file
+tests/security_log_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_log_tests.dir/build.make CMakeFiles/security_log_tests.dir/tests/security_log_tests.cpp.s
+.PHONY : tests/security_log_tests.cpp.s
+
+tests/stateful_firewall_tests.o: tests/stateful_firewall_tests.cpp.o
+.PHONY : tests/stateful_firewall_tests.o
+
+# target to build an object file
+tests/stateful_firewall_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/stateful_firewall_tests.dir/build.make CMakeFiles/stateful_firewall_tests.dir/tests/stateful_firewall_tests.cpp.o
+.PHONY : tests/stateful_firewall_tests.cpp.o
+
+tests/stateful_firewall_tests.i: tests/stateful_firewall_tests.cpp.i
+.PHONY : tests/stateful_firewall_tests.i
+
+# target to preprocess a source file
+tests/stateful_firewall_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/stateful_firewall_tests.dir/build.make CMakeFiles/stateful_firewall_tests.dir/tests/stateful_firewall_tests.cpp.i
+.PHONY : tests/stateful_firewall_tests.cpp.i
+
+tests/stateful_firewall_tests.s: tests/stateful_firewall_tests.cpp.s
+.PHONY : tests/stateful_firewall_tests.s
+
+# target to generate assembly for a file
+tests/stateful_firewall_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/stateful_firewall_tests.dir/build.make CMakeFiles/stateful_firewall_tests.dir/tests/stateful_firewall_tests.cpp.s
+.PHONY : tests/stateful_firewall_tests.cpp.s
+
+tests/suspicious_syn_detector_tests.o: tests/suspicious_syn_detector_tests.cpp.o
+.PHONY : tests/suspicious_syn_detector_tests.o
+
+# target to build an object file
+tests/suspicious_syn_detector_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/suspicious_syn_detector_tests.dir/build.make CMakeFiles/suspicious_syn_detector_tests.dir/tests/suspicious_syn_detector_tests.cpp.o
+.PHONY : tests/suspicious_syn_detector_tests.cpp.o
+
+tests/suspicious_syn_detector_tests.i: tests/suspicious_syn_detector_tests.cpp.i
+.PHONY : tests/suspicious_syn_detector_tests.i
+
+# target to preprocess a source file
+tests/suspicious_syn_detector_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/suspicious_syn_detector_tests.dir/build.make CMakeFiles/suspicious_syn_detector_tests.dir/tests/suspicious_syn_detector_tests.cpp.i
+.PHONY : tests/suspicious_syn_detector_tests.cpp.i
+
+tests/suspicious_syn_detector_tests.s: tests/suspicious_syn_detector_tests.cpp.s
+.PHONY : tests/suspicious_syn_detector_tests.s
+
+# target to generate assembly for a file
+tests/suspicious_syn_detector_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/suspicious_syn_detector_tests.dir/build.make CMakeFiles/suspicious_syn_detector_tests.dir/tests/suspicious_syn_detector_tests.cpp.s
+.PHONY : tests/suspicious_syn_detector_tests.cpp.s
+
+tests/tcp_handshake_tests.o: tests/tcp_handshake_tests.cpp.o
+.PHONY : tests/tcp_handshake_tests.o
+
+# target to build an object file
+tests/tcp_handshake_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_handshake_tests.dir/build.make CMakeFiles/tcp_handshake_tests.dir/tests/tcp_handshake_tests.cpp.o
+.PHONY : tests/tcp_handshake_tests.cpp.o
+
+tests/tcp_handshake_tests.i: tests/tcp_handshake_tests.cpp.i
+.PHONY : tests/tcp_handshake_tests.i
+
+# target to preprocess a source file
+tests/tcp_handshake_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_handshake_tests.dir/build.make CMakeFiles/tcp_handshake_tests.dir/tests/tcp_handshake_tests.cpp.i
+.PHONY : tests/tcp_handshake_tests.cpp.i
+
+tests/tcp_handshake_tests.s: tests/tcp_handshake_tests.cpp.s
+.PHONY : tests/tcp_handshake_tests.s
+
+# target to generate assembly for a file
+tests/tcp_handshake_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_handshake_tests.dir/build.make CMakeFiles/tcp_handshake_tests.dir/tests/tcp_handshake_tests.cpp.s
+.PHONY : tests/tcp_handshake_tests.cpp.s
+
+tests/tcp_tests.o: tests/tcp_tests.cpp.o
+.PHONY : tests/tcp_tests.o
+
+# target to build an object file
+tests/tcp_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_tests.dir/build.make CMakeFiles/tcp_tests.dir/tests/tcp_tests.cpp.o
+.PHONY : tests/tcp_tests.cpp.o
+
+tests/tcp_tests.i: tests/tcp_tests.cpp.i
+.PHONY : tests/tcp_tests.i
+
+# target to preprocess a source file
+tests/tcp_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_tests.dir/build.make CMakeFiles/tcp_tests.dir/tests/tcp_tests.cpp.i
+.PHONY : tests/tcp_tests.cpp.i
+
+tests/tcp_tests.s: tests/tcp_tests.cpp.s
+.PHONY : tests/tcp_tests.s
+
+# target to generate assembly for a file
+tests/tcp_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_tests.dir/build.make CMakeFiles/tcp_tests.dir/tests/tcp_tests.cpp.s
+.PHONY : tests/tcp_tests.cpp.s
+
+tests/temporary_block_table_tests.o: tests/temporary_block_table_tests.cpp.o
+.PHONY : tests/temporary_block_table_tests.o
+
+# target to build an object file
+tests/temporary_block_table_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/temporary_block_table_tests.dir/build.make CMakeFiles/temporary_block_table_tests.dir/tests/temporary_block_table_tests.cpp.o
+.PHONY : tests/temporary_block_table_tests.cpp.o
+
+tests/temporary_block_table_tests.i: tests/temporary_block_table_tests.cpp.i
+.PHONY : tests/temporary_block_table_tests.i
+
+# target to preprocess a source file
+tests/temporary_block_table_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/temporary_block_table_tests.dir/build.make CMakeFiles/temporary_block_table_tests.dir/tests/temporary_block_table_tests.cpp.i
+.PHONY : tests/temporary_block_table_tests.cpp.i
+
+tests/temporary_block_table_tests.s: tests/temporary_block_table_tests.cpp.s
+.PHONY : tests/temporary_block_table_tests.s
+
+# target to generate assembly for a file
+tests/temporary_block_table_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/temporary_block_table_tests.dir/build.make CMakeFiles/temporary_block_table_tests.dir/tests/temporary_block_table_tests.cpp.s
+.PHONY : tests/temporary_block_table_tests.cpp.s
+
+tests/traffic_counter_tests.o: tests/traffic_counter_tests.cpp.o
+.PHONY : tests/traffic_counter_tests.o
+
+# target to build an object file
+tests/traffic_counter_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_counter_tests.dir/build.make CMakeFiles/traffic_counter_tests.dir/tests/traffic_counter_tests.cpp.o
+.PHONY : tests/traffic_counter_tests.cpp.o
+
+tests/traffic_counter_tests.i: tests/traffic_counter_tests.cpp.i
+.PHONY : tests/traffic_counter_tests.i
+
+# target to preprocess a source file
+tests/traffic_counter_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_counter_tests.dir/build.make CMakeFiles/traffic_counter_tests.dir/tests/traffic_counter_tests.cpp.i
+.PHONY : tests/traffic_counter_tests.cpp.i
+
+tests/traffic_counter_tests.s: tests/traffic_counter_tests.cpp.s
+.PHONY : tests/traffic_counter_tests.s
+
+# target to generate assembly for a file
+tests/traffic_counter_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_counter_tests.dir/build.make CMakeFiles/traffic_counter_tests.dir/tests/traffic_counter_tests.cpp.s
+.PHONY : tests/traffic_counter_tests.cpp.s
+
+tests/traffic_statistics_tests.o: tests/traffic_statistics_tests.cpp.o
+.PHONY : tests/traffic_statistics_tests.o
+
+# target to build an object file
+tests/traffic_statistics_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_statistics_tests.dir/build.make CMakeFiles/traffic_statistics_tests.dir/tests/traffic_statistics_tests.cpp.o
+.PHONY : tests/traffic_statistics_tests.cpp.o
+
+tests/traffic_statistics_tests.i: tests/traffic_statistics_tests.cpp.i
+.PHONY : tests/traffic_statistics_tests.i
+
+# target to preprocess a source file
+tests/traffic_statistics_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_statistics_tests.dir/build.make CMakeFiles/traffic_statistics_tests.dir/tests/traffic_statistics_tests.cpp.i
+.PHONY : tests/traffic_statistics_tests.cpp.i
+
+tests/traffic_statistics_tests.s: tests/traffic_statistics_tests.cpp.s
+.PHONY : tests/traffic_statistics_tests.s
+
+# target to generate assembly for a file
+tests/traffic_statistics_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_statistics_tests.dir/build.make CMakeFiles/traffic_statistics_tests.dir/tests/traffic_statistics_tests.cpp.s
+.PHONY : tests/traffic_statistics_tests.cpp.s
+
+tests/udp_tests.o: tests/udp_tests.cpp.o
+.PHONY : tests/udp_tests.o
+
+# target to build an object file
+tests/udp_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/udp_tests.dir/build.make CMakeFiles/udp_tests.dir/tests/udp_tests.cpp.o
+.PHONY : tests/udp_tests.cpp.o
+
+tests/udp_tests.i: tests/udp_tests.cpp.i
+.PHONY : tests/udp_tests.i
+
+# target to preprocess a source file
+tests/udp_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/udp_tests.dir/build.make CMakeFiles/udp_tests.dir/tests/udp_tests.cpp.i
+.PHONY : tests/udp_tests.cpp.i
+
+tests/udp_tests.s: tests/udp_tests.cpp.s
+.PHONY : tests/udp_tests.s
+
+# target to generate assembly for a file
+tests/udp_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/udp_tests.dir/build.make CMakeFiles/udp_tests.dir/tests/udp_tests.cpp.s
+.PHONY : tests/udp_tests.cpp.s
 
 # Help Target
 help:
@@ -762,31 +2895,259 @@ help:
 	@echo "... NightlySubmit"
 	@echo "... NightlyTest"
 	@echo "... NightlyUpdate"
+	@echo "... cli_command_tests"
+	@echo "... connection_rate_detector_tests"
+	@echo "... connection_table_tests"
+	@echo "... control_protocol_tests"
+	@echo "... control_socket_tests"
+	@echo "... daemon_lifecycle_tests"
+	@echo "... detection_evaluation_tests"
+	@echo "... detection_pipeline_tests"
 	@echo "... ethernet_tests"
+	@echo "... flow_key_extraction_tests"
+	@echo "... flow_key_tests"
 	@echo "... frame_parser_tests"
+	@echo "... icmp_tests"
 	@echo "... ipv4_tests"
+	@echo "... live_capture_config_tests"
+	@echo "... live_capture_tests"
+	@echo "... pcap_reader_tests"
+	@echo "... policy_manager_tests"
+	@echo "... policy_storage_tests"
+	@echo "... port_scan_detector_tests"
+	@echo "... rule_configuration_tests"
+	@echo "... rule_matching_tests"
+	@echo "... rule_parser_tests"
+	@echo "... rule_tests"
+	@echo "... security_event_tests"
+	@echo "... security_log_tests"
 	@echo "... sentinel"
+	@echo "... sentinel_state"
+	@echo "... sentineld"
+	@echo "... stateful_firewall_tests"
+	@echo "... suspicious_syn_detector_tests"
+	@echo "... tcp_handshake_tests"
+	@echo "... tcp_tests"
+	@echo "... temporary_block_table_tests"
+	@echo "... traffic_counter_tests"
+	@echo "... traffic_statistics_tests"
+	@echo "... udp_tests"
+	@echo "... src/cli_command.o"
+	@echo "... src/cli_command.i"
+	@echo "... src/cli_command.s"
+	@echo "... src/connection_rate_detector.o"
+	@echo "... src/connection_rate_detector.i"
+	@echo "... src/connection_rate_detector.s"
+	@echo "... src/connection_table.o"
+	@echo "... src/connection_table.i"
+	@echo "... src/connection_table.s"
+	@echo "... src/control_client.o"
+	@echo "... src/control_client.i"
+	@echo "... src/control_client.s"
+	@echo "... src/control_io.o"
+	@echo "... src/control_io.i"
+	@echo "... src/control_io.s"
+	@echo "... src/control_protocol.o"
+	@echo "... src/control_protocol.i"
+	@echo "... src/control_protocol.s"
+	@echo "... src/control_server.o"
+	@echo "... src/control_server.i"
+	@echo "... src/control_server.s"
+	@echo "... src/daemon_lifecycle.o"
+	@echo "... src/daemon_lifecycle.i"
+	@echo "... src/daemon_lifecycle.s"
+	@echo "... src/daemon_main.o"
+	@echo "... src/daemon_main.i"
+	@echo "... src/daemon_main.s"
+	@echo "... src/detection_pipeline.o"
+	@echo "... src/detection_pipeline.i"
+	@echo "... src/detection_pipeline.s"
 	@echo "... src/ethernet.o"
 	@echo "... src/ethernet.i"
 	@echo "... src/ethernet.s"
+	@echo "... src/flow_key.o"
+	@echo "... src/flow_key.i"
+	@echo "... src/flow_key.s"
 	@echo "... src/frame_parser.o"
 	@echo "... src/frame_parser.i"
 	@echo "... src/frame_parser.s"
+	@echo "... src/icmp.o"
+	@echo "... src/icmp.i"
+	@echo "... src/icmp.s"
 	@echo "... src/ipv4.o"
 	@echo "... src/ipv4.i"
 	@echo "... src/ipv4.s"
+	@echo "... src/live_capture.o"
+	@echo "... src/live_capture.i"
+	@echo "... src/live_capture.s"
+	@echo "... src/live_capture_loop.o"
+	@echo "... src/live_capture_loop.i"
+	@echo "... src/live_capture_loop.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/pcap_reader.o"
+	@echo "... src/pcap_reader.i"
+	@echo "... src/pcap_reader.s"
+	@echo "... src/policy_manager.o"
+	@echo "... src/policy_manager.i"
+	@echo "... src/policy_manager.s"
+	@echo "... src/policy_storage.o"
+	@echo "... src/policy_storage.i"
+	@echo "... src/policy_storage.s"
+	@echo "... src/port_scan_detector.o"
+	@echo "... src/port_scan_detector.i"
+	@echo "... src/port_scan_detector.s"
+	@echo "... src/rule.o"
+	@echo "... src/rule.i"
+	@echo "... src/rule.s"
+	@echo "... src/rule_parser.o"
+	@echo "... src/rule_parser.i"
+	@echo "... src/rule_parser.s"
+	@echo "... src/rule_store.o"
+	@echo "... src/rule_store.i"
+	@echo "... src/rule_store.s"
+	@echo "... src/security_event.o"
+	@echo "... src/security_event.i"
+	@echo "... src/security_event.s"
+	@echo "... src/security_log.o"
+	@echo "... src/security_log.i"
+	@echo "... src/security_log.s"
+	@echo "... src/stateful_firewall.o"
+	@echo "... src/stateful_firewall.i"
+	@echo "... src/stateful_firewall.s"
+	@echo "... src/stateful_replay.o"
+	@echo "... src/stateful_replay.i"
+	@echo "... src/stateful_replay.s"
+	@echo "... src/suspicious_syn_detector.o"
+	@echo "... src/suspicious_syn_detector.i"
+	@echo "... src/suspicious_syn_detector.s"
+	@echo "... src/tcp.o"
+	@echo "... src/tcp.i"
+	@echo "... src/tcp.s"
+	@echo "... src/tcp_handshake.o"
+	@echo "... src/tcp_handshake.i"
+	@echo "... src/tcp_handshake.s"
+	@echo "... src/tcp_state.o"
+	@echo "... src/tcp_state.i"
+	@echo "... src/tcp_state.s"
+	@echo "... src/temporary_block_table.o"
+	@echo "... src/temporary_block_table.i"
+	@echo "... src/temporary_block_table.s"
+	@echo "... src/traffic_counter.o"
+	@echo "... src/traffic_counter.i"
+	@echo "... src/traffic_counter.s"
+	@echo "... src/traffic_statistics.o"
+	@echo "... src/traffic_statistics.i"
+	@echo "... src/traffic_statistics.s"
+	@echo "... src/udp.o"
+	@echo "... src/udp.i"
+	@echo "... src/udp.s"
+	@echo "... src/unix_socket_listener.o"
+	@echo "... src/unix_socket_listener.i"
+	@echo "... src/unix_socket_listener.s"
+	@echo "... tests/cli_command_tests.o"
+	@echo "... tests/cli_command_tests.i"
+	@echo "... tests/cli_command_tests.s"
+	@echo "... tests/connection_rate_detector_tests.o"
+	@echo "... tests/connection_rate_detector_tests.i"
+	@echo "... tests/connection_rate_detector_tests.s"
+	@echo "... tests/connection_table_tests.o"
+	@echo "... tests/connection_table_tests.i"
+	@echo "... tests/connection_table_tests.s"
+	@echo "... tests/control_protocol_tests.o"
+	@echo "... tests/control_protocol_tests.i"
+	@echo "... tests/control_protocol_tests.s"
+	@echo "... tests/control_socket_tests.o"
+	@echo "... tests/control_socket_tests.i"
+	@echo "... tests/control_socket_tests.s"
+	@echo "... tests/daemon_lifecycle_tests.o"
+	@echo "... tests/daemon_lifecycle_tests.i"
+	@echo "... tests/daemon_lifecycle_tests.s"
+	@echo "... tests/detection_evaluation_tests.o"
+	@echo "... tests/detection_evaluation_tests.i"
+	@echo "... tests/detection_evaluation_tests.s"
+	@echo "... tests/detection_pipeline_tests.o"
+	@echo "... tests/detection_pipeline_tests.i"
+	@echo "... tests/detection_pipeline_tests.s"
 	@echo "... tests/ethernet_tests.o"
 	@echo "... tests/ethernet_tests.i"
 	@echo "... tests/ethernet_tests.s"
+	@echo "... tests/flow_key_extraction_tests.o"
+	@echo "... tests/flow_key_extraction_tests.i"
+	@echo "... tests/flow_key_extraction_tests.s"
+	@echo "... tests/flow_key_tests.o"
+	@echo "... tests/flow_key_tests.i"
+	@echo "... tests/flow_key_tests.s"
 	@echo "... tests/frame_parser_tests.o"
 	@echo "... tests/frame_parser_tests.i"
 	@echo "... tests/frame_parser_tests.s"
+	@echo "... tests/icmp_tests.o"
+	@echo "... tests/icmp_tests.i"
+	@echo "... tests/icmp_tests.s"
 	@echo "... tests/ipv4_tests.o"
 	@echo "... tests/ipv4_tests.i"
 	@echo "... tests/ipv4_tests.s"
+	@echo "... tests/live_capture_config_tests.o"
+	@echo "... tests/live_capture_config_tests.i"
+	@echo "... tests/live_capture_config_tests.s"
+	@echo "... tests/live_capture_tests.o"
+	@echo "... tests/live_capture_tests.i"
+	@echo "... tests/live_capture_tests.s"
+	@echo "... tests/pcap_reader_tests.o"
+	@echo "... tests/pcap_reader_tests.i"
+	@echo "... tests/pcap_reader_tests.s"
+	@echo "... tests/policy_manager_tests.o"
+	@echo "... tests/policy_manager_tests.i"
+	@echo "... tests/policy_manager_tests.s"
+	@echo "... tests/policy_storage_tests.o"
+	@echo "... tests/policy_storage_tests.i"
+	@echo "... tests/policy_storage_tests.s"
+	@echo "... tests/port_scan_detector_tests.o"
+	@echo "... tests/port_scan_detector_tests.i"
+	@echo "... tests/port_scan_detector_tests.s"
+	@echo "... tests/rule_configuration_tests.o"
+	@echo "... tests/rule_configuration_tests.i"
+	@echo "... tests/rule_configuration_tests.s"
+	@echo "... tests/rule_matching_tests.o"
+	@echo "... tests/rule_matching_tests.i"
+	@echo "... tests/rule_matching_tests.s"
+	@echo "... tests/rule_parser_tests.o"
+	@echo "... tests/rule_parser_tests.i"
+	@echo "... tests/rule_parser_tests.s"
+	@echo "... tests/rule_tests.o"
+	@echo "... tests/rule_tests.i"
+	@echo "... tests/rule_tests.s"
+	@echo "... tests/security_event_tests.o"
+	@echo "... tests/security_event_tests.i"
+	@echo "... tests/security_event_tests.s"
+	@echo "... tests/security_log_tests.o"
+	@echo "... tests/security_log_tests.i"
+	@echo "... tests/security_log_tests.s"
+	@echo "... tests/stateful_firewall_tests.o"
+	@echo "... tests/stateful_firewall_tests.i"
+	@echo "... tests/stateful_firewall_tests.s"
+	@echo "... tests/suspicious_syn_detector_tests.o"
+	@echo "... tests/suspicious_syn_detector_tests.i"
+	@echo "... tests/suspicious_syn_detector_tests.s"
+	@echo "... tests/tcp_handshake_tests.o"
+	@echo "... tests/tcp_handshake_tests.i"
+	@echo "... tests/tcp_handshake_tests.s"
+	@echo "... tests/tcp_tests.o"
+	@echo "... tests/tcp_tests.i"
+	@echo "... tests/tcp_tests.s"
+	@echo "... tests/temporary_block_table_tests.o"
+	@echo "... tests/temporary_block_table_tests.i"
+	@echo "... tests/temporary_block_table_tests.s"
+	@echo "... tests/traffic_counter_tests.o"
+	@echo "... tests/traffic_counter_tests.i"
+	@echo "... tests/traffic_counter_tests.s"
+	@echo "... tests/traffic_statistics_tests.o"
+	@echo "... tests/traffic_statistics_tests.i"
+	@echo "... tests/traffic_statistics_tests.s"
+	@echo "... tests/udp_tests.o"
+	@echo "... tests/udp_tests.i"
+	@echo "... tests/udp_tests.s"
 .PHONY : help
 
 

@@ -1,0 +1,3 @@
+# default
+default block
+allow udp from any to any

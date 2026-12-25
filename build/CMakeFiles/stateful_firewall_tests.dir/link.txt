@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/stateful_firewall_tests.dir/link.d CMakeFiles/stateful_firewall_tests.dir/tests/stateful_firewall_tests.cpp.o -o stateful_firewall_tests  libsentinel_state.a

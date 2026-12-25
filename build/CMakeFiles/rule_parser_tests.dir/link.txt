@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/rule_parser_tests.dir/link.d CMakeFiles/rule_parser_tests.dir/tests/rule_parser_tests.cpp.o CMakeFiles/rule_parser_tests.dir/src/rule_parser.cpp.o CMakeFiles/rule_parser_tests.dir/src/rule.cpp.o -o rule_parser_tests

@@ -1,0 +1,2 @@
+default block
+allow udp from 192.168.0.0/24 to 192.168.0.199 destination-port 53

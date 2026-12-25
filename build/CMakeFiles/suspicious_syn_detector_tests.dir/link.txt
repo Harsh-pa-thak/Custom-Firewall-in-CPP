@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/suspicious_syn_detector_tests.dir/link.d CMakeFiles/suspicious_syn_detector_tests.dir/tests/suspicious_syn_detector_tests.cpp.o -o suspicious_syn_detector_tests  libsentinel_state.a

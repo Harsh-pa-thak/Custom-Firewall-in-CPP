@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/traffic_counter_tests.dir/link.d CMakeFiles/traffic_counter_tests.dir/tests/traffic_counter_tests.cpp.o -o traffic_counter_tests  libsentinel_state.a

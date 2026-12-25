@@ -63,17 +63,83 @@ CMAKE_BINARY_DIR = /home/anafterburner/Code/Firewall/build
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
+all: CMakeFiles/sentinel_state.dir/all
 all: CMakeFiles/sentinel.dir/all
+all: CMakeFiles/sentineld.dir/all
+all: CMakeFiles/daemon_lifecycle_tests.dir/all
+all: CMakeFiles/cli_command_tests.dir/all
+all: CMakeFiles/control_protocol_tests.dir/all
+all: CMakeFiles/control_socket_tests.dir/all
+all: CMakeFiles/policy_manager_tests.dir/all
+all: CMakeFiles/policy_storage_tests.dir/all
+all: CMakeFiles/stateful_firewall_tests.dir/all
+all: CMakeFiles/security_event_tests.dir/all
+all: CMakeFiles/security_log_tests.dir/all
+all: CMakeFiles/traffic_statistics_tests.dir/all
+all: CMakeFiles/traffic_counter_tests.dir/all
+all: CMakeFiles/port_scan_detector_tests.dir/all
+all: CMakeFiles/suspicious_syn_detector_tests.dir/all
+all: CMakeFiles/connection_rate_detector_tests.dir/all
+all: CMakeFiles/detection_pipeline_tests.dir/all
+all: CMakeFiles/temporary_block_table_tests.dir/all
+all: CMakeFiles/detection_evaluation_tests.dir/all
+all: CMakeFiles/tcp_handshake_tests.dir/all
+all: CMakeFiles/connection_table_tests.dir/all
+all: CMakeFiles/flow_key_tests.dir/all
+all: CMakeFiles/flow_key_extraction_tests.dir/all
+all: CMakeFiles/rule_configuration_tests.dir/all
+all: CMakeFiles/rule_parser_tests.dir/all
+all: CMakeFiles/rule_tests.dir/all
+all: CMakeFiles/rule_matching_tests.dir/all
 all: CMakeFiles/ipv4_tests.dir/all
 all: CMakeFiles/ethernet_tests.dir/all
 all: CMakeFiles/frame_parser_tests.dir/all
+all: CMakeFiles/tcp_tests.dir/all
+all: CMakeFiles/udp_tests.dir/all
+all: CMakeFiles/icmp_tests.dir/all
+all: CMakeFiles/live_capture_tests.dir/all
+all: CMakeFiles/live_capture_config_tests.dir/all
+all: CMakeFiles/pcap_reader_tests.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
+codegen: CMakeFiles/sentinel_state.dir/codegen
 codegen: CMakeFiles/sentinel.dir/codegen
+codegen: CMakeFiles/sentineld.dir/codegen
+codegen: CMakeFiles/daemon_lifecycle_tests.dir/codegen
+codegen: CMakeFiles/cli_command_tests.dir/codegen
+codegen: CMakeFiles/control_protocol_tests.dir/codegen
+codegen: CMakeFiles/control_socket_tests.dir/codegen
+codegen: CMakeFiles/policy_manager_tests.dir/codegen
+codegen: CMakeFiles/policy_storage_tests.dir/codegen
+codegen: CMakeFiles/stateful_firewall_tests.dir/codegen
+codegen: CMakeFiles/security_event_tests.dir/codegen
+codegen: CMakeFiles/security_log_tests.dir/codegen
+codegen: CMakeFiles/traffic_statistics_tests.dir/codegen
+codegen: CMakeFiles/traffic_counter_tests.dir/codegen
+codegen: CMakeFiles/port_scan_detector_tests.dir/codegen
+codegen: CMakeFiles/suspicious_syn_detector_tests.dir/codegen
+codegen: CMakeFiles/connection_rate_detector_tests.dir/codegen
+codegen: CMakeFiles/detection_pipeline_tests.dir/codegen
+codegen: CMakeFiles/temporary_block_table_tests.dir/codegen
+codegen: CMakeFiles/detection_evaluation_tests.dir/codegen
+codegen: CMakeFiles/tcp_handshake_tests.dir/codegen
+codegen: CMakeFiles/connection_table_tests.dir/codegen
+codegen: CMakeFiles/flow_key_tests.dir/codegen
+codegen: CMakeFiles/flow_key_extraction_tests.dir/codegen
+codegen: CMakeFiles/rule_configuration_tests.dir/codegen
+codegen: CMakeFiles/rule_parser_tests.dir/codegen
+codegen: CMakeFiles/rule_tests.dir/codegen
+codegen: CMakeFiles/rule_matching_tests.dir/codegen
 codegen: CMakeFiles/ipv4_tests.dir/codegen
 codegen: CMakeFiles/ethernet_tests.dir/codegen
 codegen: CMakeFiles/frame_parser_tests.dir/codegen
+codegen: CMakeFiles/tcp_tests.dir/codegen
+codegen: CMakeFiles/udp_tests.dir/codegen
+codegen: CMakeFiles/icmp_tests.dir/codegen
+codegen: CMakeFiles/live_capture_tests.dir/codegen
+codegen: CMakeFiles/live_capture_config_tests.dir/codegen
+codegen: CMakeFiles/pcap_reader_tests.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -81,7 +147,9 @@ preinstall:
 .PHONY : preinstall
 
 # The main recursive "clean" target.
+clean: CMakeFiles/sentinel_state.dir/clean
 clean: CMakeFiles/sentinel.dir/clean
+clean: CMakeFiles/sentineld.dir/clean
 clean: CMakeFiles/Experimental.dir/clean
 clean: CMakeFiles/Nightly.dir/clean
 clean: CMakeFiles/Continuous.dir/clean
@@ -110,24 +178,87 @@ clean: CMakeFiles/ContinuousTest.dir/clean
 clean: CMakeFiles/ContinuousCoverage.dir/clean
 clean: CMakeFiles/ContinuousMemCheck.dir/clean
 clean: CMakeFiles/ContinuousSubmit.dir/clean
+clean: CMakeFiles/daemon_lifecycle_tests.dir/clean
+clean: CMakeFiles/cli_command_tests.dir/clean
+clean: CMakeFiles/control_protocol_tests.dir/clean
+clean: CMakeFiles/control_socket_tests.dir/clean
+clean: CMakeFiles/policy_manager_tests.dir/clean
+clean: CMakeFiles/policy_storage_tests.dir/clean
+clean: CMakeFiles/stateful_firewall_tests.dir/clean
+clean: CMakeFiles/security_event_tests.dir/clean
+clean: CMakeFiles/security_log_tests.dir/clean
+clean: CMakeFiles/traffic_statistics_tests.dir/clean
+clean: CMakeFiles/traffic_counter_tests.dir/clean
+clean: CMakeFiles/port_scan_detector_tests.dir/clean
+clean: CMakeFiles/suspicious_syn_detector_tests.dir/clean
+clean: CMakeFiles/connection_rate_detector_tests.dir/clean
+clean: CMakeFiles/detection_pipeline_tests.dir/clean
+clean: CMakeFiles/temporary_block_table_tests.dir/clean
+clean: CMakeFiles/detection_evaluation_tests.dir/clean
+clean: CMakeFiles/tcp_handshake_tests.dir/clean
+clean: CMakeFiles/connection_table_tests.dir/clean
+clean: CMakeFiles/flow_key_tests.dir/clean
+clean: CMakeFiles/flow_key_extraction_tests.dir/clean
+clean: CMakeFiles/rule_configuration_tests.dir/clean
+clean: CMakeFiles/rule_parser_tests.dir/clean
+clean: CMakeFiles/rule_tests.dir/clean
+clean: CMakeFiles/rule_matching_tests.dir/clean
 clean: CMakeFiles/ipv4_tests.dir/clean
 clean: CMakeFiles/ethernet_tests.dir/clean
 clean: CMakeFiles/frame_parser_tests.dir/clean
+clean: CMakeFiles/tcp_tests.dir/clean
+clean: CMakeFiles/udp_tests.dir/clean
+clean: CMakeFiles/icmp_tests.dir/clean
+clean: CMakeFiles/live_capture_tests.dir/clean
+clean: CMakeFiles/live_capture_config_tests.dir/clean
+clean: CMakeFiles/pcap_reader_tests.dir/clean
 .PHONY : clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/sentinel_state.dir
+
+# All Build rule for target.
+CMakeFiles/sentinel_state.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=69,70,71,72,73,74,75,76,77,78,79,80,81 "Built target sentinel_state"
+.PHONY : CMakeFiles/sentinel_state.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/sentinel_state.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 13
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/sentinel_state.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/sentinel_state.dir/rule
+
+# Convenience name for target.
+sentinel_state: CMakeFiles/sentinel_state.dir/rule
+.PHONY : sentinel_state
+
+# codegen rule for target.
+CMakeFiles/sentinel_state.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=69,70,71,72,73,74,75,76,77,78,79,80,81 "Finished codegen for target sentinel_state"
+.PHONY : CMakeFiles/sentinel_state.dir/codegen
+
+# clean rule for target.
+CMakeFiles/sentinel_state.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_state.dir/build.make CMakeFiles/sentinel_state.dir/clean
+.PHONY : CMakeFiles/sentinel_state.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/sentinel.dir
 
 # All Build rule for target.
-CMakeFiles/sentinel.dir/all:
+CMakeFiles/sentinel.dir/all: CMakeFiles/sentinel_state.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=12,13,14,15,16 "Built target sentinel"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=62,63,64,65,66,67,68 "Built target sentinel"
 .PHONY : CMakeFiles/sentinel.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/sentinel.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 5
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 20
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/sentinel.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
 .PHONY : CMakeFiles/sentinel.dir/rule
@@ -139,13 +270,45 @@ sentinel: CMakeFiles/sentinel.dir/rule
 # codegen rule for target.
 CMakeFiles/sentinel.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=12,13,14,15,16 "Finished codegen for target sentinel"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=62,63,64,65,66,67,68 "Finished codegen for target sentinel"
 .PHONY : CMakeFiles/sentinel.dir/codegen
 
 # clean rule for target.
 CMakeFiles/sentinel.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel.dir/build.make CMakeFiles/sentinel.dir/clean
 .PHONY : CMakeFiles/sentinel.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/sentineld.dir
+
+# All Build rule for target.
+CMakeFiles/sentineld.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=82,83,84,85,86,87,88 "Built target sentineld"
+.PHONY : CMakeFiles/sentineld.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/sentineld.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 20
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/sentineld.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/sentineld.dir/rule
+
+# Convenience name for target.
+sentineld: CMakeFiles/sentineld.dir/rule
+.PHONY : sentineld
+
+# codegen rule for target.
+CMakeFiles/sentineld.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=82,83,84,85,86,87,88 "Finished codegen for target sentineld"
+.PHONY : CMakeFiles/sentineld.dir/codegen
+
+# clean rule for target.
+CMakeFiles/sentineld.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/clean
+.PHONY : CMakeFiles/sentineld.dir/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/Experimental.dir
@@ -1044,18 +1207,818 @@ CMakeFiles/ContinuousSubmit.dir/clean:
 .PHONY : CMakeFiles/ContinuousSubmit.dir/clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/daemon_lifecycle_tests.dir
+
+# All Build rule for target.
+CMakeFiles/daemon_lifecycle_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/daemon_lifecycle_tests.dir/build.make CMakeFiles/daemon_lifecycle_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/daemon_lifecycle_tests.dir/build.make CMakeFiles/daemon_lifecycle_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=12 "Built target daemon_lifecycle_tests"
+.PHONY : CMakeFiles/daemon_lifecycle_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/daemon_lifecycle_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 1
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/daemon_lifecycle_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/daemon_lifecycle_tests.dir/rule
+
+# Convenience name for target.
+daemon_lifecycle_tests: CMakeFiles/daemon_lifecycle_tests.dir/rule
+.PHONY : daemon_lifecycle_tests
+
+# codegen rule for target.
+CMakeFiles/daemon_lifecycle_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/daemon_lifecycle_tests.dir/build.make CMakeFiles/daemon_lifecycle_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=12 "Finished codegen for target daemon_lifecycle_tests"
+.PHONY : CMakeFiles/daemon_lifecycle_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/daemon_lifecycle_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/daemon_lifecycle_tests.dir/build.make CMakeFiles/daemon_lifecycle_tests.dir/clean
+.PHONY : CMakeFiles/daemon_lifecycle_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/cli_command_tests.dir
+
+# All Build rule for target.
+CMakeFiles/cli_command_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cli_command_tests.dir/build.make CMakeFiles/cli_command_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cli_command_tests.dir/build.make CMakeFiles/cli_command_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=1 "Built target cli_command_tests"
+.PHONY : CMakeFiles/cli_command_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/cli_command_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 1
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/cli_command_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/cli_command_tests.dir/rule
+
+# Convenience name for target.
+cli_command_tests: CMakeFiles/cli_command_tests.dir/rule
+.PHONY : cli_command_tests
+
+# codegen rule for target.
+CMakeFiles/cli_command_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cli_command_tests.dir/build.make CMakeFiles/cli_command_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=1 "Finished codegen for target cli_command_tests"
+.PHONY : CMakeFiles/cli_command_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/cli_command_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/cli_command_tests.dir/build.make CMakeFiles/cli_command_tests.dir/clean
+.PHONY : CMakeFiles/cli_command_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/control_protocol_tests.dir
+
+# All Build rule for target.
+CMakeFiles/control_protocol_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=5,6 "Built target control_protocol_tests"
+.PHONY : CMakeFiles/control_protocol_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/control_protocol_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/control_protocol_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/control_protocol_tests.dir/rule
+
+# Convenience name for target.
+control_protocol_tests: CMakeFiles/control_protocol_tests.dir/rule
+.PHONY : control_protocol_tests
+
+# codegen rule for target.
+CMakeFiles/control_protocol_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=5,6 "Finished codegen for target control_protocol_tests"
+.PHONY : CMakeFiles/control_protocol_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/control_protocol_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/clean
+.PHONY : CMakeFiles/control_protocol_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/control_socket_tests.dir
+
+# All Build rule for target.
+CMakeFiles/control_socket_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=7,8,9,10,11 "Built target control_socket_tests"
+.PHONY : CMakeFiles/control_socket_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/control_socket_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 5
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/control_socket_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/control_socket_tests.dir/rule
+
+# Convenience name for target.
+control_socket_tests: CMakeFiles/control_socket_tests.dir/rule
+.PHONY : control_socket_tests
+
+# codegen rule for target.
+CMakeFiles/control_socket_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=7,8,9,10,11 "Finished codegen for target control_socket_tests"
+.PHONY : CMakeFiles/control_socket_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/control_socket_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/clean
+.PHONY : CMakeFiles/control_socket_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/policy_manager_tests.dir
+
+# All Build rule for target.
+CMakeFiles/policy_manager_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=39,40,41 "Built target policy_manager_tests"
+.PHONY : CMakeFiles/policy_manager_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/policy_manager_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 16
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/policy_manager_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/policy_manager_tests.dir/rule
+
+# Convenience name for target.
+policy_manager_tests: CMakeFiles/policy_manager_tests.dir/rule
+.PHONY : policy_manager_tests
+
+# codegen rule for target.
+CMakeFiles/policy_manager_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=39,40,41 "Finished codegen for target policy_manager_tests"
+.PHONY : CMakeFiles/policy_manager_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/policy_manager_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_manager_tests.dir/build.make CMakeFiles/policy_manager_tests.dir/clean
+.PHONY : CMakeFiles/policy_manager_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/policy_storage_tests.dir
+
+# All Build rule for target.
+CMakeFiles/policy_storage_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=42,43,44,45 "Built target policy_storage_tests"
+.PHONY : CMakeFiles/policy_storage_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/policy_storage_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 17
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/policy_storage_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/policy_storage_tests.dir/rule
+
+# Convenience name for target.
+policy_storage_tests: CMakeFiles/policy_storage_tests.dir/rule
+.PHONY : policy_storage_tests
+
+# codegen rule for target.
+CMakeFiles/policy_storage_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=42,43,44,45 "Finished codegen for target policy_storage_tests"
+.PHONY : CMakeFiles/policy_storage_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/policy_storage_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/policy_storage_tests.dir/build.make CMakeFiles/policy_storage_tests.dir/clean
+.PHONY : CMakeFiles/policy_storage_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/stateful_firewall_tests.dir
+
+# All Build rule for target.
+CMakeFiles/stateful_firewall_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/stateful_firewall_tests.dir/build.make CMakeFiles/stateful_firewall_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/stateful_firewall_tests.dir/build.make CMakeFiles/stateful_firewall_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=89 "Built target stateful_firewall_tests"
+.PHONY : CMakeFiles/stateful_firewall_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/stateful_firewall_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 14
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/stateful_firewall_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/stateful_firewall_tests.dir/rule
+
+# Convenience name for target.
+stateful_firewall_tests: CMakeFiles/stateful_firewall_tests.dir/rule
+.PHONY : stateful_firewall_tests
+
+# codegen rule for target.
+CMakeFiles/stateful_firewall_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/stateful_firewall_tests.dir/build.make CMakeFiles/stateful_firewall_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=89 "Finished codegen for target stateful_firewall_tests"
+.PHONY : CMakeFiles/stateful_firewall_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/stateful_firewall_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/stateful_firewall_tests.dir/build.make CMakeFiles/stateful_firewall_tests.dir/clean
+.PHONY : CMakeFiles/stateful_firewall_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/security_event_tests.dir
+
+# All Build rule for target.
+CMakeFiles/security_event_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_event_tests.dir/build.make CMakeFiles/security_event_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_event_tests.dir/build.make CMakeFiles/security_event_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=60 "Built target security_event_tests"
+.PHONY : CMakeFiles/security_event_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/security_event_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 14
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/security_event_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/security_event_tests.dir/rule
+
+# Convenience name for target.
+security_event_tests: CMakeFiles/security_event_tests.dir/rule
+.PHONY : security_event_tests
+
+# codegen rule for target.
+CMakeFiles/security_event_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_event_tests.dir/build.make CMakeFiles/security_event_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=60 "Finished codegen for target security_event_tests"
+.PHONY : CMakeFiles/security_event_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/security_event_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_event_tests.dir/build.make CMakeFiles/security_event_tests.dir/clean
+.PHONY : CMakeFiles/security_event_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/security_log_tests.dir
+
+# All Build rule for target.
+CMakeFiles/security_log_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_log_tests.dir/build.make CMakeFiles/security_log_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_log_tests.dir/build.make CMakeFiles/security_log_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=61 "Built target security_log_tests"
+.PHONY : CMakeFiles/security_log_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/security_log_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 14
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/security_log_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/security_log_tests.dir/rule
+
+# Convenience name for target.
+security_log_tests: CMakeFiles/security_log_tests.dir/rule
+.PHONY : security_log_tests
+
+# codegen rule for target.
+CMakeFiles/security_log_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_log_tests.dir/build.make CMakeFiles/security_log_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=61 "Finished codegen for target security_log_tests"
+.PHONY : CMakeFiles/security_log_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/security_log_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/security_log_tests.dir/build.make CMakeFiles/security_log_tests.dir/clean
+.PHONY : CMakeFiles/security_log_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/traffic_statistics_tests.dir
+
+# All Build rule for target.
+CMakeFiles/traffic_statistics_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_statistics_tests.dir/build.make CMakeFiles/traffic_statistics_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_statistics_tests.dir/build.make CMakeFiles/traffic_statistics_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=97,98 "Built target traffic_statistics_tests"
+.PHONY : CMakeFiles/traffic_statistics_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/traffic_statistics_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 15
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/traffic_statistics_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/traffic_statistics_tests.dir/rule
+
+# Convenience name for target.
+traffic_statistics_tests: CMakeFiles/traffic_statistics_tests.dir/rule
+.PHONY : traffic_statistics_tests
+
+# codegen rule for target.
+CMakeFiles/traffic_statistics_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_statistics_tests.dir/build.make CMakeFiles/traffic_statistics_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=97,98 "Finished codegen for target traffic_statistics_tests"
+.PHONY : CMakeFiles/traffic_statistics_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/traffic_statistics_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_statistics_tests.dir/build.make CMakeFiles/traffic_statistics_tests.dir/clean
+.PHONY : CMakeFiles/traffic_statistics_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/traffic_counter_tests.dir
+
+# All Build rule for target.
+CMakeFiles/traffic_counter_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_counter_tests.dir/build.make CMakeFiles/traffic_counter_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_counter_tests.dir/build.make CMakeFiles/traffic_counter_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=96 "Built target traffic_counter_tests"
+.PHONY : CMakeFiles/traffic_counter_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/traffic_counter_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 14
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/traffic_counter_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/traffic_counter_tests.dir/rule
+
+# Convenience name for target.
+traffic_counter_tests: CMakeFiles/traffic_counter_tests.dir/rule
+.PHONY : traffic_counter_tests
+
+# codegen rule for target.
+CMakeFiles/traffic_counter_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_counter_tests.dir/build.make CMakeFiles/traffic_counter_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=96 "Finished codegen for target traffic_counter_tests"
+.PHONY : CMakeFiles/traffic_counter_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/traffic_counter_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/traffic_counter_tests.dir/build.make CMakeFiles/traffic_counter_tests.dir/clean
+.PHONY : CMakeFiles/traffic_counter_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/port_scan_detector_tests.dir
+
+# All Build rule for target.
+CMakeFiles/port_scan_detector_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/port_scan_detector_tests.dir/build.make CMakeFiles/port_scan_detector_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/port_scan_detector_tests.dir/build.make CMakeFiles/port_scan_detector_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=46 "Built target port_scan_detector_tests"
+.PHONY : CMakeFiles/port_scan_detector_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/port_scan_detector_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 14
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/port_scan_detector_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/port_scan_detector_tests.dir/rule
+
+# Convenience name for target.
+port_scan_detector_tests: CMakeFiles/port_scan_detector_tests.dir/rule
+.PHONY : port_scan_detector_tests
+
+# codegen rule for target.
+CMakeFiles/port_scan_detector_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/port_scan_detector_tests.dir/build.make CMakeFiles/port_scan_detector_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=46 "Finished codegen for target port_scan_detector_tests"
+.PHONY : CMakeFiles/port_scan_detector_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/port_scan_detector_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/port_scan_detector_tests.dir/build.make CMakeFiles/port_scan_detector_tests.dir/clean
+.PHONY : CMakeFiles/port_scan_detector_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/suspicious_syn_detector_tests.dir
+
+# All Build rule for target.
+CMakeFiles/suspicious_syn_detector_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/suspicious_syn_detector_tests.dir/build.make CMakeFiles/suspicious_syn_detector_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/suspicious_syn_detector_tests.dir/build.make CMakeFiles/suspicious_syn_detector_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=90 "Built target suspicious_syn_detector_tests"
+.PHONY : CMakeFiles/suspicious_syn_detector_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/suspicious_syn_detector_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 14
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/suspicious_syn_detector_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/suspicious_syn_detector_tests.dir/rule
+
+# Convenience name for target.
+suspicious_syn_detector_tests: CMakeFiles/suspicious_syn_detector_tests.dir/rule
+.PHONY : suspicious_syn_detector_tests
+
+# codegen rule for target.
+CMakeFiles/suspicious_syn_detector_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/suspicious_syn_detector_tests.dir/build.make CMakeFiles/suspicious_syn_detector_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=90 "Finished codegen for target suspicious_syn_detector_tests"
+.PHONY : CMakeFiles/suspicious_syn_detector_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/suspicious_syn_detector_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/suspicious_syn_detector_tests.dir/build.make CMakeFiles/suspicious_syn_detector_tests.dir/clean
+.PHONY : CMakeFiles/suspicious_syn_detector_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/connection_rate_detector_tests.dir
+
+# All Build rule for target.
+CMakeFiles/connection_rate_detector_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_rate_detector_tests.dir/build.make CMakeFiles/connection_rate_detector_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_rate_detector_tests.dir/build.make CMakeFiles/connection_rate_detector_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=2,3 "Built target connection_rate_detector_tests"
+.PHONY : CMakeFiles/connection_rate_detector_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/connection_rate_detector_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 15
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/connection_rate_detector_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/connection_rate_detector_tests.dir/rule
+
+# Convenience name for target.
+connection_rate_detector_tests: CMakeFiles/connection_rate_detector_tests.dir/rule
+.PHONY : connection_rate_detector_tests
+
+# codegen rule for target.
+CMakeFiles/connection_rate_detector_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_rate_detector_tests.dir/build.make CMakeFiles/connection_rate_detector_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=2,3 "Finished codegen for target connection_rate_detector_tests"
+.PHONY : CMakeFiles/connection_rate_detector_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/connection_rate_detector_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_rate_detector_tests.dir/build.make CMakeFiles/connection_rate_detector_tests.dir/clean
+.PHONY : CMakeFiles/connection_rate_detector_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/detection_pipeline_tests.dir
+
+# All Build rule for target.
+CMakeFiles/detection_pipeline_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_pipeline_tests.dir/build.make CMakeFiles/detection_pipeline_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_pipeline_tests.dir/build.make CMakeFiles/detection_pipeline_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=15 "Built target detection_pipeline_tests"
+.PHONY : CMakeFiles/detection_pipeline_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/detection_pipeline_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 14
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/detection_pipeline_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/detection_pipeline_tests.dir/rule
+
+# Convenience name for target.
+detection_pipeline_tests: CMakeFiles/detection_pipeline_tests.dir/rule
+.PHONY : detection_pipeline_tests
+
+# codegen rule for target.
+CMakeFiles/detection_pipeline_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_pipeline_tests.dir/build.make CMakeFiles/detection_pipeline_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=15 "Finished codegen for target detection_pipeline_tests"
+.PHONY : CMakeFiles/detection_pipeline_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/detection_pipeline_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_pipeline_tests.dir/build.make CMakeFiles/detection_pipeline_tests.dir/clean
+.PHONY : CMakeFiles/detection_pipeline_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/temporary_block_table_tests.dir
+
+# All Build rule for target.
+CMakeFiles/temporary_block_table_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/temporary_block_table_tests.dir/build.make CMakeFiles/temporary_block_table_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/temporary_block_table_tests.dir/build.make CMakeFiles/temporary_block_table_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=95 "Built target temporary_block_table_tests"
+.PHONY : CMakeFiles/temporary_block_table_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/temporary_block_table_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 14
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/temporary_block_table_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/temporary_block_table_tests.dir/rule
+
+# Convenience name for target.
+temporary_block_table_tests: CMakeFiles/temporary_block_table_tests.dir/rule
+.PHONY : temporary_block_table_tests
+
+# codegen rule for target.
+CMakeFiles/temporary_block_table_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/temporary_block_table_tests.dir/build.make CMakeFiles/temporary_block_table_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=95 "Finished codegen for target temporary_block_table_tests"
+.PHONY : CMakeFiles/temporary_block_table_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/temporary_block_table_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/temporary_block_table_tests.dir/build.make CMakeFiles/temporary_block_table_tests.dir/clean
+.PHONY : CMakeFiles/temporary_block_table_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/detection_evaluation_tests.dir
+
+# All Build rule for target.
+CMakeFiles/detection_evaluation_tests.dir/all: CMakeFiles/sentinel_state.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_evaluation_tests.dir/build.make CMakeFiles/detection_evaluation_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_evaluation_tests.dir/build.make CMakeFiles/detection_evaluation_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=13,14 "Built target detection_evaluation_tests"
+.PHONY : CMakeFiles/detection_evaluation_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/detection_evaluation_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 15
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/detection_evaluation_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/detection_evaluation_tests.dir/rule
+
+# Convenience name for target.
+detection_evaluation_tests: CMakeFiles/detection_evaluation_tests.dir/rule
+.PHONY : detection_evaluation_tests
+
+# codegen rule for target.
+CMakeFiles/detection_evaluation_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_evaluation_tests.dir/build.make CMakeFiles/detection_evaluation_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=13,14 "Finished codegen for target detection_evaluation_tests"
+.PHONY : CMakeFiles/detection_evaluation_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/detection_evaluation_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/detection_evaluation_tests.dir/build.make CMakeFiles/detection_evaluation_tests.dir/clean
+.PHONY : CMakeFiles/detection_evaluation_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/tcp_handshake_tests.dir
+
+# All Build rule for target.
+CMakeFiles/tcp_handshake_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_handshake_tests.dir/build.make CMakeFiles/tcp_handshake_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_handshake_tests.dir/build.make CMakeFiles/tcp_handshake_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=91,92 "Built target tcp_handshake_tests"
+.PHONY : CMakeFiles/tcp_handshake_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/tcp_handshake_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/tcp_handshake_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/tcp_handshake_tests.dir/rule
+
+# Convenience name for target.
+tcp_handshake_tests: CMakeFiles/tcp_handshake_tests.dir/rule
+.PHONY : tcp_handshake_tests
+
+# codegen rule for target.
+CMakeFiles/tcp_handshake_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_handshake_tests.dir/build.make CMakeFiles/tcp_handshake_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=91,92 "Finished codegen for target tcp_handshake_tests"
+.PHONY : CMakeFiles/tcp_handshake_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/tcp_handshake_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_handshake_tests.dir/build.make CMakeFiles/tcp_handshake_tests.dir/clean
+.PHONY : CMakeFiles/tcp_handshake_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/connection_table_tests.dir
+
+# All Build rule for target.
+CMakeFiles/connection_table_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=4 "Built target connection_table_tests"
+.PHONY : CMakeFiles/connection_table_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/connection_table_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 1
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/connection_table_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/connection_table_tests.dir/rule
+
+# Convenience name for target.
+connection_table_tests: CMakeFiles/connection_table_tests.dir/rule
+.PHONY : connection_table_tests
+
+# codegen rule for target.
+CMakeFiles/connection_table_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=4 "Finished codegen for target connection_table_tests"
+.PHONY : CMakeFiles/connection_table_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/connection_table_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/clean
+.PHONY : CMakeFiles/connection_table_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/flow_key_tests.dir
+
+# All Build rule for target.
+CMakeFiles/flow_key_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_tests.dir/build.make CMakeFiles/flow_key_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_tests.dir/build.make CMakeFiles/flow_key_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=23,24 "Built target flow_key_tests"
+.PHONY : CMakeFiles/flow_key_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/flow_key_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/flow_key_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/flow_key_tests.dir/rule
+
+# Convenience name for target.
+flow_key_tests: CMakeFiles/flow_key_tests.dir/rule
+.PHONY : flow_key_tests
+
+# codegen rule for target.
+CMakeFiles/flow_key_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_tests.dir/build.make CMakeFiles/flow_key_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=23,24 "Finished codegen for target flow_key_tests"
+.PHONY : CMakeFiles/flow_key_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/flow_key_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_tests.dir/build.make CMakeFiles/flow_key_tests.dir/clean
+.PHONY : CMakeFiles/flow_key_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/flow_key_extraction_tests.dir
+
+# All Build rule for target.
+CMakeFiles/flow_key_extraction_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=18,19,20,21,22 "Built target flow_key_extraction_tests"
+.PHONY : CMakeFiles/flow_key_extraction_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/flow_key_extraction_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 5
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/flow_key_extraction_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/flow_key_extraction_tests.dir/rule
+
+# Convenience name for target.
+flow_key_extraction_tests: CMakeFiles/flow_key_extraction_tests.dir/rule
+.PHONY : flow_key_extraction_tests
+
+# codegen rule for target.
+CMakeFiles/flow_key_extraction_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=18,19,20,21,22 "Finished codegen for target flow_key_extraction_tests"
+.PHONY : CMakeFiles/flow_key_extraction_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/flow_key_extraction_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/flow_key_extraction_tests.dir/build.make CMakeFiles/flow_key_extraction_tests.dir/clean
+.PHONY : CMakeFiles/flow_key_extraction_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/rule_configuration_tests.dir
+
+# All Build rule for target.
+CMakeFiles/rule_configuration_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=47,48,49 "Built target rule_configuration_tests"
+.PHONY : CMakeFiles/rule_configuration_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/rule_configuration_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/rule_configuration_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/rule_configuration_tests.dir/rule
+
+# Convenience name for target.
+rule_configuration_tests: CMakeFiles/rule_configuration_tests.dir/rule
+.PHONY : rule_configuration_tests
+
+# codegen rule for target.
+CMakeFiles/rule_configuration_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=47,48,49 "Finished codegen for target rule_configuration_tests"
+.PHONY : CMakeFiles/rule_configuration_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/rule_configuration_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_configuration_tests.dir/build.make CMakeFiles/rule_configuration_tests.dir/clean
+.PHONY : CMakeFiles/rule_configuration_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/rule_parser_tests.dir
+
+# All Build rule for target.
+CMakeFiles/rule_parser_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=55,56,57 "Built target rule_parser_tests"
+.PHONY : CMakeFiles/rule_parser_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/rule_parser_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/rule_parser_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/rule_parser_tests.dir/rule
+
+# Convenience name for target.
+rule_parser_tests: CMakeFiles/rule_parser_tests.dir/rule
+.PHONY : rule_parser_tests
+
+# codegen rule for target.
+CMakeFiles/rule_parser_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=55,56,57 "Finished codegen for target rule_parser_tests"
+.PHONY : CMakeFiles/rule_parser_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/rule_parser_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_parser_tests.dir/build.make CMakeFiles/rule_parser_tests.dir/clean
+.PHONY : CMakeFiles/rule_parser_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/rule_tests.dir
+
+# All Build rule for target.
+CMakeFiles/rule_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_tests.dir/build.make CMakeFiles/rule_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_tests.dir/build.make CMakeFiles/rule_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=58,59 "Built target rule_tests"
+.PHONY : CMakeFiles/rule_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/rule_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/rule_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/rule_tests.dir/rule
+
+# Convenience name for target.
+rule_tests: CMakeFiles/rule_tests.dir/rule
+.PHONY : rule_tests
+
+# codegen rule for target.
+CMakeFiles/rule_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_tests.dir/build.make CMakeFiles/rule_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=58,59 "Finished codegen for target rule_tests"
+.PHONY : CMakeFiles/rule_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/rule_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_tests.dir/build.make CMakeFiles/rule_tests.dir/clean
+.PHONY : CMakeFiles/rule_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/rule_matching_tests.dir
+
+# All Build rule for target.
+CMakeFiles/rule_matching_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=50,51,52,53,54 "Built target rule_matching_tests"
+.PHONY : CMakeFiles/rule_matching_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/rule_matching_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 5
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/rule_matching_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/rule_matching_tests.dir/rule
+
+# Convenience name for target.
+rule_matching_tests: CMakeFiles/rule_matching_tests.dir/rule
+.PHONY : rule_matching_tests
+
+# codegen rule for target.
+CMakeFiles/rule_matching_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=50,51,52,53,54 "Finished codegen for target rule_matching_tests"
+.PHONY : CMakeFiles/rule_matching_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/rule_matching_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/rule_matching_tests.dir/build.make CMakeFiles/rule_matching_tests.dir/clean
+.PHONY : CMakeFiles/rule_matching_tests.dir/clean
+
+#=============================================================================
 # Target rules for target CMakeFiles/ipv4_tests.dir
 
 # All Build rule for target.
 CMakeFiles/ipv4_tests.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ipv4_tests.dir/build.make CMakeFiles/ipv4_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ipv4_tests.dir/build.make CMakeFiles/ipv4_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=9,10,11 "Built target ipv4_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=31,32 "Built target ipv4_tests"
 .PHONY : CMakeFiles/ipv4_tests.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ipv4_tests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ipv4_tests.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
 .PHONY : CMakeFiles/ipv4_tests.dir/rule
@@ -1067,7 +2030,7 @@ ipv4_tests: CMakeFiles/ipv4_tests.dir/rule
 # codegen rule for target.
 CMakeFiles/ipv4_tests.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ipv4_tests.dir/build.make CMakeFiles/ipv4_tests.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=9,10,11 "Finished codegen for target ipv4_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=31,32 "Finished codegen for target ipv4_tests"
 .PHONY : CMakeFiles/ipv4_tests.dir/codegen
 
 # clean rule for target.
@@ -1082,12 +2045,12 @@ CMakeFiles/ipv4_tests.dir/clean:
 CMakeFiles/ethernet_tests.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ethernet_tests.dir/build.make CMakeFiles/ethernet_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ethernet_tests.dir/build.make CMakeFiles/ethernet_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=1,2,3 "Built target ethernet_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=16,17 "Built target ethernet_tests"
 .PHONY : CMakeFiles/ethernet_tests.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ethernet_tests.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ethernet_tests.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
 .PHONY : CMakeFiles/ethernet_tests.dir/rule
@@ -1099,7 +2062,7 @@ ethernet_tests: CMakeFiles/ethernet_tests.dir/rule
 # codegen rule for target.
 CMakeFiles/ethernet_tests.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ethernet_tests.dir/build.make CMakeFiles/ethernet_tests.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=1,2,3 "Finished codegen for target ethernet_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=16,17 "Finished codegen for target ethernet_tests"
 .PHONY : CMakeFiles/ethernet_tests.dir/codegen
 
 # clean rule for target.
@@ -1114,7 +2077,7 @@ CMakeFiles/ethernet_tests.dir/clean:
 CMakeFiles/frame_parser_tests.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=4,5,6,7,8 "Built target frame_parser_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=25,26,27,28,29 "Built target frame_parser_tests"
 .PHONY : CMakeFiles/frame_parser_tests.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1131,13 +2094,205 @@ frame_parser_tests: CMakeFiles/frame_parser_tests.dir/rule
 # codegen rule for target.
 CMakeFiles/frame_parser_tests.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=4,5,6,7,8 "Finished codegen for target frame_parser_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=25,26,27,28,29 "Finished codegen for target frame_parser_tests"
 .PHONY : CMakeFiles/frame_parser_tests.dir/codegen
 
 # clean rule for target.
 CMakeFiles/frame_parser_tests.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/frame_parser_tests.dir/build.make CMakeFiles/frame_parser_tests.dir/clean
 .PHONY : CMakeFiles/frame_parser_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/tcp_tests.dir
+
+# All Build rule for target.
+CMakeFiles/tcp_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_tests.dir/build.make CMakeFiles/tcp_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_tests.dir/build.make CMakeFiles/tcp_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=93,94 "Built target tcp_tests"
+.PHONY : CMakeFiles/tcp_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/tcp_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/tcp_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/tcp_tests.dir/rule
+
+# Convenience name for target.
+tcp_tests: CMakeFiles/tcp_tests.dir/rule
+.PHONY : tcp_tests
+
+# codegen rule for target.
+CMakeFiles/tcp_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_tests.dir/build.make CMakeFiles/tcp_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=93,94 "Finished codegen for target tcp_tests"
+.PHONY : CMakeFiles/tcp_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/tcp_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tcp_tests.dir/build.make CMakeFiles/tcp_tests.dir/clean
+.PHONY : CMakeFiles/tcp_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/udp_tests.dir
+
+# All Build rule for target.
+CMakeFiles/udp_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/udp_tests.dir/build.make CMakeFiles/udp_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/udp_tests.dir/build.make CMakeFiles/udp_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=99,100 "Built target udp_tests"
+.PHONY : CMakeFiles/udp_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/udp_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/udp_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/udp_tests.dir/rule
+
+# Convenience name for target.
+udp_tests: CMakeFiles/udp_tests.dir/rule
+.PHONY : udp_tests
+
+# codegen rule for target.
+CMakeFiles/udp_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/udp_tests.dir/build.make CMakeFiles/udp_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=99,100 "Finished codegen for target udp_tests"
+.PHONY : CMakeFiles/udp_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/udp_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/udp_tests.dir/build.make CMakeFiles/udp_tests.dir/clean
+.PHONY : CMakeFiles/udp_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/icmp_tests.dir
+
+# All Build rule for target.
+CMakeFiles/icmp_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/icmp_tests.dir/build.make CMakeFiles/icmp_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/icmp_tests.dir/build.make CMakeFiles/icmp_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=30 "Built target icmp_tests"
+.PHONY : CMakeFiles/icmp_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/icmp_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 1
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/icmp_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/icmp_tests.dir/rule
+
+# Convenience name for target.
+icmp_tests: CMakeFiles/icmp_tests.dir/rule
+.PHONY : icmp_tests
+
+# codegen rule for target.
+CMakeFiles/icmp_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/icmp_tests.dir/build.make CMakeFiles/icmp_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=30 "Finished codegen for target icmp_tests"
+.PHONY : CMakeFiles/icmp_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/icmp_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/icmp_tests.dir/build.make CMakeFiles/icmp_tests.dir/clean
+.PHONY : CMakeFiles/icmp_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/live_capture_tests.dir
+
+# All Build rule for target.
+CMakeFiles/live_capture_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_tests.dir/build.make CMakeFiles/live_capture_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_tests.dir/build.make CMakeFiles/live_capture_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=36,37 "Built target live_capture_tests"
+.PHONY : CMakeFiles/live_capture_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/live_capture_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/live_capture_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/live_capture_tests.dir/rule
+
+# Convenience name for target.
+live_capture_tests: CMakeFiles/live_capture_tests.dir/rule
+.PHONY : live_capture_tests
+
+# codegen rule for target.
+CMakeFiles/live_capture_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_tests.dir/build.make CMakeFiles/live_capture_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=36,37 "Finished codegen for target live_capture_tests"
+.PHONY : CMakeFiles/live_capture_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/live_capture_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_tests.dir/build.make CMakeFiles/live_capture_tests.dir/clean
+.PHONY : CMakeFiles/live_capture_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/live_capture_config_tests.dir
+
+# All Build rule for target.
+CMakeFiles/live_capture_config_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=33,34,35 "Built target live_capture_config_tests"
+.PHONY : CMakeFiles/live_capture_config_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/live_capture_config_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/live_capture_config_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/live_capture_config_tests.dir/rule
+
+# Convenience name for target.
+live_capture_config_tests: CMakeFiles/live_capture_config_tests.dir/rule
+.PHONY : live_capture_config_tests
+
+# codegen rule for target.
+CMakeFiles/live_capture_config_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=33,34,35 "Finished codegen for target live_capture_config_tests"
+.PHONY : CMakeFiles/live_capture_config_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/live_capture_config_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/live_capture_config_tests.dir/build.make CMakeFiles/live_capture_config_tests.dir/clean
+.PHONY : CMakeFiles/live_capture_config_tests.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/pcap_reader_tests.dir
+
+# All Build rule for target.
+CMakeFiles/pcap_reader_tests.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pcap_reader_tests.dir/build.make CMakeFiles/pcap_reader_tests.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pcap_reader_tests.dir/build.make CMakeFiles/pcap_reader_tests.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=38 "Built target pcap_reader_tests"
+.PHONY : CMakeFiles/pcap_reader_tests.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/pcap_reader_tests.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 1
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/pcap_reader_tests.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/anafterburner/Code/Firewall/build/CMakeFiles 0
+.PHONY : CMakeFiles/pcap_reader_tests.dir/rule
+
+# Convenience name for target.
+pcap_reader_tests: CMakeFiles/pcap_reader_tests.dir/rule
+.PHONY : pcap_reader_tests
+
+# codegen rule for target.
+CMakeFiles/pcap_reader_tests.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pcap_reader_tests.dir/build.make CMakeFiles/pcap_reader_tests.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=38 "Finished codegen for target pcap_reader_tests"
+.PHONY : CMakeFiles/pcap_reader_tests.dir/codegen
+
+# clean rule for target.
+CMakeFiles/pcap_reader_tests.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/pcap_reader_tests.dir/build.make CMakeFiles/pcap_reader_tests.dir/clean
+.PHONY : CMakeFiles/pcap_reader_tests.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

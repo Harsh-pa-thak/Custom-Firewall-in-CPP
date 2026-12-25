@@ -1,0 +1,3 @@
+default allow
+allow any from any to any
+block tcp from any to any destination-port 99999

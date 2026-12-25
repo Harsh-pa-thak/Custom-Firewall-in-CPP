@@ -1,48 +1,683 @@
-Start testing: Dec 03 18:31 IST
+Start testing: Dec 25 12:41 IST
 ----------------------------------------------------------
-1/3 Testing: ipv4_header_start
-1/3 Test: ipv4_header_start
-Command: "/home/anafterburner/Code/Firewall/build/ipv4_tests"
+1/43 Testing: stateful_replay_cli
+1/43 Test: stateful_replay_cli
+Command: "/usr/bin/python3.14" "/home/anafterburner/Code/Firewall/tests/stateful_replay_tests.py" "/home/anafterburner/Code/Firewall/build/sentinel"
 Directory: /home/anafterburner/Code/Firewall/build
-"ipv4_header_start" start time: Dec 03 18:31 IST
+"stateful_replay_cli" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+State replay CLI cases passed
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"stateful_replay_cli" end time: Dec 25 12:41 IST
+"stateful_replay_cli" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/43 Testing: daemon_lifecycle_cli
+2/43 Test: daemon_lifecycle_cli
+Command: "/usr/bin/python3.14" "/home/anafterburner/Code/Firewall/tests/daemon_lifecycle_tests.py" "/home/anafterburner/Code/Firewall/build/sentineld"
+Directory: /home/anafterburner/Code/Firewall/build
+"daemon_lifecycle_cli" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Daemon lifecycle CLI cases passed
+<end of output>
+Test time =   0.20 sec
+----------------------------------------------------------
+Test Passed.
+"daemon_lifecycle_cli" end time: Dec 25 12:41 IST
+"daemon_lifecycle_cli" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/43 Testing: control_socket_cli
+3/43 Test: control_socket_cli
+Command: "/usr/bin/python3.14" "/home/anafterburner/Code/Firewall/tests/control_socket_tests.py" "/home/anafterburner/Code/Firewall/build/sentineld" "/home/anafterburner/Code/Firewall/build/sentinel"
+Directory: /home/anafterburner/Code/Firewall/build
+"control_socket_cli" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Control socket CLI cases passed
+<end of output>
+Test time =   0.17 sec
+----------------------------------------------------------
+Test Passed.
+"control_socket_cli" end time: Dec 25 12:41 IST
+"control_socket_cli" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/43 Testing: rule_management_cli
+4/43 Test: rule_management_cli
+Command: "/usr/bin/python3.14" "/home/anafterburner/Code/Firewall/tests/rule_management_tests.py" "/home/anafterburner/Code/Firewall/build/sentineld" "/home/anafterburner/Code/Firewall/build/sentinel"
+Directory: /home/anafterburner/Code/Firewall/build
+"rule_management_cli" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Rule management CLI cases passed
+<end of output>
+Test time =   0.37 sec
+----------------------------------------------------------
+Test Passed.
+"rule_management_cli" end time: Dec 25 12:41 IST
+"rule_management_cli" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/43 Testing: persistence_cli
+5/43 Test: persistence_cli
+Command: "/usr/bin/python3.14" "/home/anafterburner/Code/Firewall/tests/persistence_tests.py" "/home/anafterburner/Code/Firewall/build/sentineld" "/home/anafterburner/Code/Firewall/build/sentinel"
+Directory: /home/anafterburner/Code/Firewall/build
+"persistence_cli" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Persistence CLI cases passed
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"persistence_cli" end time: Dec 25 12:41 IST
+"persistence_cli" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/43 Testing: security_logging_cli
+6/43 Test: security_logging_cli
+Command: "/usr/bin/python3.14" "/home/anafterburner/Code/Firewall/tests/security_logging_tests.py" "/home/anafterburner/Code/Firewall/build/sentineld" "/home/anafterburner/Code/Firewall/build/sentinel"
+Directory: /home/anafterburner/Code/Firewall/build
+"security_logging_cli" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Structured security logging CLI cases passed
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"security_logging_cli" end time: Dec 25 12:41 IST
+"security_logging_cli" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/43 Testing: statistics_cli
+7/43 Test: statistics_cli
+Command: "/usr/bin/python3.14" "/home/anafterburner/Code/Firewall/tests/statistics_tests.py" "/home/anafterburner/Code/Firewall/build/sentineld" "/home/anafterburner/Code/Firewall/build/sentinel"
+Directory: /home/anafterburner/Code/Firewall/build
+"statistics_cli" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Statistics CLI cases passed
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"statistics_cli" end time: Dec 25 12:41 IST
+"statistics_cli" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/43 Testing: daemon_lifecycle
+8/43 Test: daemon_lifecycle
+Command: "/home/anafterburner/Code/Firewall/build/daemon_lifecycle_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"daemon_lifecycle" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"daemon_lifecycle" end time: Dec 25 12:41 IST
+"daemon_lifecycle" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/43 Testing: cli_command
+9/43 Test: cli_command
+Command: "/home/anafterburner/Code/Firewall/build/cli_command_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"cli_command" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"cli_command" end time: Dec 25 12:41 IST
+"cli_command" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/43 Testing: control_protocol
+10/43 Test: control_protocol
+Command: "/home/anafterburner/Code/Firewall/build/control_protocol_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"control_protocol" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Control protocol tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"control_protocol" end time: Dec 25 12:41 IST
+"control_protocol" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/43 Testing: control_socket
+11/43 Test: control_socket
+Command: "/home/anafterburner/Code/Firewall/build/control_socket_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"control_socket" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Control socket tests passed
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"control_socket" end time: Dec 25 12:41 IST
+"control_socket" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/43 Testing: policy_manager
+12/43 Test: policy_manager
+Command: "/home/anafterburner/Code/Firewall/build/policy_manager_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"policy_manager" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Policy manager tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"policy_manager" end time: Dec 25 12:41 IST
+"policy_manager" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/43 Testing: policy_storage
+13/43 Test: policy_storage
+Command: "/home/anafterburner/Code/Firewall/build/policy_storage_tests" "/home/anafterburner/Code/Firewall/build/policy-state-fixtures"
+Directory: /home/anafterburner/Code/Firewall/build
+"policy_storage" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Policy storage tests passed
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"policy_storage" end time: Dec 25 12:41 IST
+"policy_storage" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/43 Testing: stateful_firewall
+14/43 Test: stateful_firewall
+Command: "/home/anafterburner/Code/Firewall/build/stateful_firewall_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"stateful_firewall" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"stateful_firewall" end time: Dec 25 12:41 IST
+"stateful_firewall" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/43 Testing: security_event
+15/43 Test: security_event
+Command: "/home/anafterburner/Code/Firewall/build/security_event_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"security_event" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"security_event" end time: Dec 25 12:41 IST
+"security_event" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/43 Testing: security_log
+16/43 Test: security_log
+Command: "/home/anafterburner/Code/Firewall/build/security_log_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"security_log" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Security log tests passed
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"security_log" end time: Dec 25 12:41 IST
+"security_log" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/43 Testing: traffic_statistics
+17/43 Test: traffic_statistics
+Command: "/home/anafterburner/Code/Firewall/build/traffic_statistics_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"traffic_statistics" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Traffic statistics tests passed
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"traffic_statistics" end time: Dec 25 12:41 IST
+"traffic_statistics" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/43 Testing: traffic_counter
+18/43 Test: traffic_counter
+Command: "/home/anafterburner/Code/Firewall/build/traffic_counter_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"traffic_counter" start time: Dec 25 12:41 IST
 Output:
 ----------------------------------------------------------
 <end of output>
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"ipv4_header_start" end time: Dec 03 18:31 IST
+"traffic_counter" end time: Dec 25 12:41 IST
+"traffic_counter" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/43 Testing: port_scan_detector
+19/43 Test: port_scan_detector
+Command: "/home/anafterburner/Code/Firewall/build/port_scan_detector_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"port_scan_detector" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"port_scan_detector" end time: Dec 25 12:41 IST
+"port_scan_detector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/43 Testing: suspicious_syn_detector
+20/43 Test: suspicious_syn_detector
+Command: "/home/anafterburner/Code/Firewall/build/suspicious_syn_detector_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"suspicious_syn_detector" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"suspicious_syn_detector" end time: Dec 25 12:41 IST
+"suspicious_syn_detector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/43 Testing: connection_rate_detector
+21/43 Test: connection_rate_detector
+Command: "/home/anafterburner/Code/Firewall/build/connection_rate_detector_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"connection_rate_detector" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"connection_rate_detector" end time: Dec 25 12:41 IST
+"connection_rate_detector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/43 Testing: detection_pipeline
+22/43 Test: detection_pipeline
+Command: "/home/anafterburner/Code/Firewall/build/detection_pipeline_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"detection_pipeline" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"detection_pipeline" end time: Dec 25 12:41 IST
+"detection_pipeline" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/43 Testing: temporary_block_table
+23/43 Test: temporary_block_table
+Command: "/home/anafterburner/Code/Firewall/build/temporary_block_table_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"temporary_block_table" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"temporary_block_table" end time: Dec 25 12:41 IST
+"temporary_block_table" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/43 Testing: detection_evaluation
+24/43 Test: detection_evaluation
+Command: "/home/anafterburner/Code/Firewall/build/detection_evaluation_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"detection_evaluation" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"detection_evaluation" end time: Dec 25 12:41 IST
+"detection_evaluation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/43 Testing: tcp_handshake
+25/43 Test: tcp_handshake
+Command: "/home/anafterburner/Code/Firewall/build/tcp_handshake_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"tcp_handshake" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"tcp_handshake" end time: Dec 25 12:41 IST
+"tcp_handshake" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/43 Testing: connection_table
+26/43 Test: connection_table
+Command: "/home/anafterburner/Code/Firewall/build/connection_table_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"connection_table" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"connection_table" end time: Dec 25 12:41 IST
+"connection_table" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/43 Testing: flow_key
+27/43 Test: flow_key
+Command: "/home/anafterburner/Code/Firewall/build/flow_key_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"flow_key" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"flow_key" end time: Dec 25 12:41 IST
+"flow_key" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/43 Testing: flow_key_extraction
+28/43 Test: flow_key_extraction
+Command: "/home/anafterburner/Code/Firewall/build/flow_key_extraction_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"flow_key_extraction" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"flow_key_extraction" end time: Dec 25 12:41 IST
+"flow_key_extraction" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/43 Testing: rule_configuration
+29/43 Test: rule_configuration
+Command: "/home/anafterburner/Code/Firewall/build/rule_configuration_tests" "/home/anafterburner/Code/Firewall/build/rule-fixtures"
+Directory: /home/anafterburner/Code/Firewall/build
+"rule_configuration" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"rule_configuration" end time: Dec 25 12:41 IST
+"rule_configuration" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/43 Testing: rule_parser
+30/43 Test: rule_parser
+Command: "/home/anafterburner/Code/Firewall/build/rule_parser_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"rule_parser" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+Port and IPv4/CIDR parsing passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"rule_parser" end time: Dec 25 12:41 IST
+"rule_parser" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/43 Testing: rule_data
+31/43 Test: rule_data
+Command: "/home/anafterburner/Code/Firewall/build/rule_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"rule_data" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"rule_data" end time: Dec 25 12:41 IST
+"rule_data" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/43 Testing: rule_matching
+32/43 Test: rule_matching
+Command: "/home/anafterburner/Code/Firewall/build/rule_matching_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"rule_matching" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"rule_matching" end time: Dec 25 12:41 IST
+"rule_matching" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/43 Testing: ipv4_header_start
+33/43 Test: ipv4_header_start
+Command: "/home/anafterburner/Code/Firewall/build/ipv4_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"ipv4_header_start" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ipv4_header_start" end time: Dec 25 12:41 IST
 "ipv4_header_start" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-2/3 Testing: ethernet_frame
-2/3 Test: ethernet_frame
+34/43 Testing: ethernet_frame
+34/43 Test: ethernet_frame
 Command: "/home/anafterburner/Code/Firewall/build/ethernet_tests"
 Directory: /home/anafterburner/Code/Firewall/build
-"ethernet_frame" start time: Dec 03 18:31 IST
+"ethernet_frame" start time: Dec 25 12:41 IST
 Output:
 ----------------------------------------------------------
 <end of output>
-Test time =   0.00 sec
+Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"ethernet_frame" end time: Dec 03 18:31 IST
+"ethernet_frame" end time: Dec 25 12:41 IST
 "ethernet_frame" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-3/3 Testing: ethernet_ipv4_dispatch
-3/3 Test: ethernet_ipv4_dispatch
+35/43 Testing: ethernet_ipv4_dispatch
+35/43 Test: ethernet_ipv4_dispatch
 Command: "/home/anafterburner/Code/Firewall/build/frame_parser_tests"
 Directory: /home/anafterburner/Code/Firewall/build
-"ethernet_ipv4_dispatch" start time: Dec 03 18:31 IST
+"ethernet_ipv4_dispatch" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"ethernet_ipv4_dispatch" end time: Dec 25 12:41 IST
+"ethernet_ipv4_dispatch" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/43 Testing: tcp_header
+36/43 Test: tcp_header
+Command: "/home/anafterburner/Code/Firewall/build/tcp_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"tcp_header" start time: Dec 25 12:41 IST
 Output:
 ----------------------------------------------------------
 <end of output>
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"ethernet_ipv4_dispatch" end time: Dec 03 18:31 IST
-"ethernet_ipv4_dispatch" time elapsed: 00:00:00
+"tcp_header" end time: Dec 25 12:41 IST
+"tcp_header" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 03 18:31 IST
+37/43 Testing: udp_header
+37/43 Test: udp_header
+Command: "/home/anafterburner/Code/Firewall/build/udp_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"udp_header" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"udp_header" end time: Dec 25 12:41 IST
+"udp_header" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/43 Testing: icmp_header
+38/43 Test: icmp_header
+Command: "/home/anafterburner/Code/Firewall/build/icmp_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"icmp_header" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"icmp_header" end time: Dec 25 12:41 IST
+"icmp_header" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/43 Testing: live_capture_loop
+39/43 Test: live_capture_loop
+Command: "/home/anafterburner/Code/Firewall/build/live_capture_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"live_capture_loop" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"live_capture_loop" end time: Dec 25 12:41 IST
+"live_capture_loop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+40/43 Testing: offline_cli
+40/43 Test: offline_cli
+Command: "/usr/bin/cmake" "-DSENTINEL=/home/anafterburner/Code/Firewall/build/sentinel" "-P" "/home/anafterburner/Code/Firewall/tests/cli_tests.cmake"
+Directory: /home/anafterburner/Code/Firewall/build
+"offline_cli" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.35 sec
+----------------------------------------------------------
+Test Passed.
+"offline_cli" end time: Dec 25 12:41 IST
+"offline_cli" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/43 Testing: live_capture_config
+41/43 Test: live_capture_config
+Command: "/home/anafterburner/Code/Firewall/build/live_capture_config_tests"
+Directory: /home/anafterburner/Code/Firewall/build
+"live_capture_config" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"live_capture_config" end time: Dec 25 12:41 IST
+"live_capture_config" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/43 Testing: pcap_reader
+42/43 Test: pcap_reader
+Command: "/home/anafterburner/Code/Firewall/build/pcap_reader_tests" "/home/anafterburner/Code/Firewall/build/pcap-test-fixtures"
+Directory: /home/anafterburner/Code/Firewall/build
+"pcap_reader" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"pcap_reader" end time: Dec 25 12:41 IST
+"pcap_reader" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/43 Testing: pcap_cli
+43/43 Test: pcap_cli
+Command: "/usr/bin/cmake" "-DSENTINEL=/home/anafterburner/Code/Firewall/build/sentinel" "-DREADER_TESTS=/home/anafterburner/Code/Firewall/build/pcap_reader_tests" "-DFIXTURE_DIR=/home/anafterburner/Code/Firewall/build/pcap-cli-fixtures" "-P" "/home/anafterburner/Code/Firewall/tests/pcap_cli_tests.cmake"
+Directory: /home/anafterburner/Code/Firewall/build
+"pcap_cli" start time: Dec 25 12:41 IST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"pcap_cli" end time: Dec 25 12:41 IST
+"pcap_cli" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 25 12:41 IST
+
+capture =   0.01 sec*proc
+
+cli =   2.09 sec*proc
+
+control =   1.18 sec*proc
+
+daemon =   1.48 sec*proc
+
+ids =   0.04 sec*proc
+
+logging =   0.16 sec*proc
+
+parser =   0.03 sec*proc
+
+pcap =   0.31 sec*proc
+
+rules =   0.79 sec*proc
+
+state =   0.35 sec*proc
+

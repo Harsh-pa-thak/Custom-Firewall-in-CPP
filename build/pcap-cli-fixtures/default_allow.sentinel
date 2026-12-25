@@ -1,0 +1,2 @@
+default allow
+block tcp from any to any

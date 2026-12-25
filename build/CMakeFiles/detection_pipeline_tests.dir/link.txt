@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/detection_pipeline_tests.dir/link.d CMakeFiles/detection_pipeline_tests.dir/tests/detection_pipeline_tests.cpp.o -o detection_pipeline_tests  libsentinel_state.a

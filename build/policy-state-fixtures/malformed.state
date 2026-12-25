@@ -1,0 +1,4 @@
+sentinel-policy 1
+next-id 2
+default drop
+1: allow  icmp from any to any

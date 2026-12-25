@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/daemon_lifecycle_tests.dir/link.d CMakeFiles/daemon_lifecycle_tests.dir/tests/daemon_lifecycle_tests.cpp.o CMakeFiles/daemon_lifecycle_tests.dir/src/daemon_lifecycle.cpp.o -o daemon_lifecycle_tests

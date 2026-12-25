@@ -1,0 +1,3 @@
+default allow
+block udp from any to any destination-port 53
+allow any from any to any

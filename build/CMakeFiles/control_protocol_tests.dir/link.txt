@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/control_protocol_tests.dir/link.d CMakeFiles/control_protocol_tests.dir/tests/control_protocol_tests.cpp.o CMakeFiles/control_protocol_tests.dir/src/control_protocol.cpp.o -o control_protocol_tests

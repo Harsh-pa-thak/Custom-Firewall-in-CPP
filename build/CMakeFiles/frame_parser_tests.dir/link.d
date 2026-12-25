@@ -6,6 +6,9 @@ frame_parser_tests: \
   CMakeFiles/frame_parser_tests.dir/src/frame_parser.cpp.o \
   CMakeFiles/frame_parser_tests.dir/src/ethernet.cpp.o \
   CMakeFiles/frame_parser_tests.dir/src/ipv4.cpp.o \
+  CMakeFiles/frame_parser_tests.dir/src/tcp.cpp.o \
+  CMakeFiles/frame_parser_tests.dir/src/udp.cpp.o \
+  CMakeFiles/frame_parser_tests.dir/src/icmp.cpp.o \
   /usr/lib/gcc/x86_64-redhat-linux/16/libstdc++.so \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/libm.so \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/libm.so \
@@ -54,6 +57,12 @@ CMakeFiles/frame_parser_tests.dir/src/frame_parser.cpp.o:
 CMakeFiles/frame_parser_tests.dir/src/ethernet.cpp.o:
 
 CMakeFiles/frame_parser_tests.dir/src/ipv4.cpp.o:
+
+CMakeFiles/frame_parser_tests.dir/src/tcp.cpp.o:
+
+CMakeFiles/frame_parser_tests.dir/src/udp.cpp.o:
+
+CMakeFiles/frame_parser_tests.dir/src/icmp.cpp.o:
 
 /usr/lib/gcc/x86_64-redhat-linux/16/libstdc++.so:
 

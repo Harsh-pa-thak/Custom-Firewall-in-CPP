@@ -3,9 +3,17 @@ sentinel: \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crti.o \
   /usr/lib/gcc/x86_64-redhat-linux/16/crtbegin.o \
   CMakeFiles/sentinel.dir/src/main.cpp.o \
-  CMakeFiles/sentinel.dir/src/ipv4.cpp.o \
-  CMakeFiles/sentinel.dir/src/ethernet.cpp.o \
-  CMakeFiles/sentinel.dir/src/frame_parser.cpp.o \
+  CMakeFiles/sentinel.dir/src/stateful_replay.cpp.o \
+  CMakeFiles/sentinel.dir/src/rule_parser.cpp.o \
+  CMakeFiles/sentinel.dir/src/cli_command.cpp.o \
+  CMakeFiles/sentinel.dir/src/control_protocol.cpp.o \
+  CMakeFiles/sentinel.dir/src/control_io.cpp.o \
+  CMakeFiles/sentinel.dir/src/control_client.cpp.o \
+  CMakeFiles/sentinel.dir/src/pcap_reader.cpp.o \
+  CMakeFiles/sentinel.dir/src/live_capture.cpp.o \
+  CMakeFiles/sentinel.dir/src/live_capture_loop.cpp.o \
+  libsentinel_state.a \
+  /usr/lib64/libpcap.so \
   /usr/lib/gcc/x86_64-redhat-linux/16/libstdc++.so \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/libm.so \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/libm.so \
@@ -39,7 +47,10 @@ sentinel: \
   /usr/lib/gcc/x86_64-redhat-linux/16/libgcc.a \
   /usr/lib/gcc/x86_64-redhat-linux/16/crtend.o \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crtn.o \
-  /lib64/ld-linux-x86-64.so.2
+  /usr/lib64/libibverbs.so.1 \
+  /lib64/ld-linux-x86-64.so.2 \
+  /usr/lib64/libnl-route-3.so.200 \
+  /usr/lib64/libnl-3.so.200
 
 /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crt1.o:
 
@@ -49,11 +60,27 @@ sentinel: \
 
 CMakeFiles/sentinel.dir/src/main.cpp.o:
 
-CMakeFiles/sentinel.dir/src/ipv4.cpp.o:
+CMakeFiles/sentinel.dir/src/stateful_replay.cpp.o:
 
-CMakeFiles/sentinel.dir/src/ethernet.cpp.o:
+CMakeFiles/sentinel.dir/src/rule_parser.cpp.o:
 
-CMakeFiles/sentinel.dir/src/frame_parser.cpp.o:
+CMakeFiles/sentinel.dir/src/cli_command.cpp.o:
+
+CMakeFiles/sentinel.dir/src/control_protocol.cpp.o:
+
+CMakeFiles/sentinel.dir/src/control_io.cpp.o:
+
+CMakeFiles/sentinel.dir/src/control_client.cpp.o:
+
+CMakeFiles/sentinel.dir/src/pcap_reader.cpp.o:
+
+CMakeFiles/sentinel.dir/src/live_capture.cpp.o:
+
+CMakeFiles/sentinel.dir/src/live_capture_loop.cpp.o:
+
+libsentinel_state.a:
+
+/usr/lib64/libpcap.so:
 
 /usr/lib/gcc/x86_64-redhat-linux/16/libstdc++.so:
 
@@ -121,4 +148,10 @@ CMakeFiles/sentinel.dir/src/frame_parser.cpp.o:
 
 /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/crtn.o:
 
+/usr/lib64/libibverbs.so.1:
+
 /lib64/ld-linux-x86-64.so.2:
+
+/usr/lib64/libnl-route-3.so.200:
+
+/usr/lib64/libnl-3.so.200:

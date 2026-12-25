@@ -1,0 +1,5 @@
+sentinel-policy 1
+next-id 5
+default allow
+1: allow tcp from 10.0.0.1/32 to any destination-port 22
+4: block udp from any to any destination-port 53

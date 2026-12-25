@@ -8,10 +8,16 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/anafterburner/Code/Firewall/src/ethernet.cpp" "CMakeFiles/sentinel.dir/src/ethernet.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/ethernet.cpp.o.d"
-  "/home/anafterburner/Code/Firewall/src/frame_parser.cpp" "CMakeFiles/sentinel.dir/src/frame_parser.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/frame_parser.cpp.o.d"
-  "/home/anafterburner/Code/Firewall/src/ipv4.cpp" "CMakeFiles/sentinel.dir/src/ipv4.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/ipv4.cpp.o.d"
+  "/home/anafterburner/Code/Firewall/src/cli_command.cpp" "CMakeFiles/sentinel.dir/src/cli_command.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/cli_command.cpp.o.d"
+  "/home/anafterburner/Code/Firewall/src/control_client.cpp" "CMakeFiles/sentinel.dir/src/control_client.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/control_client.cpp.o.d"
+  "/home/anafterburner/Code/Firewall/src/control_io.cpp" "CMakeFiles/sentinel.dir/src/control_io.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/control_io.cpp.o.d"
+  "/home/anafterburner/Code/Firewall/src/control_protocol.cpp" "CMakeFiles/sentinel.dir/src/control_protocol.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/control_protocol.cpp.o.d"
+  "/home/anafterburner/Code/Firewall/src/live_capture.cpp" "CMakeFiles/sentinel.dir/src/live_capture.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/live_capture.cpp.o.d"
+  "/home/anafterburner/Code/Firewall/src/live_capture_loop.cpp" "CMakeFiles/sentinel.dir/src/live_capture_loop.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/live_capture_loop.cpp.o.d"
   "/home/anafterburner/Code/Firewall/src/main.cpp" "CMakeFiles/sentinel.dir/src/main.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/main.cpp.o.d"
+  "/home/anafterburner/Code/Firewall/src/pcap_reader.cpp" "CMakeFiles/sentinel.dir/src/pcap_reader.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/pcap_reader.cpp.o.d"
+  "/home/anafterburner/Code/Firewall/src/rule_parser.cpp" "CMakeFiles/sentinel.dir/src/rule_parser.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/rule_parser.cpp.o.d"
+  "/home/anafterburner/Code/Firewall/src/stateful_replay.cpp" "CMakeFiles/sentinel.dir/src/stateful_replay.cpp.o" "gcc" "CMakeFiles/sentinel.dir/src/stateful_replay.cpp.o.d"
   "" "sentinel" "gcc" "CMakeFiles/sentinel.dir/link.d"
   )
 

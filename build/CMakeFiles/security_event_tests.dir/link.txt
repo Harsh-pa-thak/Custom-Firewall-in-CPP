@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/security_event_tests.dir/link.d CMakeFiles/security_event_tests.dir/tests/security_event_tests.cpp.o -o security_event_tests  libsentinel_state.a

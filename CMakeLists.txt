@@ -44,7 +44,8 @@ target_compile_features(sentinel PRIVATE cxx_std_20)
 
 add_executable(sentineld src/daemon_main.cpp src/daemon_lifecycle.cpp src/rule_parser.cpp
     src/rule_store.cpp src/policy_manager.cpp src/policy_storage.cpp
-    src/control_protocol.cpp src/control_io.cpp src/unix_socket_listener.cpp src/control_server.cpp)
+    src/control_protocol.cpp src/control_io.cpp src/control_access.cpp
+    src/unix_socket_listener.cpp src/control_server.cpp)
 target_compile_features(sentineld PRIVATE cxx_std_20)
 target_include_directories(sentineld PRIVATE src)
 target_link_libraries(sentineld PRIVATE sentinel_state)
@@ -79,6 +80,10 @@ if(BUILD_TESTING)
             ${CMAKE_CURRENT_SOURCE_DIR}/tests/statistics_tests.py
             $<TARGET_FILE:sentineld> $<TARGET_FILE:sentinel>)
         set_tests_properties(statistics_cli PROPERTIES LABELS "daemon;cli;control;state")
+        add_test(NAME access_control_cli COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests/access_control_tests.py
+            $<TARGET_FILE:sentineld> $<TARGET_FILE:sentinel>)
+        set_tests_properties(access_control_cli PROPERTIES LABELS "daemon;cli;control")
     endif()
     add_executable(daemon_lifecycle_tests tests/daemon_lifecycle_tests.cpp src/daemon_lifecycle.cpp)
     target_compile_features(daemon_lifecycle_tests PRIVATE cxx_std_20)
@@ -97,13 +102,19 @@ if(BUILD_TESTING)
     set_tests_properties(control_protocol PROPERTIES LABELS "daemon;control")
     find_package(Threads REQUIRED)
     add_executable(control_socket_tests tests/control_socket_tests.cpp
-        src/control_protocol.cpp src/control_io.cpp src/unix_socket_listener.cpp
-        src/control_server.cpp src/control_client.cpp)
+        src/control_protocol.cpp src/control_io.cpp src/control_access.cpp
+        src/unix_socket_listener.cpp src/control_server.cpp src/control_client.cpp)
     target_compile_features(control_socket_tests PRIVATE cxx_std_20)
     target_include_directories(control_socket_tests PRIVATE src)
     target_link_libraries(control_socket_tests PRIVATE Threads::Threads)
     add_test(NAME control_socket COMMAND control_socket_tests)
     set_tests_properties(control_socket PROPERTIES LABELS "daemon;control")
+    add_executable(control_access_tests tests/control_access_tests.cpp
+        src/control_protocol.cpp src/control_access.cpp)
+    target_compile_features(control_access_tests PRIVATE cxx_std_20)
+    target_include_directories(control_access_tests PRIVATE src)
+    add_test(NAME control_access COMMAND control_access_tests)
+    set_tests_properties(control_access PROPERTIES LABELS "daemon;control")
     add_executable(policy_manager_tests tests/policy_manager_tests.cpp
         src/policy_manager.cpp src/rule_store.cpp src/rule_parser.cpp)
     target_compile_features(policy_manager_tests PRIVATE cxx_std_20)

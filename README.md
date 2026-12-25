@@ -34,7 +34,7 @@ See [the live procedure](docs/m6-live.md). M6 was closed on 2026-12-22 at
 the student's request after partial MCQ review; remaining learning verification
 was waived, with corrections and revisit topics recorded in LEARNING_LOG.md.
 
-M7 management is in progress. `sentinel` is the unprivileged one-shot CLI:
+M7 management is implemented through M7.10. `sentinel` is the unprivileged one-shot CLI:
 offline commands stay local, while management commands use a Unix domain
 socket to talk to `sentineld`. The M7.2 parser (`src/cli_command.hpp/.cpp`) is
 now wired into the M7.4 dispatcher in `src/main.cpp`: syntax and range errors
@@ -69,7 +69,15 @@ queries the daemon over the `STATS` control request, and `replay-state` prints
 a summary for known traces. Statistics reset on restart and are not persisted;
 because `sentineld` still has no NFQUEUE packet path attached, daemon counters
 remain zero until that integration, and changes do not filter live traffic.
-Socket authorization remains future M7.10 work. `sentinel-stateful` remains the isolated-VM NFQUEUE
+M7.10 hardens the control boundary: sockets are created mode `0600` by
+default, and optional `sentineld --read-group <gid>` changes them to group
+`<gid>` with mode `0660`. The daemon authorizes `SO_PEERCRED` peers: the
+effective-UID owner is administrator (read and rule management), the optional
+read group is limited to `status`, `stats`, `alerts` and `rules list`, and all
+other peers receive `ERR unauthorized`. `--read-group` accepts decimal GIDs
+`0`–`4294967294`, matches only the peer's effective GID, and requires a
+trusted parent directory for the socket; denied attempts are not logged.
+`sentinel-stateful` remains the isolated-VM NFQUEUE
 runner. See [docs/cli.md](docs/cli.md) and
 [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 for the command reference, exit codes, component boundaries and planned

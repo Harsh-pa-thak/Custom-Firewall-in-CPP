@@ -16,6 +16,7 @@
 #include <string>
 #include <string_view>
 #include <sys/socket.h>
+#include <sys/stat.h>
 #include <sys/un.h>
 #include <thread>
 #include <unistd.h>
@@ -150,6 +151,10 @@ void listener_lifecycle_tests(const TempDirectory& temporary) {
     {
         UnixSocketListener listener(socket_path.string());
         check(std::filesystem::exists(socket_path), "listener creates socket path");
+        struct stat info {};
+        check(::lstat(socket_path.c_str(), &info) == 0 && S_ISSOCK(info.st_mode) &&
+                  (info.st_mode & 0777) == 0600,
+              "default control socket is mode 0600");
         bool duplicate_failed = false;
         try {
             UnixSocketListener duplicate(socket_path.string());
@@ -193,6 +198,86 @@ void listener_lifecycle_tests(const TempDirectory& temporary) {
     check(contents == "replacement",
           "listener cleanup does not unlink a replaced path");
     std::filesystem::remove(replaced);
+
+    const auto grouped = temporary.path() / "grouped.sock";
+    {
+        UnixSocketListener listener(grouped.string(), ::getegid());
+        struct stat info {};
+        check(::lstat(grouped.c_str(), &info) == 0 && S_ISSOCK(info.st_mode) &&
+                  (info.st_mode & 0777) == 0660 && info.st_gid == ::getegid(),
+              "group listener creates mode 0660 socket with requested group");
+    }
+    check(!std::filesystem::exists(grouped), "group listener removes its socket path");
+}
+
+void access_control_server_tests(const TempDirectory& temporary) {
+    const uid_t other_uid = ::geteuid() == 0 ? 1 : 0;
+
+    {
+        const auto denied_path = temporary.path() / "denied.sock";
+        ControlAccessPolicy denied_policy(other_uid);
+        ControlServer server(denied_path.string(), denied_policy, 60);
+        bool invoked = false;
+        auto handler = [&](const ControlRequest&) -> ControlResponse {
+            invoked = true;
+            return {true, "should not run"};
+        };
+        auto client = connect_raw(server.path());
+        send_all(client.get(), encoded("STATUS"));
+        check(server.serve_one(handler), "server consumes denied peer connection");
+        auto response =
+            read_control_frame(client.get(), max_control_frame_payload_bytes, 300);
+        const auto* payload = std::get_if<std::string>(&response);
+        auto parsed = payload ? parse_control_response(*payload)
+                              : ControlResponseParseResult{std::string{"no frame"}};
+        const auto* error = std::get_if<ControlResponse>(&parsed);
+        check(error && !error->ok && error->message == "unauthorized" && !invoked,
+              "unmatched peer receives unauthorized without handler execution");
+    }
+
+    {
+        const auto read_path = temporary.path() / "read-only.sock";
+        ControlAccessPolicy read_policy(other_uid, ::getegid());
+        ControlServer server(read_path.string(), read_policy, 60);
+        struct stat info {};
+        check(::lstat(read_path.c_str(), &info) == 0 &&
+                  (info.st_mode & 0777) == 0660 && info.st_gid == ::getegid(),
+              "read-only group policy creates a group-readable socket");
+        int invoked = 0;
+        auto handler = [&](const ControlRequest&) -> ControlResponse {
+            ++invoked;
+            return {true, "allowed read"};
+        };
+        {
+            auto client = connect_raw(server.path());
+            send_all(client.get(), encoded("STATUS"));
+            check(server.serve_one(handler), "server accepts read-only peer STATUS");
+            auto response =
+                read_control_frame(client.get(), max_control_frame_payload_bytes, 300);
+            const auto* payload = std::get_if<std::string>(&response);
+            auto parsed = payload ? parse_control_response(*payload)
+                                  : ControlResponseParseResult{std::string{"no frame"}};
+            const auto* ok = std::get_if<ControlResponse>(&parsed);
+            check(ok && ok->ok && ok->message == "allowed read" && invoked == 1,
+                  "read-only peer may execute read requests");
+        }
+        {
+            auto client = connect_raw(server.path());
+            send_all(client.get(), encoded(
+                "RULES ADD allow tcp from any to any destination-port 22"));
+            check(server.serve_one(handler), "server consumes read-only mutation request");
+            auto response =
+                read_control_frame(client.get(), max_control_frame_payload_bytes, 300);
+            const auto* payload = std::get_if<std::string>(&response);
+            auto parsed = payload ? parse_control_response(*payload)
+                                  : ControlResponseParseResult{std::string{"no frame"}};
+            const auto* error = std::get_if<ControlResponse>(&parsed);
+            check(error && !error->ok &&
+                      error->message == "unauthorized: administrator access required" &&
+                      invoked == 1,
+                  "read-only peer cannot execute management requests");
+        }
+    }
 }
 
 void server_tests(const TempDirectory& temporary) {
@@ -334,6 +419,7 @@ void client_tests(const TempDirectory& temporary) {
 int main() {
     TempDirectory temporary;
     listener_lifecycle_tests(temporary);
+    access_control_server_tests(temporary);
     server_tests(temporary);
     client_tests(temporary);
     if (failures != 0) {

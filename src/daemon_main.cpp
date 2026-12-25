@@ -9,10 +9,12 @@
 
 #include <array>
 #include <cerrno>
+#include <charconv>
 #include <chrono>
 #include <csignal>
 #include <cstdint>
 #include <iostream>
+#include <limits>
 #include <memory>
 #include <optional>
 #include <poll.h>
@@ -20,6 +22,7 @@
 #include <string>
 #include <string_view>
 #include <sys/signalfd.h>
+#include <sys/types.h>
 #include <system_error>
 #include <type_traits>
 #include <unistd.h>
@@ -29,7 +32,7 @@
 namespace {
 
 void usage(std::ostream& out) {
-    out << "Usage: sentineld [--socket <path>] [--state <path>] <rule-file>\n"
+    out << "Usage: sentineld [--socket <path>] [--state <path>] [--read-group <gid>] <rule-file>\n"
            "       sentineld --help\n";
 }
 
@@ -115,12 +118,25 @@ struct DaemonOptions {
     std::string rule_file;
     std::string socket_path;
     std::optional<std::string> state_path;
+    std::optional<gid_t> read_group;
 };
+
+std::optional<gid_t> parse_group_id(std::string_view text) {
+    if (text.empty()) return std::nullopt;
+    std::uint64_t value = 0;
+    const auto result = std::from_chars(text.data(), text.data() + text.size(), value);
+    if (result.ec != std::errc{} || result.ptr != text.data() + text.size())
+        return std::nullopt;
+    if (value >= static_cast<std::uint64_t>(std::numeric_limits<gid_t>::max()))
+        return std::nullopt;
+    return static_cast<gid_t>(value);
+}
 
 std::optional<DaemonOptions> parse_options(int argc, char* argv[]) {
     std::optional<std::string> rule_file;
     std::optional<std::string> socket_path;
     std::optional<std::string> state_path;
+    std::optional<gid_t> read_group;
     const auto parse_path = [&](int index, std::size_t max_bytes) -> std::optional<std::string> {
         if (index >= argc) return std::nullopt;
         const std::string_view path{argv[index]};
@@ -146,6 +162,13 @@ std::optional<DaemonOptions> parse_options(int argc, char* argv[]) {
             state_path = std::move(*path);
             continue;
         }
+        if (argument == "--read-group") {
+            if (read_group || index + 1 >= argc) return std::nullopt;
+            const auto group = parse_group_id(argv[++index]);
+            if (!group) return std::nullopt;
+            read_group = *group;
+            continue;
+        }
         if (argument.starts_with('-') || rule_file) return std::nullopt;
         rule_file = std::string(argument);
     }
@@ -154,6 +177,7 @@ std::optional<DaemonOptions> parse_options(int argc, char* argv[]) {
         std::move(*rule_file),
         socket_path.value_or(std::string(sentinel::default_management_socket)),
         std::move(state_path),
+        read_group,
     };
 }
 
@@ -224,7 +248,8 @@ int main(int argc, char* argv[]) try {
         std::cerr << "sentineld: invalid lifecycle start\n";
         return 1;
     }
-    sentinel::ControlServer control(options->socket_path, sentinel::default_control_io_timeout_ms);
+    sentinel::ControlServer control(options->socket_path, options->read_group,
+                                    sentinel::default_control_io_timeout_ms);
     const auto request_handler =
         [&](const sentinel::ControlRequest& request) -> sentinel::ControlResponse {
         return std::visit(
@@ -313,6 +338,7 @@ int main(int argc, char* argv[]) try {
               << action_name(policy->default_action())
               << " control-socket=" << control.path()
               << " (no packet queue attached)";
+    if (options->read_group) std::cout << " read-group=" << *options->read_group;
     if (options->state_path) std::cout << " persistence=" << *options->state_path;
     std::cout << '\n' << std::flush;
 

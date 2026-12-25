@@ -13,7 +13,9 @@
 
 namespace sentinel {
 
-UnixSocketListener::UnixSocketListener(std::string path) : path_(std::move(path)) {
+UnixSocketListener::UnixSocketListener(std::string path,
+                                       std::optional<gid_t> read_only_group)
+    : path_(std::move(path)) {
     if (path_.empty() || path_.find('\0') != std::string::npos) {
         throw std::invalid_argument("control socket path must be non-empty without NUL");
     }
@@ -40,11 +42,37 @@ UnixSocketListener::UnixSocketListener(std::string path) : path_(std::move(path)
     bound_ = true;
 
     struct stat info {};
-    if (::lstat(path_.c_str(), &info) == 0) {
-        have_identity_ = true;
-        device_ = info.st_dev;
-        inode_ = info.st_ino;
+    if (::lstat(path_.c_str(), &info) != 0) {
+        const int error = errno;
+        cleanup();
+        throw std::system_error(error, std::generic_category(),
+                                "inspect control socket " + path_);
     }
+    have_identity_ = true;
+    device_ = info.st_dev;
+    inode_ = info.st_ino;
+
+    if (read_only_group &&
+        ::chown(path_.c_str(), static_cast<uid_t>(-1), *read_only_group) != 0) {
+        const int error = errno;
+        cleanup();
+        throw std::system_error(error, std::generic_category(),
+                                "set control socket group " + path_);
+    }
+    if (::chmod(path_.c_str(), read_only_group ? 0660 : 0600) != 0) {
+        const int error = errno;
+        cleanup();
+        throw std::system_error(error, std::generic_category(),
+                                "set control socket permissions " + path_);
+    }
+    struct stat secured {};
+    if (::lstat(path_.c_str(), &secured) != 0 || secured.st_dev != device_ ||
+        secured.st_ino != inode_) {
+        cleanup();
+        throw std::runtime_error("control socket path changed while setting permissions: " +
+                                 path_);
+    }
+
     if (::listen(fd_, 8) != 0) {
         const int error = errno;
         cleanup();

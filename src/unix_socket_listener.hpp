@@ -9,7 +9,9 @@ namespace sentinel {
 class UnixSocketListener {
 public:
     // Binds a new stream socket; existing paths are never unlinked.
-    explicit UnixSocketListener(std::string path);
+    // Owner-only (0600) unless a read-only group (0660) is requested.
+    explicit UnixSocketListener(std::string path,
+                                std::optional<gid_t> read_only_group = std::nullopt);
     ~UnixSocketListener();
     UnixSocketListener(const UnixSocketListener&) = delete;
     UnixSocketListener& operator=(const UnixSocketListener&) = delete;

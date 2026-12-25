@@ -1,10 +1,12 @@
 #pragma once
 
+#include "control_access.hpp"
 #include "control_io.hpp"
 #include "control_protocol.hpp"
 #include "unix_socket_listener.hpp"
 
 #include <functional>
+#include <optional>
 #include <string>
 
 namespace sentinel {
@@ -15,6 +17,11 @@ public:
 
     explicit ControlServer(const std::string& socket_path,
                            int io_timeout_ms = default_control_io_timeout_ms);
+    ControlServer(const std::string& socket_path,
+                  std::optional<gid_t> read_only_group,
+                  int io_timeout_ms = default_control_io_timeout_ms);
+    ControlServer(const std::string& socket_path, ControlAccessPolicy policy,
+                  int io_timeout_ms = default_control_io_timeout_ms);
     ControlServer(const ControlServer&) = delete;
     ControlServer& operator=(const ControlServer&) = delete;
     ControlServer(ControlServer&&) = delete;
@@ -29,6 +36,7 @@ public:
 
 private:
     UnixSocketListener listener_;
+    ControlAccessPolicy policy_;
     int io_timeout_ms_;
 };
 

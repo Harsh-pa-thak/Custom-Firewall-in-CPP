@@ -122,6 +122,7 @@ CMakeFiles/control_socket_tests.dir/tests/control_socket_tests.cpp.o: \
  /usr/include/c++/16/bits/cxxabi_init_exception.h \
  /usr/include/c++/16/typeinfo /usr/include/c++/16/bits/nested_exception.h \
  /home/anafterburner/Code/Firewall/src/control_server.hpp \
+ /home/anafterburner/Code/Firewall/src/control_access.hpp \
  /home/anafterburner/Code/Firewall/src/unix_socket_listener.hpp \
  /usr/include/c++/16/functional /usr/include/c++/16/bits/refwrap.h \
  /usr/include/c++/16/bits/std_function.h \
@@ -214,7 +215,12 @@ CMakeFiles/control_socket_tests.dir/tests/control_socket_tests.cpp.o: \
  /usr/include/bits/sockaddr.h /usr/include/asm/socket.h \
  /usr/include/asm-generic/socket.h /usr/include/asm/sockios.h \
  /usr/include/asm-generic/sockios.h \
- /usr/include/bits/types/struct_osockaddr.h /usr/include/sys/un.h \
+ /usr/include/bits/types/struct_osockaddr.h /usr/include/sys/stat.h \
+ /usr/include/bits/stat.h /usr/include/bits/struct_stat.h \
+ /usr/include/bits/statx.h /usr/include/linux/stat.h \
+ /usr/include/bits/statx-generic.h \
+ /usr/include/bits/types/struct_statx_timestamp.h \
+ /usr/include/bits/types/struct_statx.h /usr/include/sys/un.h \
  /usr/include/c++/16/thread /usr/include/c++/16/stop_token \
  /usr/include/c++/16/atomic /usr/include/c++/16/bits/atomic_base.h \
  /usr/include/c++/16/bits/atomic_lockfree_defines.h \

@@ -33,6 +33,7 @@
 /home/anafterburner/Code/Firewall/build/CMakeFiles/cli_command_tests.dir
 /home/anafterburner/Code/Firewall/build/CMakeFiles/control_protocol_tests.dir
 /home/anafterburner/Code/Firewall/build/CMakeFiles/control_socket_tests.dir
+/home/anafterburner/Code/Firewall/build/CMakeFiles/control_access_tests.dir
 /home/anafterburner/Code/Firewall/build/CMakeFiles/policy_manager_tests.dir
 /home/anafterburner/Code/Firewall/build/CMakeFiles/policy_storage_tests.dir
 /home/anafterburner/Code/Firewall/build/CMakeFiles/stateful_firewall_tests.dir

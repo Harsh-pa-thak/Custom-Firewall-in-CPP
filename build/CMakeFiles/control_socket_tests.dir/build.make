@@ -114,10 +114,24 @@ CMakeFiles/control_socket_tests.dir/src/control_io.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/control_socket_tests.dir/src/control_io.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anafterburner/Code/Firewall/src/control_io.cpp -o CMakeFiles/control_socket_tests.dir/src/control_io.cpp.s
 
+CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o: CMakeFiles/control_socket_tests.dir/flags.make
+CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o: /home/anafterburner/Code/Firewall/src/control_access.cpp
+CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o: CMakeFiles/control_socket_tests.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o -MF CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o.d -o CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o -c /home/anafterburner/Code/Firewall/src/control_access.cpp
+
+CMakeFiles/control_socket_tests.dir/src/control_access.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/control_socket_tests.dir/src/control_access.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anafterburner/Code/Firewall/src/control_access.cpp > CMakeFiles/control_socket_tests.dir/src/control_access.cpp.i
+
+CMakeFiles/control_socket_tests.dir/src/control_access.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/control_socket_tests.dir/src/control_access.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anafterburner/Code/Firewall/src/control_access.cpp -o CMakeFiles/control_socket_tests.dir/src/control_access.cpp.s
+
 CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o: CMakeFiles/control_socket_tests.dir/flags.make
 CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o: /home/anafterburner/Code/Firewall/src/unix_socket_listener.cpp
 CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o: CMakeFiles/control_socket_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o -MF CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o.d -o CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o -c /home/anafterburner/Code/Firewall/src/unix_socket_listener.cpp
 
 CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.i: cmake_force
@@ -131,7 +145,7 @@ CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.s: cmake_force
 CMakeFiles/control_socket_tests.dir/src/control_server.cpp.o: CMakeFiles/control_socket_tests.dir/flags.make
 CMakeFiles/control_socket_tests.dir/src/control_server.cpp.o: /home/anafterburner/Code/Firewall/src/control_server.cpp
 CMakeFiles/control_socket_tests.dir/src/control_server.cpp.o: CMakeFiles/control_socket_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/control_socket_tests.dir/src/control_server.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/control_socket_tests.dir/src/control_server.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/control_socket_tests.dir/src/control_server.cpp.o -MF CMakeFiles/control_socket_tests.dir/src/control_server.cpp.o.d -o CMakeFiles/control_socket_tests.dir/src/control_server.cpp.o -c /home/anafterburner/Code/Firewall/src/control_server.cpp
 
 CMakeFiles/control_socket_tests.dir/src/control_server.cpp.i: cmake_force
@@ -145,7 +159,7 @@ CMakeFiles/control_socket_tests.dir/src/control_server.cpp.s: cmake_force
 CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o: CMakeFiles/control_socket_tests.dir/flags.make
 CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o: /home/anafterburner/Code/Firewall/src/control_client.cpp
 CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o: CMakeFiles/control_socket_tests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o -MF CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o.d -o CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o -c /home/anafterburner/Code/Firewall/src/control_client.cpp
 
 CMakeFiles/control_socket_tests.dir/src/control_client.cpp.i: cmake_force
@@ -161,6 +175,7 @@ control_socket_tests_OBJECTS = \
 "CMakeFiles/control_socket_tests.dir/tests/control_socket_tests.cpp.o" \
 "CMakeFiles/control_socket_tests.dir/src/control_protocol.cpp.o" \
 "CMakeFiles/control_socket_tests.dir/src/control_io.cpp.o" \
+"CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o" \
 "CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o" \
 "CMakeFiles/control_socket_tests.dir/src/control_server.cpp.o" \
 "CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o"
@@ -171,13 +186,14 @@ control_socket_tests_EXTERNAL_OBJECTS =
 control_socket_tests: CMakeFiles/control_socket_tests.dir/tests/control_socket_tests.cpp.o
 control_socket_tests: CMakeFiles/control_socket_tests.dir/src/control_protocol.cpp.o
 control_socket_tests: CMakeFiles/control_socket_tests.dir/src/control_io.cpp.o
+control_socket_tests: CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o
 control_socket_tests: CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o
 control_socket_tests: CMakeFiles/control_socket_tests.dir/src/control_server.cpp.o
 control_socket_tests: CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o
 control_socket_tests: CMakeFiles/control_socket_tests.dir/build.make
 control_socket_tests: CMakeFiles/control_socket_tests.dir/compiler_depend.ts
 control_socket_tests: CMakeFiles/control_socket_tests.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable control_socket_tests"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable control_socket_tests"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/control_socket_tests.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

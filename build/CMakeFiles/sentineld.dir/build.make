@@ -184,10 +184,24 @@ CMakeFiles/sentineld.dir/src/control_io.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sentineld.dir/src/control_io.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anafterburner/Code/Firewall/src/control_io.cpp -o CMakeFiles/sentineld.dir/src/control_io.cpp.s
 
+CMakeFiles/sentineld.dir/src/control_access.cpp.o: CMakeFiles/sentineld.dir/flags.make
+CMakeFiles/sentineld.dir/src/control_access.cpp.o: /home/anafterburner/Code/Firewall/src/control_access.cpp
+CMakeFiles/sentineld.dir/src/control_access.cpp.o: CMakeFiles/sentineld.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/sentineld.dir/src/control_access.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sentineld.dir/src/control_access.cpp.o -MF CMakeFiles/sentineld.dir/src/control_access.cpp.o.d -o CMakeFiles/sentineld.dir/src/control_access.cpp.o -c /home/anafterburner/Code/Firewall/src/control_access.cpp
+
+CMakeFiles/sentineld.dir/src/control_access.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sentineld.dir/src/control_access.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/anafterburner/Code/Firewall/src/control_access.cpp > CMakeFiles/sentineld.dir/src/control_access.cpp.i
+
+CMakeFiles/sentineld.dir/src/control_access.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sentineld.dir/src/control_access.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/anafterburner/Code/Firewall/src/control_access.cpp -o CMakeFiles/sentineld.dir/src/control_access.cpp.s
+
 CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o: CMakeFiles/sentineld.dir/flags.make
 CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o: /home/anafterburner/Code/Firewall/src/unix_socket_listener.cpp
 CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o: CMakeFiles/sentineld.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o -MF CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o.d -o CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o -c /home/anafterburner/Code/Firewall/src/unix_socket_listener.cpp
 
 CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.i: cmake_force
@@ -201,7 +215,7 @@ CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.s: cmake_force
 CMakeFiles/sentineld.dir/src/control_server.cpp.o: CMakeFiles/sentineld.dir/flags.make
 CMakeFiles/sentineld.dir/src/control_server.cpp.o: /home/anafterburner/Code/Firewall/src/control_server.cpp
 CMakeFiles/sentineld.dir/src/control_server.cpp.o: CMakeFiles/sentineld.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/sentineld.dir/src/control_server.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/sentineld.dir/src/control_server.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/sentineld.dir/src/control_server.cpp.o -MF CMakeFiles/sentineld.dir/src/control_server.cpp.o.d -o CMakeFiles/sentineld.dir/src/control_server.cpp.o -c /home/anafterburner/Code/Firewall/src/control_server.cpp
 
 CMakeFiles/sentineld.dir/src/control_server.cpp.i: cmake_force
@@ -222,6 +236,7 @@ sentineld_OBJECTS = \
 "CMakeFiles/sentineld.dir/src/policy_storage.cpp.o" \
 "CMakeFiles/sentineld.dir/src/control_protocol.cpp.o" \
 "CMakeFiles/sentineld.dir/src/control_io.cpp.o" \
+"CMakeFiles/sentineld.dir/src/control_access.cpp.o" \
 "CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o" \
 "CMakeFiles/sentineld.dir/src/control_server.cpp.o"
 
@@ -236,13 +251,14 @@ sentineld: CMakeFiles/sentineld.dir/src/policy_manager.cpp.o
 sentineld: CMakeFiles/sentineld.dir/src/policy_storage.cpp.o
 sentineld: CMakeFiles/sentineld.dir/src/control_protocol.cpp.o
 sentineld: CMakeFiles/sentineld.dir/src/control_io.cpp.o
+sentineld: CMakeFiles/sentineld.dir/src/control_access.cpp.o
 sentineld: CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o
 sentineld: CMakeFiles/sentineld.dir/src/control_server.cpp.o
 sentineld: CMakeFiles/sentineld.dir/build.make
 sentineld: CMakeFiles/sentineld.dir/compiler_depend.ts
 sentineld: libsentinel_state.a
 sentineld: CMakeFiles/sentineld.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX executable sentineld"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/anafterburner/Code/Firewall/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Linking CXX executable sentineld"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/sentineld.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

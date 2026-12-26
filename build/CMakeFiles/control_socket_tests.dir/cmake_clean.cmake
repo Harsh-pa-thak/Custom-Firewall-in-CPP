@@ -1,5 +1,7 @@
 file(REMOVE_RECURSE
   "CMakeFiles/control_socket_tests.dir/link.d"
+  "CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o"
+  "CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o.d"
   "CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o"
   "CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o.d"
   "CMakeFiles/control_socket_tests.dir/src/control_io.cpp.o"

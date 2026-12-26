@@ -582,6 +582,19 @@ control_socket_tests/fast:
 .PHONY : control_socket_tests/fast
 
 #=============================================================================
+# Target rules for targets named control_access_tests
+
+# Build rule for target.
+control_access_tests: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 control_access_tests
+.PHONY : control_access_tests
+
+# fast build rule for target.
+control_access_tests/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_access_tests.dir/build.make CMakeFiles/control_access_tests.dir/build
+.PHONY : control_access_tests/fast
+
+#=============================================================================
 # Target rules for targets named policy_manager_tests
 
 # Build rule for target.
@@ -1049,6 +1062,36 @@ src/connection_table.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/src/connection_table.cpp.s
 .PHONY : src/connection_table.cpp.s
 
+src/control_access.o: src/control_access.cpp.o
+.PHONY : src/control_access.o
+
+# target to build an object file
+src/control_access.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_access.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_access_tests.dir/build.make CMakeFiles/control_access_tests.dir/src/control_access.cpp.o
+.PHONY : src/control_access.cpp.o
+
+src/control_access.i: src/control_access.cpp.i
+.PHONY : src/control_access.i
+
+# target to preprocess a source file
+src/control_access.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_access.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_access.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_access_tests.dir/build.make CMakeFiles/control_access_tests.dir/src/control_access.cpp.i
+.PHONY : src/control_access.cpp.i
+
+src/control_access.s: src/control_access.cpp.s
+.PHONY : src/control_access.s
+
+# target to generate assembly for a file
+src/control_access.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_access.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_access.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_access_tests.dir/build.make CMakeFiles/control_access_tests.dir/src/control_access.cpp.s
+.PHONY : src/control_access.cpp.s
+
 src/control_client.o: src/control_client.cpp.o
 .PHONY : src/control_client.o
 
@@ -1115,6 +1158,7 @@ src/control_protocol.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_protocol.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/src/control_protocol.cpp.o
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_protocol.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_access_tests.dir/build.make CMakeFiles/control_access_tests.dir/src/control_protocol.cpp.o
 .PHONY : src/control_protocol.cpp.o
 
 src/control_protocol.i: src/control_protocol.cpp.i
@@ -1126,6 +1170,7 @@ src/control_protocol.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_protocol.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/src/control_protocol.cpp.i
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_protocol.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_access_tests.dir/build.make CMakeFiles/control_access_tests.dir/src/control_protocol.cpp.i
 .PHONY : src/control_protocol.cpp.i
 
 src/control_protocol.s: src/control_protocol.cpp.s
@@ -1137,6 +1182,7 @@ src/control_protocol.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentineld.dir/build.make CMakeFiles/sentineld.dir/src/control_protocol.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_protocol_tests.dir/build.make CMakeFiles/control_protocol_tests.dir/src/control_protocol.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_socket_tests.dir/build.make CMakeFiles/control_socket_tests.dir/src/control_protocol.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_access_tests.dir/build.make CMakeFiles/control_access_tests.dir/src/control_protocol.cpp.s
 .PHONY : src/control_protocol.cpp.s
 
 src/control_server.o: src/control_server.cpp.o
@@ -2114,6 +2160,30 @@ tests/connection_table_tests.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/connection_table_tests.dir/build.make CMakeFiles/connection_table_tests.dir/tests/connection_table_tests.cpp.s
 .PHONY : tests/connection_table_tests.cpp.s
 
+tests/control_access_tests.o: tests/control_access_tests.cpp.o
+.PHONY : tests/control_access_tests.o
+
+# target to build an object file
+tests/control_access_tests.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_access_tests.dir/build.make CMakeFiles/control_access_tests.dir/tests/control_access_tests.cpp.o
+.PHONY : tests/control_access_tests.cpp.o
+
+tests/control_access_tests.i: tests/control_access_tests.cpp.i
+.PHONY : tests/control_access_tests.i
+
+# target to preprocess a source file
+tests/control_access_tests.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_access_tests.dir/build.make CMakeFiles/control_access_tests.dir/tests/control_access_tests.cpp.i
+.PHONY : tests/control_access_tests.cpp.i
+
+tests/control_access_tests.s: tests/control_access_tests.cpp.s
+.PHONY : tests/control_access_tests.s
+
+# target to generate assembly for a file
+tests/control_access_tests.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/control_access_tests.dir/build.make CMakeFiles/control_access_tests.dir/tests/control_access_tests.cpp.s
+.PHONY : tests/control_access_tests.cpp.s
+
 tests/control_protocol_tests.o: tests/control_protocol_tests.cpp.o
 .PHONY : tests/control_protocol_tests.o
 
@@ -2898,6 +2968,7 @@ help:
 	@echo "... cli_command_tests"
 	@echo "... connection_rate_detector_tests"
 	@echo "... connection_table_tests"
+	@echo "... control_access_tests"
 	@echo "... control_protocol_tests"
 	@echo "... control_socket_tests"
 	@echo "... daemon_lifecycle_tests"
@@ -2941,6 +3012,9 @@ help:
 	@echo "... src/connection_table.o"
 	@echo "... src/connection_table.i"
 	@echo "... src/connection_table.s"
+	@echo "... src/control_access.o"
+	@echo "... src/control_access.i"
+	@echo "... src/control_access.s"
 	@echo "... src/control_client.o"
 	@echo "... src/control_client.i"
 	@echo "... src/control_client.s"
@@ -3055,6 +3129,9 @@ help:
 	@echo "... tests/connection_table_tests.o"
 	@echo "... tests/connection_table_tests.i"
 	@echo "... tests/connection_table_tests.s"
+	@echo "... tests/control_access_tests.o"
+	@echo "... tests/control_access_tests.i"
+	@echo "... tests/control_access_tests.s"
 	@echo "... tests/control_protocol_tests.o"
 	@echo "... tests/control_protocol_tests.i"
 	@echo "... tests/control_protocol_tests.s"

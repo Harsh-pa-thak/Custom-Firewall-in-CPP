@@ -99,6 +99,7 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/cli_command_tests.dir/DependInfo.cmake"
   "CMakeFiles/control_protocol_tests.dir/DependInfo.cmake"
   "CMakeFiles/control_socket_tests.dir/DependInfo.cmake"
+  "CMakeFiles/control_access_tests.dir/DependInfo.cmake"
   "CMakeFiles/policy_manager_tests.dir/DependInfo.cmake"
   "CMakeFiles/policy_storage_tests.dir/DependInfo.cmake"
   "CMakeFiles/stateful_firewall_tests.dir/DependInfo.cmake"

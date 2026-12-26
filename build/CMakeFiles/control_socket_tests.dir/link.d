@@ -5,6 +5,7 @@ control_socket_tests: \
   CMakeFiles/control_socket_tests.dir/tests/control_socket_tests.cpp.o \
   CMakeFiles/control_socket_tests.dir/src/control_protocol.cpp.o \
   CMakeFiles/control_socket_tests.dir/src/control_io.cpp.o \
+  CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o \
   CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o \
   CMakeFiles/control_socket_tests.dir/src/control_server.cpp.o \
   CMakeFiles/control_socket_tests.dir/src/control_client.cpp.o \
@@ -54,6 +55,8 @@ CMakeFiles/control_socket_tests.dir/tests/control_socket_tests.cpp.o:
 CMakeFiles/control_socket_tests.dir/src/control_protocol.cpp.o:
 
 CMakeFiles/control_socket_tests.dir/src/control_io.cpp.o:
+
+CMakeFiles/control_socket_tests.dir/src/control_access.cpp.o:
 
 CMakeFiles/control_socket_tests.dir/src/unix_socket_listener.cpp.o:
 

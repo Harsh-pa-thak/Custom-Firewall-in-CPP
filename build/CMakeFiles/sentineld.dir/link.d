@@ -10,6 +10,7 @@ sentineld: \
   CMakeFiles/sentineld.dir/src/policy_storage.cpp.o \
   CMakeFiles/sentineld.dir/src/control_protocol.cpp.o \
   CMakeFiles/sentineld.dir/src/control_io.cpp.o \
+  CMakeFiles/sentineld.dir/src/control_access.cpp.o \
   CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o \
   CMakeFiles/sentineld.dir/src/control_server.cpp.o \
   libsentinel_state.a \
@@ -69,6 +70,8 @@ CMakeFiles/sentineld.dir/src/policy_storage.cpp.o:
 CMakeFiles/sentineld.dir/src/control_protocol.cpp.o:
 
 CMakeFiles/sentineld.dir/src/control_io.cpp.o:
+
+CMakeFiles/sentineld.dir/src/control_access.cpp.o:
 
 CMakeFiles/sentineld.dir/src/unix_socket_listener.cpp.o:
 

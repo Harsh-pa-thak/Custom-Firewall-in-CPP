@@ -1,5 +1,7 @@
 file(REMOVE_RECURSE
   "CMakeFiles/sentineld.dir/link.d"
+  "CMakeFiles/sentineld.dir/src/control_access.cpp.o"
+  "CMakeFiles/sentineld.dir/src/control_access.cpp.o.d"
   "CMakeFiles/sentineld.dir/src/control_io.cpp.o"
   "CMakeFiles/sentineld.dir/src/control_io.cpp.o.d"
   "CMakeFiles/sentineld.dir/src/control_protocol.cpp.o"

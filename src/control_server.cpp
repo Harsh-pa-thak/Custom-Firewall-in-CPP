@@ -46,15 +46,20 @@ bool ControlServer::serve_one(const Handler& handler) {
         static_cast<void>(write_control_frame(
             *accepted, serialize_control_response(response), io_timeout_ms_));
     };
+    const auto deny = [&](const char* reason) {
+        static_cast<void>(read_control_frame(
+            *accepted, max_control_request_payload_bytes, io_timeout_ms_));
+        reply({false, reason});
+    };
 
     const auto credentials = read_control_peer_credentials(*accepted);
     if (!credentials) {
-        reply({false, "unauthorized"});
+        deny("unauthorized");
         return true;
     }
     const ControlRole role = policy_.classify(*credentials);
     if (role == ControlRole::denied) {
-        reply({false, "unauthorized"});
+        deny("unauthorized");
         return true;
     }
 

@@ -34,7 +34,8 @@ See [the live procedure](docs/m6-live.md). M6 was closed on 2026-12-22 at
 the student's request after partial MCQ review; remaining learning verification
 was waived, with corrections and revisit topics recorded in LEARNING_LOG.md.
 
-M7 management is implemented through M7.10. `sentinel` is the unprivileged one-shot CLI:
+M7 management is implemented through M7.10 and closed on 2026-12-26 after
+isolated-VM live verification. `sentinel` is the unprivileged one-shot CLI:
 offline commands stay local, while management commands use a Unix domain
 socket to talk to `sentineld`. The M7.2 parser (`src/cli_command.hpp/.cpp`) is
 now wired into the M7.4 dispatcher in `src/main.cpp`: syntax and range errors
@@ -78,10 +79,17 @@ other peers receive `ERR unauthorized`. `--read-group` accepts decimal GIDs
 `0`–`4294967294`, matches only the peer's effective GID, and requires a
 trusted parent directory for the socket; denied attempts are not logged.
 `sentinel-stateful` remains the isolated-VM NFQUEUE
-runner. See [docs/cli.md](docs/cli.md) and
-[the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
-for the command reference, exit codes, component boundaries and planned
-milestones.
+runner. Live verification on 2026-12-26 passed firewall VM CTest 48/48,
+`tests/lab/m7_live.py` 8/8 management checks, and one accepted ICMP echo
+request through the existing NFQUEUE probe; it also fixed dangling test
+parse-result pointers, stale FIFO reuse, and a denied-peer reset that could
+discard `ERR unauthorized`. Host normal, strict and UBSan CTest passed 45/45
+after the fixes. M7 closed at the student's request; no M7.10+ learning
+questions were answered and remaining learning review is waived rather than
+recorded as demonstrated mastery. M8 has not started. See
+[docs/cli.md](docs/cli.md), [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
+and [the M7 live procedure](docs/m7-live.md) for the command reference, exit
+codes, component boundaries and evidence.
 
 `sentinel replay-state RULES TRACE [MAX-ENTRIES]` evaluates timestamped raw-IPv4
 hex lines without privileges. Each trace line is `milliseconds IPv4-hex`.

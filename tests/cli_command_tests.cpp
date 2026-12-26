@@ -133,7 +133,8 @@ void inspect_pcap_parsing() {
           "inspect-pcap accepts a maximum-size path argument");
     const std::string long_path(max_cli_argument_bytes + 1, 'p');
     const std::array<std::string_view, 2> over_limit{"inspect-pcap", long_path};
-    const auto* too_long = error(parse_command(over_limit));
+    const auto over_limit_result = parse_command(over_limit);
+    const auto* too_long = error(over_limit_result);
     check(too_long && too_long->code == CliParseErrorCode::invalid_argument_value,
           "inspect-pcap rejects over-limit path arguments");
 }
@@ -145,9 +146,12 @@ void replay_state_parsing() {
           default_command->trace_path == "trace" &&
           default_command->max_entries == default_replay_max_entries,
           "replay-state uses the documented default entry limit");
-    const auto zero = action<ReplayStateCommand>(parse({"replay-state", "r", "t", "0"}));
-    const auto max = action<ReplayStateCommand>(parse({"replay-state", "r", "t", "65536"}));
-    const auto padded = action<ReplayStateCommand>(parse({"replay-state", "r", "t", "0001"}));
+    const auto zero_result = parse({"replay-state", "r", "t", "0"});
+    const auto max_result = parse({"replay-state", "r", "t", "65536"});
+    const auto padded_result = parse({"replay-state", "r", "t", "0001"});
+    const auto* zero = action<ReplayStateCommand>(zero_result);
+    const auto* max = action<ReplayStateCommand>(max_result);
+    const auto* padded = action<ReplayStateCommand>(padded_result);
     check(zero && zero->max_entries == 0 && max && max->max_entries == 65536 &&
           padded && padded->max_entries == 1,
           "replay-state accepts entry-limit boundaries and leading zeros");
@@ -171,8 +175,10 @@ void replay_state_parsing() {
 }
 
 void capture_parsing() {
-    const auto first = action<CaptureCommand>(parse({"capture", "enp0s3", "1", "1"}));
-    const auto last = action<CaptureCommand>(parse({"capture", "enp0s3", "60", "1000"}));
+    const auto first_result = parse({"capture", "enp0s3", "1", "1"});
+    const auto last_result = parse({"capture", "enp0s3", "60", "1000"});
+    const auto* first = action<CaptureCommand>(first_result);
+    const auto* last = action<CaptureCommand>(last_result);
     check(first && first->interface == "enp0s3" && first->seconds == 1 &&
           first->max_packets == 1 && last && last->seconds == 60 &&
           last->max_packets == 1000,
@@ -297,7 +303,8 @@ void socket_option_validation() {
           "maximum Unix socket path length is accepted");
     const std::string long_socket(max_unix_socket_path_bytes + 1, 's');
     const std::array<std::string_view, 3> over_limit{"--socket", long_socket, "status"};
-    const auto* too_long = error(parse_command(over_limit));
+    const auto over_limit_result = parse_command(over_limit);
+    const auto* too_long = error(over_limit_result);
     check(too_long && too_long->code == CliParseErrorCode::invalid_argument_value &&
           too_long->message.find("107") != std::string::npos,
           "over-limit Unix socket path is rejected");

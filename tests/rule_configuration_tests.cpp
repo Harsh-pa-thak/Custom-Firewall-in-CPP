@@ -111,6 +111,7 @@ int main(int argc, char** argv) {
     check(directory_error && directory_error->message.find("regular") != std::string::npos,
           "directory read error reports non-regular file");
     const auto fifo_path = dir / "rules.pipe";
+    std::filesystem::remove(fifo_path);
     const bool fifo_created = ::mkfifo(fifo_path.c_str(), 0600) == 0;
     check(fifo_created, "fixture creates named pipe");
     if (fifo_created) {

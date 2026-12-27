@@ -86,7 +86,13 @@ parse-result pointers, stale FIFO reuse, and a denied-peer reset that could
 discard `ERR unauthorized`. Host normal, strict and UBSan CTest passed 45/45
 after the fixes. M7 closed at the student's request; no M7.10+ learning
 questions were answered and remaining learning review is waived rather than
-recorded as demonstrated mastery. M8 has not started. See
+recorded as demonstrated mastery. M8 has started: M8.1 added
+`tests/parser_adversarial_tests.cpp` (`parser_adversarial`, labels
+`parser;security`) with exhaustive valid/adversarial field and bounded
+mutation checks; host normal, strict warnings and UBSan trap CTest passed 46/46
+on 2026-12-27, with no production parser change. M8.1 closed on 2026-12-27
+after the student requested model answers to its two review questions; M8.2
+has not started. See
 [docs/cli.md](docs/cli.md), [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 and [the M7 live procedure](docs/m7-live.md) for the command reference, exit
 codes, component boundaries and evidence.

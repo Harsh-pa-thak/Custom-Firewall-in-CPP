@@ -91,8 +91,13 @@ recorded as demonstrated mastery. M8 has started: M8.1 added
 `parser;security`) with exhaustive valid/adversarial field and bounded
 mutation checks; host normal, strict warnings and UBSan trap CTest passed 46/46
 on 2026-12-27, with no production parser change. M8.1 closed on 2026-12-27
-after the student requested model answers to its two review questions; M8.2
-has not started. See
+after the student requested model answers to its two review questions. M8.2
+added `tests/rule_engine_conflict_tests.cpp` (`rule_engine_conflict`, labels
+`rules;security`) with condition-combination matrices, exhaustive conflict
+sequences and permutations, prefix-ladder conflicts, invalid-rule propagation
+and 4,096-rule list boundaries; host normal, strict warnings and UBSan trap
+CTest each passed 47/47 on 2026-12-27 with no production change. M8.2 awaits
+student review/approval before closure; M8.3 has not started. See
 [docs/cli.md](docs/cli.md), [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 and [the M7 live procedure](docs/m7-live.md) for the command reference, exit
 codes, component boundaries and evidence.

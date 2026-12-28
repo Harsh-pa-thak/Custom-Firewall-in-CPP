@@ -96,8 +96,17 @@ added `tests/rule_engine_conflict_tests.cpp` (`rule_engine_conflict`, labels
 `rules;security`) with condition-combination matrices, exhaustive conflict
 sequences and permutations, prefix-ladder conflicts, invalid-rule propagation
 and 4,096-rule list boundaries; host normal, strict warnings and UBSan trap
-CTest each passed 47/47 on 2026-12-27 with no production change. M8.2 awaits
-student review/approval before closure; M8.3 has not started. See
+CTest each passed 47/47 on 2026-12-27 with no production change. M8.2 closed
+on 2026-12-28 when the student directed proceeding without answering its review
+questions. M8.3 added `tests/connection_tracking_tests.cpp`
+(`connection_tracking`, labels `state;security`) with exhaustive TCP flag and
+ECN/URG matrices, sequence/window and wrap boundaries, six-phase timeout and
+fixed-tombstone checks, UDP behavior, invalid-input non-mutation, all 256
+protocol dispatch paths, config/capacity limits and monotonic-clock edge
+cases; host normal, strict warnings and UBSan trap CTest each passed 48/48 on
+2026-12-28 with no production change. M8.3 closed on 2026-12-28 after student
+review, with the Q3 memory-safety/performance qualification recorded; the
+student requested stopping after M8.3, so M8.4 has not started. See
 [docs/cli.md](docs/cli.md), [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 and [the M7 live procedure](docs/m7-live.md) for the command reference, exit
 codes, component boundaries and evidence.

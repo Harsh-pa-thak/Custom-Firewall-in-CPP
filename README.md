@@ -105,8 +105,15 @@ fixed-tombstone checks, UDP behavior, invalid-input non-mutation, all 256
 protocol dispatch paths, config/capacity limits and monotonic-clock edge
 cases; host normal, strict warnings and UBSan trap CTest each passed 48/48 on
 2026-12-28 with no production change. M8.3 closed on 2026-12-28 after student
-review, with the Q3 memory-safety/performance qualification recorded; the
-student requested stopping after M8.3, so M8.4 has not started. See
+review, with the Q3 memory-safety/performance qualification recorded. M8.4
+added `tests/ids_security_tests.cpp` (`ids_security`, labels `ids;security`)
+covering detector configuration validation, exhaustive protocol/direction and
+TCP-flag matrices, sliding-window and capacity/expiry boundaries, pipeline and
+firewall integration, temporary-blocking errors, and deterministic alert
+serialization; host normal, strict warnings and UBSan trap CTest each passed
+49/49 on 2026-12-28 with no production change. M8.4 verification is awaiting
+student review; the student requested stopping there, so M8.5 has not started.
+See
 [docs/cli.md](docs/cli.md), [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 and [the M7 live procedure](docs/m7-live.md) for the command reference, exit
 codes, component boundaries and evidence.

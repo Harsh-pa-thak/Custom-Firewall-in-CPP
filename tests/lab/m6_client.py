@@ -30,7 +30,6 @@ for i in range(count):
         if a.scenario == 'syn':
             s.setblocking(False)
             s.connect_ex(('192.168.100.20', port))
-            time.sleep(0.002)
         else:
             payload = f'm6-{i}'.encode()
             s.sendto(payload, ('192.168.100.20', port))

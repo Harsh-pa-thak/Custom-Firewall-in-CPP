@@ -114,9 +114,16 @@ serialization; host normal, strict warnings and UBSan trap CTest each passed
 49/49 on 2026-12-28 with no production change. M8.4 closed on 2026-12-29 after
 the student reported the review answers completed and directed proceeding to
 M8.5; the answers were not provided in session, so closure is recorded as
-student approval without quoting or scoring them. M8.5 live integration tests
-started on 2026-12-29; both authorized lab VMs were powered off, so live
-execution awaits the student starting them.
+student approval without quoting or scoring them. M8.5 live integration
+verification on 2026-12-29 passed host CTest 49/49, firewall VM CTest 52/52,
+`tests/lab/m7_live.py` 8/8, the paired M6 schedule 10/10 on both guests after
+removing a nonessential per-SYN sleep in `tests/lab/m6_client.py` that stretched
+the burst to ~9.5 s under VM timer granularity, and the single-packet NFQUEUE
+probe (`ALLOW` rule line 13, client ping 1/1). Final ruleset/queue lists were
+empty, no test processes or mounts remained, and optical attachments were
+restored; no production code or host firewall changed. M8.5 closed on
+2026-12-29 after student approval; M8.6 offline PCAP replay tests started. See
+[docs/m8-live.md](docs/m8-live.md) and [docs/testing.md](docs/testing.md).
 See
 [docs/cli.md](docs/cli.md), [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 and [the M7 live procedure](docs/m7-live.md) for the command reference, exit

@@ -320,5 +320,11 @@ if(BUILD_TESTING)
         set_tests_properties(pcap_reader PROPERTIES LABELS "pcap")
         set_tests_properties(pcap_cli PROPERTIES LABELS "pcap;cli")
         set_tests_properties(live_capture_config PROPERTIES LABELS "capture")
+        if(Python3_Interpreter_FOUND)
+            add_test(NAME offline_pcap_replay COMMAND ${Python3_EXECUTABLE}
+                ${CMAKE_CURRENT_SOURCE_DIR}/tests/offline_pcap_replay_tests.py
+                $<TARGET_FILE:sentinel> ${CMAKE_CURRENT_BINARY_DIR}/offline-pcap-replay-fixtures)
+            set_tests_properties(offline_pcap_replay PROPERTIES LABELS "pcap;cli;security")
+        endif()
     endif()
 endif()

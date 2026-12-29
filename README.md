@@ -122,8 +122,15 @@ the burst to ~9.5 s under VM timer granularity, and the single-packet NFQUEUE
 probe (`ALLOW` rule line 13, client ping 1/1). Final ruleset/queue lists were
 empty, no test processes or mounts remained, and optical attachments were
 restored; no production code or host firewall changed. M8.5 closed on
-2026-12-29 after student approval; M8.6 offline PCAP replay tests started. See
-[docs/m8-live.md](docs/m8-live.md) and [docs/testing.md](docs/testing.md).
+2026-12-29 after student approval. M8.6 added
+`tests/offline_pcap_replay_tests.py` (`offline_pcap_replay`, labels
+`pcap;cli;security`), generating deterministic classic PCAP fixtures and
+replaying the real `inspect-pcap` CLI across policy conflicts, fragments,
+partial/empty captures, malformed-record continuation, deterministic repeat
+output and read/policy failures; host normal, strict warnings, UBSan trap and
+pkg-config-disabled CTest passed 50/50, 50/50, 50/50 and 46/46 respectively on
+2026-12-29 with no production change. M8.6 verification awaits student review.
+See [docs/m8-live.md](docs/m8-live.md) and [docs/testing.md](docs/testing.md).
 See
 [docs/cli.md](docs/cli.md), [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 and [the M7 live procedure](docs/m7-live.md) for the command reference, exit
@@ -195,3 +202,9 @@ To inspect a saved Ethernet PCAP, first install libpcap development files and pk
 ```
 
 The reader requires an Ethernet link type, reports captured and original packet lengths, and exits nonzero if the file fails or any packet cannot be analyzed. Unsupported types such as ARP are reported rather than parsed. If libpcap is unavailable at configure time, the command reports that PCAP support is unavailable.
+
+The `offline_pcap_replay` test generates deterministic capture and policy fixtures under `build/offline-pcap-replay-fixtures/` and checks reproducible verdicts and failure boundaries. Replay the primary policy scenario directly:
+
+```sh
+./build/sentinel inspect-pcap build/offline-pcap-replay-fixtures/policy-replay.pcap --rules build/offline-pcap-replay-fixtures/policy.sentinel
+```

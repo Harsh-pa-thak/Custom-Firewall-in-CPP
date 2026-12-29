@@ -111,8 +111,12 @@ covering detector configuration validation, exhaustive protocol/direction and
 TCP-flag matrices, sliding-window and capacity/expiry boundaries, pipeline and
 firewall integration, temporary-blocking errors, and deterministic alert
 serialization; host normal, strict warnings and UBSan trap CTest each passed
-49/49 on 2026-12-28 with no production change. M8.4 verification is awaiting
-student review; the student requested stopping there, so M8.5 has not started.
+49/49 on 2026-12-28 with no production change. M8.4 closed on 2026-12-29 after
+the student reported the review answers completed and directed proceeding to
+M8.5; the answers were not provided in session, so closure is recorded as
+student approval without quoting or scoring them. M8.5 live integration tests
+started on 2026-12-29; both authorized lab VMs were powered off, so live
+execution awaits the student starting them.
 See
 [docs/cli.md](docs/cli.md), [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 and [the M7 live procedure](docs/m7-live.md) for the command reference, exit

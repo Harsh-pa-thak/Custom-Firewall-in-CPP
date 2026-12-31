@@ -129,8 +129,15 @@ replaying the real `inspect-pcap` CLI across policy conflicts, fragments,
 partial/empty captures, malformed-record continuation, deterministic repeat
 output and read/policy failures; host normal, strict warnings, UBSan trap and
 pkg-config-disabled CTest passed 50/50, 50/50, 50/50 and 46/46 respectively on
-2026-12-29 with no production change. M8.6 verification awaits student review.
-See [docs/m8-live.md](docs/m8-live.md) and [docs/testing.md](docs/testing.md).
+2026-12-29 with no production change. M8.6 closed on 2026-12-29 after student
+review/approval following correction of the deny-overrides explanation. M8.7
+sanitizer testing ran on 2026-12-31: host Clang AddressSanitizer/UBSan/LSan
+passed 50/50 and firewall-VM GCC ASan/UBSan passed 53/53 including the three
+NFQUEUE entries, with no findings and no production change. M8.7 closed on
+2026-12-31 after student review (Q1-Q2 accepted; Q3 corrected to optional
+`libnetfilter_queue` CMake detection); M8.8 not started. See
+[docs/m8-live.md](docs/m8-live.md) and
+[docs/testing.md](docs/testing.md).
 See
 [docs/cli.md](docs/cli.md), [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 and [the M7 live procedure](docs/m7-live.md) for the command reference, exit

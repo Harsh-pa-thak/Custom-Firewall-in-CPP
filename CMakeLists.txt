@@ -50,9 +50,45 @@ target_compile_features(sentineld PRIVATE cxx_std_20)
 target_include_directories(sentineld PRIVATE src)
 target_link_libraries(sentineld PRIVATE sentinel_state)
 
+option(SENTINEL_BUILD_FUZZERS "Build libFuzzer targets (requires Clang)" OFF)
+if(SENTINEL_BUILD_FUZZERS)
+    include(CheckCXXSourceCompiles)
+    set(CMAKE_REQUIRED_FLAGS "-fsanitize=fuzzer")
+    check_cxx_source_compiles(
+        "extern \"C\" int LLVMFuzzerTestOneInput(const unsigned char*, unsigned long) { return 0; }"
+        SENTINEL_HAS_FUZZER_FLAG)
+    unset(CMAKE_REQUIRED_FLAGS)
+    if(NOT SENTINEL_HAS_FUZZER_FLAG)
+        message(FATAL_ERROR "SENTINEL_BUILD_FUZZERS requires a compiler with libFuzzer support")
+    endif()
+    set(SENTINEL_FUZZ_FLAGS -fsanitize=fuzzer,address,undefined
+        -fno-sanitize-recover=all -fno-omit-frame-pointer -g -O1)
+
+    add_executable(fuzz_frame_parser tests/fuzz/fuzz_frame_parser.cpp
+        src/frame_parser.cpp src/ethernet.cpp src/ipv4.cpp src/tcp.cpp src/udp.cpp src/icmp.cpp)
+    add_executable(fuzz_rule_parser tests/fuzz/fuzz_rule_parser.cpp
+        src/rule_parser.cpp src/rule.cpp)
+    add_executable(fuzz_control_protocol tests/fuzz/fuzz_control_protocol.cpp
+        src/control_protocol.cpp)
+    target_include_directories(fuzz_frame_parser PRIVATE src)
+    target_include_directories(fuzz_rule_parser PRIVATE src)
+    target_include_directories(fuzz_control_protocol PRIVATE src)
+    foreach(fuzzer fuzz_frame_parser fuzz_rule_parser fuzz_control_protocol)
+        target_compile_features(${fuzzer} PRIVATE cxx_std_20)
+        target_compile_options(${fuzzer} PRIVATE ${SENTINEL_FUZZ_FLAGS})
+        target_link_options(${fuzzer} PRIVATE ${SENTINEL_FUZZ_FLAGS})
+    endforeach()
+endif()
+
 include(CTest)
 if(BUILD_TESTING)
     find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(SENTINEL_BUILD_FUZZERS AND Python3_Interpreter_FOUND)
+        add_test(NAME fuzz_smoke COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests/fuzz/fuzz_smoke.py
+            ${CMAKE_CURRENT_BINARY_DIR}/fuzz-corpus ${CMAKE_CURRENT_BINARY_DIR})
+        set_tests_properties(fuzz_smoke PROPERTIES LABELS "fuzz;security")
+    endif()
     if(Python3_Interpreter_FOUND)
         add_test(NAME stateful_replay_cli COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/tests/stateful_replay_tests.py $<TARGET_FILE:sentinel>)

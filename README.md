@@ -135,9 +135,13 @@ sanitizer testing ran on 2026-12-31: host Clang AddressSanitizer/UBSan/LSan
 passed 50/50 and firewall-VM GCC ASan/UBSan passed 53/53 including the three
 NFQUEUE entries, with no findings and no production change. M8.7 closed on
 2026-12-31 after student review (Q1-Q2 accepted; Q3 corrected to optional
-`libnetfilter_queue` CMake detection); M8.8 not started. See
-[docs/m8-live.md](docs/m8-live.md) and
-[docs/testing.md](docs/testing.md).
+`libnetfilter_queue` CMake detection). M8.8 adds optional Clang/libFuzzer
+targets (`SENTINEL_BUILD_FUZZERS=ON`) for the frame parser, rule parser and
+control protocol with a reproducible seed generator; a bounded 60-second
+campaign per target ran 17.86M, 1.29M and 5.82M executions on 2027-01-01 with
+no crash or sanitizer finding and no production change. See
+[the fuzzing report](docs/fuzzing.md), [docs/m8-live.md](docs/m8-live.md) and
+[docs/testing.md](docs/testing.md). M8.8 awaits student review.
 See
 [docs/cli.md](docs/cli.md), [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 and [the M7 live procedure](docs/m7-live.md) for the command reference, exit

@@ -164,8 +164,28 @@ void listener_lifecycle_tests(const TempDirectory& temporary) {
                 std::string_view::npos;
         }
         check(duplicate_failed, "active socket path cannot be bound twice");
+        check(std::filesystem::exists(socket_path),
+              "failed duplicate bind preserves the active socket path");
     }
     check(!std::filesystem::exists(socket_path), "listener removes its socket path");
+
+    const auto stale = temporary.path() / "stale.sock";
+    {
+        const int raw = ::socket(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0);
+        if (raw < 0) throw std::runtime_error("raw socket failed");
+        const auto address = make_address(stale.string());
+        if (::bind(raw, reinterpret_cast<const sockaddr*>(&address), sizeof(address)) != 0) {
+            ::close(raw);
+            throw std::runtime_error("raw bind failed");
+        }
+        ::close(raw);
+    }
+    check(std::filesystem::exists(stale), "stale socket fixture exists");
+    {
+        UnixSocketListener listener(stale.string());
+        check(std::filesystem::exists(stale), "listener recovers a stale socket path");
+    }
+    check(!std::filesystem::exists(stale), "recovered listener removes its socket path");
 
     const auto preexisting = temporary.path() / "existing.sock";
     {

@@ -12,6 +12,44 @@
 #include <utility>
 
 namespace sentinel {
+namespace {
+
+// Removes only a socket that exists, refuses connections, and still matches
+// the inspected inode. Non-socket paths and active listeners are preserved.
+void remove_stale_socket(const std::string& path, const sockaddr_un& address) {
+    struct stat initial {};
+    if (::lstat(path.c_str(), &initial) != 0) {
+        if (errno == ENOENT) return;
+        throw std::system_error(errno, std::generic_category(),
+                                "inspect control socket " + path);
+    }
+    if (!S_ISSOCK(initial.st_mode)) return;
+
+    const int probe = ::socket(AF_UNIX, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
+    if (probe < 0) {
+        throw std::system_error(errno, std::generic_category(),
+                                "create control socket probe");
+    }
+    const int connected =
+        ::connect(probe, reinterpret_cast<const sockaddr*>(&address), sizeof(address));
+    const int connect_error = connected == 0 ? 0 : errno;
+    ::close(probe);
+    if (connected == 0 || connect_error != ECONNREFUSED) return;
+
+    struct stat current {};
+    if (::lstat(path.c_str(), &current) != 0) {
+        if (errno == ENOENT) return;
+        throw std::system_error(errno, std::generic_category(),
+                                "inspect control socket " + path);
+    }
+    if (current.st_dev != initial.st_dev || current.st_ino != initial.st_ino) return;
+    if (::unlink(path.c_str()) != 0 && errno != ENOENT) {
+        throw std::system_error(errno, std::generic_category(),
+                                "remove stale control socket " + path);
+    }
+}
+
+} // namespace
 
 UnixSocketListener::UnixSocketListener(std::string path,
                                        std::optional<gid_t> read_only_group)
@@ -25,13 +63,15 @@ UnixSocketListener::UnixSocketListener(std::string path,
                                     std::to_string(sizeof(address.sun_path) - 1) + " bytes");
     }
 
+    address.sun_family = AF_UNIX;
+    std::memcpy(address.sun_path, path_.data(), path_.size());
+    remove_stale_socket(path_, address);
+
     fd_ = ::socket(AF_UNIX, SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC, 0);
     if (fd_ < 0) {
         throw std::system_error(errno, std::generic_category(), "create control socket");
     }
 
-    address.sun_family = AF_UNIX;
-    std::memcpy(address.sun_path, path_.data(), path_.size());
     if (::bind(fd_, reinterpret_cast<const sockaddr*>(&address), sizeof(address)) != 0) {
         const int error = errno;
         ::close(fd_);

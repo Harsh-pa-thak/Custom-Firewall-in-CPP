@@ -120,6 +120,10 @@ if(BUILD_TESTING)
             ${CMAKE_CURRENT_SOURCE_DIR}/tests/access_control_tests.py
             $<TARGET_FILE:sentineld> $<TARGET_FILE:sentinel>)
         set_tests_properties(access_control_cli PROPERTIES LABELS "daemon;cli;control")
+        add_test(NAME crash_recovery_cli COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests/crash_recovery_tests.py
+            $<TARGET_FILE:sentineld> $<TARGET_FILE:sentinel>)
+        set_tests_properties(crash_recovery_cli PROPERTIES LABELS "daemon;cli;security")
     endif()
     add_executable(daemon_lifecycle_tests tests/daemon_lifecycle_tests.cpp src/daemon_lifecycle.cpp)
     target_compile_features(daemon_lifecycle_tests PRIVATE cxx_std_20)

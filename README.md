@@ -139,9 +139,19 @@ NFQUEUE entries, with no findings and no production change. M8.7 closed on
 targets (`SENTINEL_BUILD_FUZZERS=ON`) for the frame parser, rule parser and
 control protocol with a reproducible seed generator; a bounded 60-second
 campaign per target ran 17.86M, 1.29M and 5.82M executions on 2027-01-01 with
-no crash or sanitizer finding and no production change. See
-[the fuzzing report](docs/fuzzing.md), [docs/m8-live.md](docs/m8-live.md) and
-[docs/testing.md](docs/testing.md). M8.8 awaits student review.
+no crash or sanitizer finding and no production change. M8.8 closed on
+2027-01-01 after review corrections and student direction to continue to M8.9.
+M8.9 adds guarded stale control-socket recovery: on startup `UnixSocketListener`
+unlinks a socket only after a nonblocking `connect` probe fails with
+`ECONNREFUSED` and a second `lstat` confirms the same device/inode, preserving
+active sockets and non-socket paths. Real-process `crash_recovery_cli` tests
+SIGKILL recovery with authoritative persisted state, continued rule IDs,
+duplicate-bind rejection and SIGTERM cleanup. Host normal, strict warnings and
+UBSan trap CTest each passed 51/51 on 2027-01-01; the firewall VM passed 54/54
+CTest and paired `tests/lab/m89_recovery.py` passed on both isolated VMs on
+2027-01-02. See [the fuzzing report](docs/fuzzing.md), [docs/m8-live.md](docs/m8-live.md),
+[docs/m89-live.md](docs/m89-live.md) and [docs/testing.md](docs/testing.md).
+M8.9 closed on 2027-01-02 after student review.
 See
 [docs/cli.md](docs/cli.md), [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 and [the M7 live procedure](docs/m7-live.md) for the command reference, exit

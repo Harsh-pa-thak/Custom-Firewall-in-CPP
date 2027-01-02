@@ -151,7 +151,19 @@ UBSan trap CTest each passed 51/51 on 2027-01-01; the firewall VM passed 54/54
 CTest and paired `tests/lab/m89_recovery.py` passed on both isolated VMs on
 2027-01-02. See [the fuzzing report](docs/fuzzing.md), [docs/m8-live.md](docs/m8-live.md),
 [docs/m89-live.md](docs/m89-live.md) and [docs/testing.md](docs/testing.md).
-M8.9 closed on 2027-01-02 after student review.
+M8.9 closed on 2027-01-02 after student review. M8.10 adds NFQUEUE
+failure-policy coverage: queue setup explicitly clears fail-open with
+`nfq_set_queue_flags(queue, NFQA_CFG_F_FAIL_OPEN, 0)` and sets a 256-slot
+queue; the receiver now distinguishes socket receive errors, retrying
+`EINTR`/`EAGAIN`, draining remaining verdicts on netlink `ENOBUFS` overruns
+(packets whose notifications were dropped already fail closed), and stopping
+with a typed error otherwise. `stateful_queue_tests` wraps the configuration
+calls and payload failure cases; paired `tests/lab/m810_failure.py` verified
+invalid startup rules exit 1 before readiness and a paused 256-slot receiver
+under a 400-datagram burst (400 matched, 221 processed and received, 179 excess
+dropped). Host normal CTest 51/51 and firewall-VM CTest 54/54 passed on
+2027-01-02. See [docs/m810-failure.md](docs/m810-failure.md). M8.10 closed on
+2027-01-02 after student review.
 See
 [docs/cli.md](docs/cli.md), [the architecture](docs/architecture.md#m7-cli-architecture-m71-design--2026-12-23)
 and [the M7 live procedure](docs/m7-live.md) for the command reference, exit

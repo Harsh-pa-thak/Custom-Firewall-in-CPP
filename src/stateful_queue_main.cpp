@@ -42,6 +42,14 @@ struct Context {
     bool fatal{};
 };
 
+void configure_queue(nfq_q_handle* queue) {
+    // The mask/value pair clears FAIL_OPEN so a full or missing receiver cannot accept queued packets.
+    if (nfq_set_mode(queue, NFQNL_COPY_PACKET, 65535) < 0 ||
+        nfq_set_queue_maxlen(queue, 256) < 0 ||
+        nfq_set_queue_flags(queue, NFQA_CFG_F_FAIL_OPEN, 0) < 0)
+        throw std::runtime_error("cannot configure fail-closed NFQUEUE");
+}
+
 int packet_callback(nfq_q_handle* queue, nfgenmsg* message, nfq_data* data, void* opaque) noexcept {
     auto& context = *static_cast<Context*>(opaque);
     const auto* header = nfq_get_msg_packet_hdr(data);
@@ -108,10 +116,7 @@ int main(int argc, char** argv) try {
     if (std::signal(SIGINT, stop) == SIG_ERR || std::signal(SIGTERM, stop) == SIG_ERR)
         throw std::runtime_error("cannot install shutdown handlers");
     sentinel::NfqueueBinding binding(static_cast<std::uint16_t>(queue), packet_callback, &context);
-    if (nfq_set_mode(binding.native_queue(), NFQNL_COPY_PACKET, 65535) < 0 ||
-        nfq_set_queue_maxlen(binding.native_queue(), 256) < 0 ||
-        nfq_set_queue_flags(binding.native_queue(), NFQA_CFG_F_FAIL_OPEN, 0) < 0)
-        throw std::runtime_error("cannot configure fail-closed NFQUEUE");
+    configure_queue(binding.native_queue());
     const int fd = nfq_fd(binding.native_connection());
     if (fd < 0) throw std::runtime_error("NFQUEUE socket unavailable");
     std::cout << "Ready on queue " << queue << std::endl;
@@ -148,7 +153,12 @@ int main(int argc, char** argv) try {
         socklen_t sender_length = sizeof(sender);
         const auto length = recvfrom(fd, buffer.data(), buffer.size(), MSG_DONTWAIT | MSG_TRUNC,
                                      reinterpret_cast<sockaddr*>(&sender), &sender_length);
-        if (length < 0 && (errno == EINTR || errno == EAGAIN)) continue;
+        if (length < 0) {
+            if (errno == EINTR || errno == EAGAIN) continue;
+            // Netlink overrun drops affected packets fail-closed; drain remaining verdicts.
+            if (errno == ENOBUFS) continue;
+            throw std::system_error(errno, std::generic_category(), "NFQUEUE receive failed");
+        }
         if (length < static_cast<ssize_t>(sizeof(nlmsghdr)) ||
             length > static_cast<ssize_t>(buffer.size()) || sender_length < sizeof(sender) ||
             sender.nl_family != AF_NETLINK || sender.nl_pid != 0)

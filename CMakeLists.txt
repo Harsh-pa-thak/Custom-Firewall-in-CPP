@@ -250,7 +250,8 @@ if(BUILD_TESTING)
         add_executable(stateful_queue_tests tests/stateful_queue_tests.cpp src/rule_parser.cpp)
         target_link_libraries(stateful_queue_tests PRIVATE sentinel_state sentinel_nfqueue PkgConfig::NFQUEUE)
         target_link_options(stateful_queue_tests PRIVATE
-            "-Wl,--wrap=nfq_get_msg_packet_hdr" "-Wl,--wrap=nfq_get_payload" "-Wl,--wrap=nfq_set_verdict")
+            "-Wl,--wrap=nfq_get_msg_packet_hdr" "-Wl,--wrap=nfq_get_payload" "-Wl,--wrap=nfq_set_verdict"
+            "-Wl,--wrap=nfq_set_mode" "-Wl,--wrap=nfq_set_queue_maxlen" "-Wl,--wrap=nfq_set_queue_flags")
         add_test(NAME stateful_queue COMMAND stateful_queue_tests)
         set_tests_properties(stateful_queue PROPERTIES LABELS "state;nfqueue")
         add_executable(nfqueue_connection_tests tests/nfqueue_connection_tests.cpp)
